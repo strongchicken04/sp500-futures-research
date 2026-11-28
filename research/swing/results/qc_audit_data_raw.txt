@@ -1,0 +1,131 @@
+### SWING audit_data_v1 | project 40156751 backtest c3ba2be3c80b3e256f1487af1b383070 | VALID | collected 2026-11-28 23:25 UTC
+AUDIT summary = instruments 67 with daily data 67
+CAP stat 00 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 01 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 02 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 03 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 04 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 05 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 06 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 07 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 09 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 10 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 11 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 12 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 13 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 15 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 17 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 18 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 19 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 21 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 23 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 24 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 25 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 26 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 27 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 28 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 30 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 31 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 32 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 33 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 34 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 35 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 36 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 38 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 39 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 40 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 42 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 44 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 45 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 46 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 47 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 48 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 49 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 50 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 51 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 53 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 54 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 55 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 56 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 57 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+CAP stat 58 = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+err 
+--- LOG ---
+debug-channel probe
+AUD ETF/EQ SPY: daily n 7207 1998-01-02..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ QQQ: daily n 6910 1999-03-10..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ IWM: daily n 6602 2000-05-26..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ DIA: daily n 7196 1998-01-20..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLK: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLF: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLE: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLV: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLY: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLP: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLI: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLU: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ XLB: daily n 6962 1998-12-22..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ GLD: daily n 5477 2004-11-18..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ SLV: daily n 5115 2006-04-28..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 1 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ USO: daily n 5128 2006-04-10..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 2 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ UNG: daily n 4872 2007-04-18..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 1 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ TLT: daily n 6061 2002-07-26..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ IEF: daily n 6061 2002-07-26..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ SHY: daily n 6061 2002-07-26..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ HYG: daily n 4877 2007-04-11..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ LQD: daily n 6061 2002-07-26..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ EEM: daily n 5882 2003-04-11..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ EFA: daily n 6293 2001-08-17..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ FXI: daily n 5506 2004-10-08..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ TQQQ: daily n 4161 2010-02-11..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 3 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 0 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ SQQQ: daily n 4161 2010-02-11..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 1% jumps>25% 4 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 0 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ SPXL: daily n 4478 2008-11-06..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 4 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 0 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ UVXY: daily n 3746 2011-10-04..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 15% jumps>25% 38 nonpos 0 vol 1 | hour 2010-03 0 2025-03 140 | minute 2008-03-04 0 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ VXX: daily n 2164 2018-01-18..2026-08-27 dup 0 maxgap 4d gaps>10d 0 zvol 0% jumps>25% 4 nonpos 0 vol 1 | hour 2010-03 0 2025-03 140 | minute 2008-03-04 0 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ AAPL: daily n 7207 1998-01-02..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 1 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD ETF/EQ MSFT: daily n 7207 1998-01-02..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 154 2025-03 140 | minute 2008-03-04 390 2018-03-06 390 2025-03-04 390
+AUD FUT ES: daily n 7320 1998-01-02..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 19% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT NQ: daily n 6944 1999-07-01..2026-08-27 dup 0 maxgap 7d gaps>10d 0 zvol 15% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT YM: daily n 5056 2007-01-03..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT RTY: daily n 2358 2017-07-10..2026-08-27 dup 0 maxgap 4d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 0 2025-03 160 | minute 2008-03-04 0 2018-03-06 450 2025-03-04 450
+AUD FUT GC: daily n 3495 2012-11-01..2026-08-27 dup 0 maxgap 4d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 0 2025-03 160 | minute 2008-03-04 0 2018-03-06 450 2025-03-04 450
+AUD FUT SI: daily n 3918 2011-02-28..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 9% jumps>25% 2 nonpos 0 vol 1 | hour 2010-03 0 2025-03 160 | minute 2008-03-04 0 2018-03-06 450 2025-03-04 450
+AUD FUT HG: daily n 3945 2011-04-04..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 5% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 0 2025-03 160 | minute 2008-03-04 0 2018-03-06 450 2025-03-04 450
+AUD FUT CL: daily n 5057 2007-01-03..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 2 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT NG: daily n 5057 2007-01-03..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 1 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT ZN: daily n 5062 2007-01-03..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT ZB: daily n 5062 2007-01-03..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 0% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT 6E: daily n 5039 2007-02-06..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 22% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+AUD FUT 6J: daily n 5039 2007-02-06..2026-08-27 dup 0 maxgap 5d gaps>10d 0 zvol 22% jumps>25% 0 nonpos 0 vol 1 | hour 2010-03 176 2025-03 160 | minute 2008-03-04 450 2018-03-06 450 2025-03-04 450
+You currently have a maximum of 10kb of log data per backtest, and 10kb total max per day. Have you tried step-by-step debugging? See more at https://qnt.co/debugging or upgrade your organization type for more logs at https://www.quantconnect.com/pricing
+### SWING audit_data2_v1 | project 40156834 backtest cf76922839dad2ef24a86d5470064bc1 | VALID | collected 2026-11-28 23:27 UTC
+CAPLEN 1000 = zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+CAPLEN 3000 = zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+CAPLEN 400 = zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+D CRYPTO BTCUSD@coinbase = n4244 2015-01-15..2026-08-28 dup0 gap1 g10:0 zv0 j2 np0 v1 | H10:0 H25:719 M18:1440 M25:1440
+D CRYPTO BTCUSDT@binance = n3041 2018-05-02..2026-08-28 dup0 gap1 g10:0 zv0 j1 np0 v1 | H10:0 H25:719 M18:0 M25:1440
+D CRYPTO ETHUSD@coinbase = n3732 2016-06-10..2026-08-28 dup0 gap1 g10:0 zv0 j9 np0 v1 | H10:0 H25:719 M18:1440 M25:1440
+D CRYPTO ETHUSDT@binance = n3041 2018-05-02..2026-08-28 dup0 gap1 g10:0 zv0 j2 np0 v1 | H10:0 H25:719 M18:0 M25:1440
+D CRYPTO SOLUSD@coinbase = n1898 2021-06-18..2026-08-28 dup0 gap1 g10:0 zv0 j4 np0 v1 | H10:0 H25:719 M18:0 M25:1440
+D CRYPTOFUT BTCUSDT-PERP@binance = n2517 2019-10-08..2026-08-28 dup0 gap1 g10:0 zv0 j1 np0 v1 | H10:0 H25:719 M18:0 M25:1440
+D CRYPTOFUT ETHUSDT-PERP@binance = n2465 2019-11-29..2026-08-28 dup0 gap1 g10:0 zv0 j2 np0 v1 | H10:0 H25:719 M18:0 M25:1440
+D FUT ZC = n4943 2007-01-03..2026-08-27 dup0 gap5 g10:0 zv0 j0 np0 v1 | H10:132 H25:120 M18:290 M25:290
+D FUT ZS = n4953 2007-01-03..2026-08-27 dup0 gap5 g10:0 zv0 j0 np0 v1 | H10:132 H25:120 M18:290 M25:290
+D FUT ZW = n4943 2007-01-03..2026-08-27 dup0 gap5 g10:0 zv0 j0 np0 v1 | H10:132 H25:120 M18:290 M25:290
+D FX AUDUSD = n7585 2002-05-22..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX EURGBP = n7497 2002-09-02..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX EURJPY = n7497 2002-09-02..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX EURUSD = n7541 2002-07-12..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX GBPUSD = n7595 2002-05-10..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX NZDUSD = n7478 2002-09-24..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1430 M25:1430
+D FX USDCAD = n7599 2002-05-06..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX USDCHF = n7541 2002-07-12..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX USDCZK = n6831 2004-10-18..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D FX USDJPY = n7581 2002-05-27..2026-08-27 dup0 gap4 g10:0 zv-100 j0 np0 v0 | H10:528 H25:487 M18:1435 M25:1435
+D INDEX SPX = n7207 1998-01-02..2026-08-27 dup0 gap7 g10:0 zv-100 j0 np0 v0 | H10:176 H25:160 M18:405 M25:405
+D INDEX VIX = n5827 2003-07-01..2026-08-27 dup0 gap5 g10:0 zv-100 j59 np0 v0 | H10:176 H25:160 M18:405 M25:405
+F funding BTCUSDT-PERP@binance = MarginInterestRate rows 7624 first 2019-09-13
+F funding ETHUSDT-PERP@binance = MarginInterestRate rows 7398 first 2019-11-27
+err 
+--- LOG ---
+Algorithm Id:(cf76922839dad2ef24a86d5470064bc1) completed in 18.48 seconds at 15k data points per second. Processing total of 282,484 data points.

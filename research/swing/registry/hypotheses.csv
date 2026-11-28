@@ -1,0 +1,1 @@
+hypothesis_id,registered_utc,family,mechanism,asset_classes,direction,timeframes,horizons,signal_definition,entry,exit,sizing,param_space,cost_model,primary_metric,secondary_metrics,train_period,validation_period,holdout_period,expected_failure,acceptance,rejection,source_ids,status
