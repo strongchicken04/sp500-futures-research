@@ -1,0 +1,63 @@
+### xup s4 P47MAIN v1 | project 38061541 backtest 2aa7c73f89e9ccb67ef6e0f04ea8b228 | INVALID: S4 CHECK not OK; S45 CHECK not OK; S46 CHECK not OK
+L2 DECISION = a1 False a2 False a3 False a4 False a5 False | C-condition True -> C
+L2 EW by N = N3 tot -86.4% mean +1.08% mdd -97% | N5 tot -91.7% mean -1.16% mdd -95% | N8 tot -95.5% mean -3.15% mdd -97% | N12 tot -92.3% mean -2.27% mdd -97% | N16 tot -95.7% mean -3.41% mdd -98%
+L2 EW16 contributions = P&L -7653 CZK (positive 14347) | best1/2/3/5 +1340/+2267/+2817/+3689 rest -11342 | share of +P&L 9/16/20/26% | tot excl best1/3/5 -96.2/-96.8/-97.0% | top sec 14%
+L2 EW16 metrics = tot -95.7% ann -47.1% mean -3.41% [-7.80,1.54] med -6.15% | mdd -97.6% worst -41.1% cvar10 -28.3% vol 18.2% | pos med -7.9% win 33% avgW 43 avgL -33 CZK PF 0.65 | expo 100% npos 16.0 turn 85%
+L2 N16 schemes total% = EW -95.7 LIN -88.5 R2 -93.1 R3 -91.0 T215 -92.0 T315 -89.8 T210 -92.2 ILLUS -91.8 PCT -94.9 DEC -94.9 RAW -87.9 IVOL -95.6
+L2 T215-EW16 / EW3-EW16 = T215 +0.96pp block [-1.19,3.14] Holm p 1.000 sec-cluster [-1.03,2.71] | EW3-EW16 +4.49pp [-3.06,12.59] p 0.274
+L2 T21516 contributions = P&L -7359 CZK (positive 15369) | best1/2/3/5 +1013/+1917/+2632/+3671 rest -11030 | share of +P&L 7/12/17/24% | tot excl best1/3/5 -92.9/-94.0/-96.5% | top sec 8%
+L2 T21516 metrics = tot -92.0% ann -40.1% mean -2.44% [-7.08,2.71] med -6.10% | mdd -95.7% worst -42.5% cvar10 -28.2% vol 17.9% | pos med -7.9% win 33% avgW 46 avgL -34 CZK PF 0.68 | expo 100% npos 16.0 turn 85%
+L2 cohorts = S1 H20 2021-25: cohorts 62 eligible/date med 39 | top-16 slots 992 filled 992 delisted 10
+L2 diff vs EW16 (mean cohort pp, Holm p) = LIN +2.30 p1.00 R2 +0.71 p1.00 R3 +1.22 p1.00 T215 +0.96 p1.00 T315 +1.55 p1.00 T210 +1.41 p1.00 ILLUS +1.04 p1.00 PCT +0.18 p1.00 DEC +0.17 p1.00 RAW +2.86 p1.00 IVOL -0.31 p1.00
+L2 subperiods T215 / T215-EW16 / EW16 = 21-22 -6.05% / +0.53pp / -6.58% | 23-25 +0.17% / +1.28pp / -1.11%
+L2 vs matched random (1000 seeds) = EW16 p 0.499 | T21516 p 0.155 | EW3 p 0.058 | EW8 p 0.374
+MEM = k 6.91 GB | after S45 arrays: RSS 7.66 GB peak 7.67 GB | after frozen RF scores: RSS 7.82 GB peak 8.24 GB | after feature compaction: RSS 4.53 GB peak 8.39 GB | end of mode: RSS 5.53 GB peak 8.39 GB
+OVERALL DECISION = RF C | L2 C -> C
+P0 panel = mode P47MAIN | sample securities 2989 with data 2949 | rows 6030716 | build 13 min
+RF DECISION = a1 False a2 False a3 False a4 False a5 False | C-condition True -> C
+RF EW by N = N3 tot -100.0% mean -9.00% mdd -100% | N5 tot -99.9% mean -8.03% mdd -100% | N8 tot -98.7% mean -4.82% mdd -99% | N12 tot -99.1% mean -5.46% mdd -100% | N16 tot -99.0% mean -5.80% mdd -99%
+RF EW16 contributions = P&L -7921 CZK (positive 10414) | best1/2/3/5 +807/+1481/+1978/+2878 rest -10799 | share of +P&L 8/14/19/28% | tot excl best1/3/5 -99.1/-99.2/-99.3% | top sec 12%
+RF EW16 metrics = tot -99.0% ann -60.8% mean -5.80% [-9.72,-1.97] med -7.72% | mdd -99.4% worst -30.8% cvar10 -27.6% vol 16.9% | pos med -10.4% win 29% avgW 36 avgL -26 CZK PF 0.57 | expo 100% npos 16.0 turn 72%
+RF N16 schemes total% = EW -99.0 LIN -99.7 R2 -99.3 R3 -99.5 T215 -99.3 T315 -99.6 T210 -99.5 ILLUS -99.5 PCT -99.0 DEC -99.0 RAW -99.4 IVOL -98.3
+RF T215-EW16 / EW3-EW16 = T215 -0.38pp block [-2.36,1.67] Holm p 1.000 sec-cluster [-2.35,1.95] | EW3-EW16 -3.20pp [-10.65,4.82] p 0.445
+RF T21516 contributions = P&L -7948 CZK (positive 11796) | best1/2/3/5 +995/+1881/+2413/+3328 rest -11276 | share of +P&L 8/16/20/28% | tot excl best1/3/5 -99.4/-99.5/-99.6% | top sec 13%
+RF T21516 metrics = tot -99.3% ann -64.0% mean -6.18% [-10.02,-1.91] med -8.43% | mdd -99.6% worst -29.9% cvar10 -29.5% vol 18.4% | pos med -10.4% win 29% avgW 41 avgL -28 CZK PF 0.60 | expo 100% npos 16.0 turn 72%
+RF cohorts = S1 H20 2021-25: cohorts 62 eligible/date med 853 | top-16 slots 992 filled 992 delisted 9
+RF diff vs EW16 (mean cohort pp, Holm p) = LIN -0.50 p1.00 R2 -0.50 p1.00 R3 -0.87 p1.00 T215 -0.38 p1.00 T315 -0.85 p1.00 T210 -0.15 p1.00 ILLUS -0.74 p1.00 PCT -0.00 p1.00 DEC +0.00 p1.00 RAW -0.36 p1.00 IVOL +1.04 p0.63
+RF subperiods T215 / T215-EW16 / EW16 = 21-22 -7.42% / +0.36pp / -7.78% | 23-25 -5.28% / -0.91pp / -4.38%
+RF vs matched random (1000 seeds) = EW16 p 1.000 | T21516 p 1.000 | EW3 p 1.000 | EW8 p 1.000
+S4 CHECK = FAILED rows 6030716 (S4 canon 6030760; S3 6022604) primary events 24433 (canon 24429; S3 24371) | mh10 vs R mismatches: nan 0 value 0 | non-increasing dates within segment 0 | segments 3544 | 
+S45 CHECK = FAILED path outcomes vs Stage 4, rows>=2016-06 3098017 (nan/value mismatches) A10:0/0 B5:0/0 B10:0/0 M10:0/0 L10:0/0 | s45 extension errors 0 | S4 FAILED
+S46 CHECK = FAILED raw OHLC rows>=2020-06 1984312 | raw close vs panel price mismatches 0 | missing 0 | S45 FAILED
+SPY benchmark (same cohort windows) = SPY buy-and-hold over the cohorts tot +99.7% mean cohort +1.20% | USDCZK first 21.769 last 20.712 change -4.9% (n 1789)
+err None
+--- LOG ---
+MEM before S45 arrays: RSS 6.74 GB peak 6.91 GB
+MEM after S45 arrays: RSS 7.66 GB peak 7.67 GB
+MEM after frozen RF scores: RSS 7.82 GB peak 8.24 GB
+MEM after feature compaction: RSS 4.53 GB peak 8.39 GB
+MEM end of mode: RSS 5.53 GB peak 8.39 GB
+GRID RF N3 total% [mean cohort%]: EW -100[-9.0] LIN -100[-7.5] R2 -100[-9.0] R3 -100[-9.0] T215 -100[-9.0] T315 -100[-9.0] T210 -100[-9.0] ILLUS -92[-3.4] PCT -100[-9.0] DEC -100[-9.0] RAW -100[-8.5] IVOL -100[-10.3]
+GRID RF N5 total% [mean cohort%]: EW -100[-8.0] LIN -100[-7.3] R2 -100[-8.4] R3 -100[-8.6] T215 -100[-8.4] T315 -100[-8.6] T210 -100[-8.4] ILLUS -100[-7.5] PCT -100[-8.0] DEC -100[-8.0] RAW -100[-7.7] IVOL -100[-8.4]
+GRID RF N8 total% [mean cohort%]: EW -99[-4.8] LIN -100[-6.2] R2 -99[-6.0] R3 -100[-6.6] T215 -99[-6.0] T315 -100[-6.6] T210 -99[-6.0] ILLUS -99[-4.8] PCT -99[-4.8] DEC -99[-4.8] RAW -100[-6.2] IVOL -97[-3.1]
+GRID RF N12 total% [mean cohort%]: EW -99[-5.5] LIN -100[-6.3] R2 -99[-6.2] R3 -100[-6.6] T215 -99[-6.1] T315 -100[-6.6] T210 -99[-6.0] ILLUS -99[-6.0] PCT -99[-5.5] DEC -99[-5.5] RAW -99[-6.0] IVOL -98[-3.9]
+GRID RF N16 total% [mean cohort%]: EW -99[-5.8] LIN -100[-6.3] R2 -99[-6.3] R3 -100[-6.7] T215 -99[-6.2] T315 -100[-6.6] T210 -99[-6.0] ILLUS -99[-6.5] PCT -99[-5.8] DEC -99[-5.8] RAW -99[-6.2] IVOL -98[-4.8]
+RANDOM RF EW16: model tot -99.0% | random tot p5/25/50/75/95 -83.3/-78.4/-73.4/-67/-54% | mean cohort p5/50/95 -2.66/-1.89/-0.981% | p(random>=model) 1.000
+RANDOM RF T21516: model tot -99.3% | random tot p5/25/50/75/95 -85.5/-79.7/-73.5/-66.2/-51.8% | mean cohort p5/50/95 -2.84/-1.87/-0.833% | p(random>=model) 1.000
+RANDOM RF EW3: model tot -100.0% | random tot p5/25/50/75/95 -93.2/-86.1/-78.3/-64.8/-25.2% | mean cohort p5/50/95 -3.76/-1.95/0.217% | p(random>=model) 1.000
+RANDOM RF EW8: model tot -98.7% | random tot p5/25/50/75/95 -87.7/-81.7/-74.1/-65/-45.6% | mean cohort p5/50/95 -3.04/-1.86/-0.524% | p(random>=model) 1.000
+SERIES RF T215 cohort %: 22.4 6.3 -4.8 -13.5 -5.2 30.6 -29.6 -11.9 -5.5 -0.8 -2.9 -29.4 -22.4 -18.6 -29.9 22.0 -29.5 18.5 -7.2 -9.4 -23.4 -19.7 -9.4 -26.0 -20.1 26.5 -24.0 -29.2 67.6 0.6 -9.8 -4.0 -18.2 -18.0 -18.8 -22.5 -11.6 6.0 -1.8 -5.0 9.5 -5.0 15.2 -11.2 19.8 -8.0 6.6 -5.9 -8.9 12.8 -7.4 -26.6 -24.9 -9.2 -12.2 0.7 9.7 -0.4 -15.1 18.3 -29.7 -29.4
+SERIES RF EW16 cohort %: 27.5 -3.1 1.3 -14.5 -5.3 21.1 -30.8 -15.5 -9.8 -2.8 -4.1 -22.5 -21.0 -18.6 -24.4 9.9 -30.2 18.4 -7.5 -4.7 -16.6 -18.5 -15.2 -28.8 -14.3 27.8 -19.9 -24.0 27.4 2.8 -3.1 -4.6 -21.6 -21.0 -14.1 -20.3 -9.2 -1.4 -6.9 -0.8 -0.8 -4.7 13.0 -10.5 12.6 -5.5 8.5 3.9 -8.0 16.4 -8.8 -27.1 -20.9 -10.0 -10.4 5.3 14.0 2.6 -16.9 56.1 -27.9 -22.0
+GRID L2 N3 total% [mean cohort%]: EW -86[+1.1] LIN -91[+1.9] R2 -86[+1.1] R3 -86[+1.1] T215 -86[+1.1] T315 -86[+1.1] T210 -86[+1.1] ILLUS -16[+0.4] PCT -87[+1.1] DEC -86[+1.1] RAW -90[+2.0] IVOL -59[+2.6]
+GRID L2 N5 total% [mean cohort%]: EW -92[-1.2] LIN -88[+0.6] R2 -87[-0.3] R3 -85[+0.1] T215 -87[-0.3] T315 -85[+0.1] T210 -87[-0.3] ILLUS -97[-2.4] PCT -91[-1.1] DEC -91[-1.0] RAW -82[+1.5] IVOL -88[-1.2]
+GRID L2 N8 total% [mean cohort%]: EW -95[-3.2] LIN -90[-0.5] R2 -92[-2.0] R3 -90[-1.3] T215 -92[-2.0] T315 -90[-1.3] T210 -92[-2.0] ILLUS -95[-3.2] PCT -95[-3.0] DEC -95[-2.9] RAW -88[+0.2] IVOL -95[-3.1]
+GRID L2 N12 total% [mean cohort%]: EW -92[-2.3] LIN -86[-0.6] R2 -88[-1.6] R3 -86[-1.2] T215 -89[-1.8] T315 -87[-1.2] T210 -92[-2.0] ILLUS -89[-1.7] PCT -92[-2.4] DEC -92[-2.4] RAW -86[-0.1] IVOL -94[-3.0]
+GRID L2 N16 total% [mean cohort%]: EW -96[-3.4] LIN -89[-1.1] R2 -93[-2.7] R3 -91[-2.2] T215 -92[-2.4] T315 -90[-1.9] T210 -92[-2.0] ILLUS -92[-2.4] PCT -95[-3.2] DEC -95[-3.2] RAW -88[-0.5] IVOL -96[-3.7]
+RANDOM L2 EW16: model tot -95.7% | random tot p5/25/50/75/95 -98.3/-97.1/-95.7/-93.3/-88.2% | mean cohort p5/50/95 -5.3/-3.69/-1.86% | p(random>=model) 0.499
+RANDOM L2 T21516: model tot -92.0% | random tot p5/25/50/75/95 -98.6/-97.5/-95.9/-93.8/-87.2% | mean cohort p5/50/95 -5.61/-3.73/-1.3% | p(random>=model) 0.155
+RANDOM L2 EW3: model tot -86.4% | random tot p5/25/50/75/95 -99.8/-99.4/-98.5/-95.9/-84.9% | mean cohort p5/50/95 -7.66/-4.09/2.62% | p(random>=model) 0.058
+RANDOM L2 EW8: model tot -95.5% | random tot p5/25/50/75/95 -99.2/-98.2/-96.7/-93.7/-84.2% | mean cohort p5/50/95 -6.29/-3.77/-0.499% | p(random>=model) 0.374
+SERIES L2 T215 cohort %: 28.7 -1.9 -8.3 -15.9 -0.7 16.2 -35.7 -10.9 -10.9 -9.9 -7.8 -22.7 -18.7 -3.3 -26.6 22.8 -28.3 29.0 -7.9 -1.3 -7.2 -17.1 1.3 -14.3 -9.5 3.3 -9.0 -10.7 20.8 10.6 5.5 -10.5 -22.3 -13.1 -15.4 -16.0 -3.0 3.7 11.6 5.5 -5.0 -0.6 19.8 -10.1 55.2 1.3 31.0 9.1 -2.6 0.6 -10.8 -19.2 -17.6 -16.2 32.6 38.0 5.6 -4.1 1.0 -9.7 -42.5 -7.5
+SERIES L2 EW16 cohort %: 44.4 -5.6 -7.2 -15.6 4.8 8.6 -33.5 -13.4 -9.4 -8.7 -3.3 -24.5 -20.5 -10.1 -27.7 24.2 -27.8 21.8 -12.0 -3.7 -10.6 -18.5 -4.7 -23.2 -8.2 12.9 -13.7 -5.2 23.2 5.4 5.6 -9.7 -19.2 -14.3 -18.8 -14.7 -0.6 14.8 6.3 3.9 0.2 1.4 7.1 -10.7 18.2 2.6 11.7 12.7 -7.3 -6.7 -4.4 -19.1 -16.8 -9.9 75.7 13.0 1.5 -5.0 -12.7 1.6 -41.1 -14.9
+CHECK rows 6030716 (S4 canon 6030760; S3 6022604) primary events 24433 (canon 24429; S3 24371) | mh10 vs R mismatches: nan 0 value 0 | non-increasing dates within segment 0 | segments 3544 | s4 extension errors 0
+Algorithm Id:(2aa7c73f89e9ccb67ef6e0f04ea8b228) completed in 2023.03 seconds at 42k data points per second. Processing total of 84,173,842 data points.
