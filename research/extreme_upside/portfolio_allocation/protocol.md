@@ -206,3 +206,23 @@ concentration improving return at a much larger drawdown, or cost sensitivity.
 - else C.
 
 A positive single configuration among the secondary grid does not change the classification.
+
+## Amendments
+### Amendment 1 (2026-11-28 ~22:45 UTC, after P47AUDIT v1, before any portfolio result) — fourth QC data revision
+- **Observation.** P47AUDIT v1 (backtest 4a6d853d…) used unchanged code. It built **6,030,716 rows / 24,429 → 24,433
+  primary events / 3,544 segments**, against the Stage 4.6 canonical 6,030,760 / 24,429 / 3,543. The sample still
+  has 2,989 securities, 2,949 with data. The S1-P5 population in 2021–25 now has 49,827 rows (S4.6 49,802).
+  - The run is INVALID (count constants) and kept.
+- **Change.** The P47 canonical panel is fixed at **6,030,716 rows / 24,433 primary events**
+  (`xup_p47_modes.py`). The Stage 4.6 panel cannot be rebuilt, because that would need security IDs, which must not
+  leave QC.
+- **Models.** The frozen RF and L2 specifications and code are unchanged. Their scores are re-derived
+  deterministically on the canonical P47 panel, with the same training windows and hyperparameters (L2 C = 0.01).
+  Exact numerical identity with Stage 4.6 scores is impossible after a data revision.
+  - New fingerprints: RF TEST split `bfc75e1b046c`, L2 folds a + b `e612f40b28bf`.
+  - P47MAIN reports a baseline reproduction line (Stage 4.5 C2 capture, next-open L2 payoff, L2 signal count) to
+    show the frozen pipeline behaves as before.
+- **Seen before this amendment:** counts and eligibility only (no portfolio return).
+- **P47MAIN v1** was already started with the old constants. It will be INVALID by construction and is kept; it
+  also serves as a determinism check against v2.
+- Nothing else changes.

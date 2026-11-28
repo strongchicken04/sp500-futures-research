@@ -10,6 +10,7 @@ from xup_s4_core import _o
 from xup_s45_core import *
 from xup_s46_core import *
 from xup_p47_engine import *
+import xup_s4_core as _s4c
 # endregion
 #
 # Portfolio allocation experiment P47 (research/extreme_upside/portfolio_allocation/protocol.md). Cohorts are built inside
@@ -17,6 +18,8 @@ from xup_p47_engine import *
 # accounting. Only aggregate portfolio statistics leave QC.
 
 NEUT = COST46["neutral"]
+# P47 Amendment 1: fourth QC data revision (P47AUDIT v1) -> canonical P47 panel
+_s4c.EXP_ROWS, _s4c.EXP_POS = 6030716, 24433
 P21 = (T0, _o(2022, 12, 31)); P23 = (_o(2023, 1, 1), T1)
 KEY = [("EW", 3), ("EW", 8), ("EW", 16), ("LIN", 16), ("R2", 16), ("T215", 16), ("ILLUS", 16), ("IVOL", 16), ("RAW", 16)]
 
@@ -254,6 +257,11 @@ class P47Modes:
         S = self.set_runtime_statistic
         self._s46_finish()
         cls = {}
+        g = self._s46_groups(volu=False)
+        mv = self._s45_mv("E1"); sl = (mv["date"] >= T0) & (mv["date"] <= T1)
+        eS = self._s45_evstats(mv, sl, g["STATE"], g["pop"], g["lab"]); eL = self._s45_evstats(mv, sl, g["L2"], g["pop"], g["lab"])
+        no = self._s45_payoff(np.nonzero(g["L2"])[0], NEUT)
+        S("M0 baseline reproduction", f"S4.5 C2 capture L2 {100 * eL['cap'][eS['elig']].mean():.1f}% vs STATE {100 * eS['cap'][eS['elig']].mean():.1f}% of {int(eS['elig'].sum())} (S4.6 panel 69.9/25.5 of 302) | next-open neutral L2 {100 * np.nanmean(no):+.2f}% (S4.6 -2.91%) | L2 signals {int(g['L2'].sum())} (S4.6 5497)")
         for sc in ("RF", "L2"):
             top, allc, info = self._p47_cohorts(sc, "S1", "main", 20)
             S(f"{sc} cohorts", f"S1 H20 2021-25: cohorts {len(top)} eligible/date med {int(np.median(info['n_elig']))} | top-16 slots {info['top']} filled {info['filled_top']} delisted {info['delist']}")

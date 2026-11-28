@@ -1,0 +1,27 @@
+### xup s4 P47AUDIT v1 | project 38061541 backtest 4a6d853d3bf995f3bdacb6cbfad1223e | INVALID: S4 CHECK not OK; S45 CHECK not OK; S46 CHECK not OK
+A L2 S1 2026 = cohorts 8 | eligible/date med 39 | top slots 128 filled 128
+A L2 S1 H10 = cohorts 125 first 2021-01-04 last 2025-12-10 | eligible/date min/med/max 28/39/49 | top-16 slots 2000 filled 2000 delisted-in-window 13 stale days 79
+A L2 S1 H20 = cohorts 62 first 2021-01-04 last 2025-11-11 | eligible/date min/med/max 31/39/49 | top-16 slots 992 filled 992 delisted-in-window 10 stale days 121
+A L2 S1 H40 = cohorts 31 first 2021-01-04 last 2025-10-14 | eligible/date min/med/max 32/39/49 | top-16 slots 496 filled 496 delisted-in-window 5 stale days 121
+A L2 S2 H20 = cohorts 62 first 2021-01-04 last 2025-11-11 | eligible/date min/med/max 29/34/41 | top-16 slots 992 filled 992 delisted-in-window 5 stale days 37
+A RF S1 2026 = cohorts 8 | eligible/date med 880 | top slots 128 filled 128
+A RF S1 H10 = cohorts 125 first 2021-01-04 last 2025-12-10 | eligible/date min/med/max 789/853/1024 | top-16 slots 2000 filled 2000 delisted-in-window 16 stale days 95
+A RF S1 H20 = cohorts 62 first 2021-01-04 last 2025-11-11 | eligible/date min/med/max 795/853/1020 | top-16 slots 992 filled 992 delisted-in-window 9 stale days 101
+A RF S1 H40 = cohorts 31 first 2021-01-04 last 2025-10-14 | eligible/date min/med/max 795/854/1020 | top-16 slots 496 filled 496 delisted-in-window 6 stale days 119
+A RF S2 H20 = cohorts 62 first 2021-01-04 last 2025-11-11 | eligible/date min/med/max 649/697/843 | top-16 slots 992 filled 992 delisted-in-window 4 stale days 41
+A accounting = 60 scheme x N runs passed capital-conservation assertions (sum of capital <= budget each cohort)
+A fingerprints = RF TEST-split bfc75e1b046c | L2 folds a+b e612f40b28bf | L2 C=0.01 | S1 L2 population rows 2021-25 49827 (S4.6 49802) | market sessions 5258 last 2026-08-27
+MEM = k 7.42 GB | after S45 arrays: RSS 8.18 GB peak 8.18 GB | after frozen RF scores: RSS 8.40 GB peak 8.76 GB | after feature compaction: RSS 5.09 GB peak 8.96 GB | end of mode: RSS 6.65 GB peak 8.96 GB
+P0 panel = mode P47AUDIT | sample securities 2989 with data 2949 | rows 6030716 | build 11 min
+S4 CHECK = FAILED rows 6030716 (S4 canon 6030760; S3 6022604) primary events 24433 (canon 24429; S3 24371) | mh10 vs R mismatches: nan 0 value 0 | non-increasing dates within segment 0 | segments 3544 | 
+S45 CHECK = FAILED path outcomes vs Stage 4, rows>=2016-06 3098017 (nan/value mismatches) A10:0/0 B5:0/0 B10:0/0 M10:0/0 L10:0/0 | s45 extension errors 0 | S4 FAILED
+S46 CHECK = FAILED raw OHLC rows>=2020-06 1984312 | raw close vs panel price mismatches 0 | missing 0 | S45 FAILED
+err None
+--- LOG ---
+MEM before S45 arrays: RSS 7.26 GB peak 7.42 GB
+MEM after S45 arrays: RSS 8.18 GB peak 8.18 GB
+MEM after frozen RF scores: RSS 8.40 GB peak 8.76 GB
+MEM after feature compaction: RSS 5.09 GB peak 8.96 GB
+MEM end of mode: RSS 6.65 GB peak 8.96 GB
+CHECK rows 6030716 (S4 canon 6030760; S3 6022604) primary events 24433 (canon 24429; S3 24371) | mh10 vs R mismatches: nan 0 value 0 | non-increasing dates within segment 0 | segments 3544 | s4 extension errors 0
+Algorithm Id:(4a6d853d3bf995f3bdacb6cbfad1223e) completed in 1734.62 seconds at 49k data points per second. Processing total of 84,170,612 data points.
