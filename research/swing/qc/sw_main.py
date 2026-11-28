@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 # (portfolio-level, per window) via runtime statistics. No security-level data, signals or trades leave QC.
 # Holdout discipline: SCREEN mode loads history only up to the end of the discovery window, so validation and holdout
 # data are never loaded.
-from sw_lib import encode62, pack
+from sw_lib import encode_txt, pack
 from sw_run import prep, run_universe, lookahead_suite
 from grids import configs
 
@@ -20,7 +20,7 @@ LO, HI = 0, 0                # config slice [LO, HI) of grids.configs(HYPS)
 HYPS = None
 CFG_SHA = "__SHA__"
 MODE = "SCREEN"
-ENGINE = "SWE-1.0"
+ENGINE = "SWE-1.1"
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB", "GLD", "SLV", "USO", "UNG",
        "TLT", "IEF", "SHY", "HYG", "LQD", "EEM", "EFA", "FXI"]
@@ -45,8 +45,9 @@ class SwingBatch(QCAlgorithm):
         self.add_equity("SPY", Resolution.DAILY)
         self.cfgs = configs(HYPS)[LO:HI]
         self.need = sorted(set(c["u"] for c in self.cfgs))
+        self.load_set = sorted(set(self.need) | ({"FUT"} if any(c["h"] == "H050" for c in self.cfgs) else set()))
         self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": []}
-        if "FUT" in self.need:
+        if "FUT" in self.load_set:
             for t, f in FUT:
                 self.syms["FUT"].append((t, self.add_future(f, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.BACKWARDS_RATIO,
                                                             data_mapping_mode=DataMappingMode.OPEN_INTEREST, contract_depth_offset=0).symbol))
@@ -59,7 +60,9 @@ class SwingBatch(QCAlgorithm):
         if "CRY" in self.need:
             for t in CRY:
                 self.syms["CRY"].append((t, self.add_crypto(t, Resolution.DAILY, Market.COINBASE).symbol))
+        self.vix = self.add_index("VIX", Resolution.DAILY).symbol if "ETF" in self.need else None
         self.data = {}
+        self.aux = {}
         self.queue = list(self.need)
         self.res = {}
         self.meta = {}
@@ -96,7 +99,7 @@ class SwingBatch(QCAlgorithm):
             wk[conv] = int((dd.dayofweek >= 5).sum())
         self.shift = "end" if wk["end"] <= wk["start"] else "start"
         self.meta["conv"] = f"{self.shift} wkend(end)={wk['end']} wkend(start)={wk['start']}"
-        for u in self.need:
+        for u in self.load_set:
             insts = []
             for t, s in self.syms[u]:
                 try:
@@ -118,6 +121,15 @@ class SwingBatch(QCAlgorithm):
                 if bad_hl:
                     self.meta.setdefault("hlfix", []).append(f"{t}:{bad_hl}")
             self.data[u] = insts
+            for x in insts:
+                self.aux[x["t"]] = (x["dates"], x["c"])
+        if self.vix is not None:
+            vf = self._frame(self.vix, datetime(2018, 1, 1))
+            if vf is not None:
+                vd = self._dates(vf["time"], self.shift)
+                vc = vf["close"].values.astype(float)
+                ok = np.isfinite(vc) & (vc > 0)
+                self.aux["VIX"] = (vd[ok], vc[ok])
         self.meta["load_s"] = round(time.time() - self.t0, 1)
         self.loaded = True
 
@@ -139,11 +151,12 @@ class SwingBatch(QCAlgorithm):
         if not insts:
             self.err.append(f"no data {u}")
             return
-        res, info, _ = run_universe(insts, cf, WIN[MODE][u])
+        res, info, _ = run_universe(insts, cf, WIN[MODE][u], aux=self.aux)
         self.res[u] = (cf, res)
-        la = lookahead_suite(insts, cf)
-        self.meta[f"win {u}"] = f"n_inst {len(insts)} " + " ".join(f"{k}={v}" for k, v in info.items())
-        self.meta[f"la {u}"] = f"tests {len(la)} violations {sum(1 for v in la.values() if v)}"
+        la = lookahead_suite(insts, cf, self.aux)
+        w = info.get("DISC") or ("-",) * 6
+        self.meta[f"u {u}"] = (f"n_inst {len(insts)} K {info['K']} {info['sec']}s | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} "
+                               f"BH_S {w[5]} | lookahead tests {len(la)} violations {sum(1 for v in la.values() if v)}")
 
     def on_end_of_algorithm(self):
         S = self.set_runtime_statistic
@@ -160,16 +173,16 @@ class SwingBatch(QCAlgorithm):
         for c in self.cfgs:
             cf, res = self.res.get(c["u"], (None, None))
             if res is None or res.get("DISC") is None:
-                recs.append("zzzzzzzzzzzzzzz")
+                recs.append("NA,NA,NA,NA,NA,NA")
                 continue
-            recs.append(encode62(res["DISC"], cf.index(c)))
-        chunks = pack(["".join(recs[i:i + 13]) for i in range(0, len(recs), 13)], maxlen=198)
-        # each chunk = one group of 13 records (195 chars); pack() keeps them separate because 2 x 195 > 198
-        for i, ch in enumerate(chunks):
+            recs.append(encode_txt(res["DISC"], cf.index(c)))
+        chunks = pack(recs, maxlen=198)
+        for i, ch in enumerate(chunks[:44]):
             S(f"Z{i:02d}", ch)
-        S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)}")
+        S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)} recs {len(recs)}")
         S("M time", f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')}")
-        S("M info", " | ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("win", "la")))[:200])
-        S("M info2", (" | ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("win", "la"))))[200:400] or "-")
+        for k, v in self.meta.items():
+            if k.startswith("u "):
+                S("M " + k, v[:200])
         if self.err or self.meta.get("hlfix"):
             S("ERR" if self.err else "M hlfix", (" ; ".join(self.err) + " hl " + ",".join(self.meta.get("hlfix", [])))[:200])

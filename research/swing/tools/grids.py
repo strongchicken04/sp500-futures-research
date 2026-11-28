@@ -45,10 +45,25 @@ G = {
     "H056": ({"k": [1.5, 2], "split": ["lo", "hi"], "H": [1, 3, 5]}, "ETF FUT CRY"),
     "H057": ({"n": [3, 4], "H": [2, 5, 10]}, "FUT ETF CRY"),
     "H059": ({"n": [2, 3, 4, 5], "H": [1, 3, 5], "mode": ["cont", "fade"]}, "FUT ETF CRY FX"),
+    # cross-sectional / cross-asset (qc/sw_xs.py, engine SWE-1.1)
+    "H009": ({"k": [1, 3, 5], "H": [1, 3, 5]}, "ETF"),
+    "H023": ({"k": [20, 60, 120, 250], "s": [0, 5], "top": [3, 5]}, "FUT ETF"),
+    "H026": ({"k": [20, 60, 120], "top": [2, 3]}, "ETF"),
+    "H027": ({"k": [20, 40, 60, 120, 250], "tv": [10, 15], "lb": [20, 60]}, "FUT ETF"),
+    "H029": ({"p": [80, 90], "k": [1, 3], "H": [3, 5, 10]}, "ETF"),
+    "H030": ({"r": [1.2, 1.3, 1.5], "H": [5, 10, 20]}, "ETF"),
+    "H046": ({"n": [20, 50, 200]}, "ETF FUT"),
+    "H047": ({"n": [20, 60], "z": [1.5, 2], "H": [10, 20]}, "ETF"),
+    "H048": ({"k": [1, 5, 20], "H": [1, 5, 10]}, "ETF FUT"),
+    "H049": ({"n": [20, 50, 100]}, "ETF"),
+    "H050": ({"k": [1, 5], "thr": [1, 2], "H": [1, 5, 10]}, "FX"),
+    "H052": ({"n": [20, 60], "e": [0.3, 0.4]}, "FUT ETF CRY"),
+    "H053": ({"k": [60, 120, 250], "p": [70, 80]}, "FUT ETF"),
+    "H054": ({"b": [0.5, 0.6, 0.7], "H": [10, 20]}, "ETF"),
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-LONG_ONLY_HYP = {"H045"}
+LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056"}     # need volume -> never FX
 
 IMPL_NOTES = """
@@ -67,6 +82,24 @@ H040: weekly bars = weeks completed BEFORE the current week (strictly no partial
 H044: hold exactly one daily bar starting on weekday d (UTC calendar).
 H045: entry at the open after the close with k1 business days left in the month; exit at the open after the k2-th
       trading day of the new month (registry said close of day k2: one-bar difference, applied identically).
+H009: 'deciles' = max(1, round(0.1 x N)) names; position held H days, re-ranked every H bars.
+H023: weekly rebalance on the first trading day of each ISO week; s = skip of the most recent s bars.
+H026: sectors XLK..XLB ranked by k-day return minus SPY's; weekly rebalance.
+H027: underlying A1 rule with k from the H001 grid; weight = target vol / realised vol (lookback lb), capped at 3x,
+      rebalanced daily with costs. Sharpe is nearly invariant to tv (only the cap binds), registered grid kept.
+H029/H030: traded instruments SPY QQQ IWM DIA (H029) and SPY QQQ (H030); VXX short leg not testable in DISC (VXX data
+      from 2018).
+H046: market-on-close entry and market-on-open exit assumed (cost charged twice per night).
+H047: pairs GLD/SLV XLE/USO TLT/IEF SPY/QQQ EEM/FXI HYG/LQD; dir +1 = long-spread entries only, -1 = short-spread only.
+H048: signal TLT -> SPY QQQ IWM DIA (ETF), ZN -> ES NQ YM RTY (FUT); dir +1 = long equity after a positive bond
+      k-day return, dir -1 = short equity after a negative one.
+H049: SPY QQQ IWM DIA long while HYG/LQD > SMA(n) (dir +1) / short while below (dir -1).
+H050: CL -> USDCAD (inverse), GC -> AUDUSD; thr in units of the commodity's 250-day sd of k-day returns.
+H052: components fixed at H003(n=50, m=20) and H008(n=20, z=2, H=10); ER(n) > e selects trend; holding cap 40.
+H053: H023 with s=5, top=3, weekly; active only if the market (SPY / ES) 60-day return > 0 or 20-day vol percentile
+      (250) < p.
+H054: breadth = share of the ETF universe above SMA200; traded SPY QQQ IWM DIA. FUT version not run (needs the ETF
+      panel inside the FUT universe).
 All: trades start only after 252 bars of history per instrument (warm-up); fills at the next open (stop/limit entries
       intraday on the next bar); weights = 1 % / 20-day volatility, capped at 2x, fixed for the life of the trade.
 """

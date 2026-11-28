@@ -1,0 +1,7662 @@
+{
+ "batch": "B002",
+ "engine": "SWE-1.1",
+ "mode": "SCREEN",
+ "slice": [
+  572,
+  1400
+ ],
+ "sha": "c9c05f9b95c4",
+ "created": "2026-11-28T23:53:06Z",
+ "windows": "DISC: FUT/ETF/FX data start..2017-12-31, CRY 2015-01-01..2020-12-31 (history loaded only to these dates)",
+ "cost_model": "C1 (qc/sw_run.py cost_of; costs.md)",
+ "impl_notes": "\nH006: n=10 with c=12 is infeasible and skipped. Swing low/high for the exit uses confirmed fractals with k=3.\nH013: shock normalised by the prior day's ATR(20).\nH015: compression = 250-day percentile of Bollinger width(20, 2 sd) on the prior bar; the 'ATR stop' is 2 x ATR(14)\n      intraday from the signal close.\nH017: short mirror = close within (1/p) of the 252-day closing low.\nH019/H020: the primary registered direction is short for H019 (failed high) and long for H020; the mirror direction is\n      tested as registered. H019 stop = the failed bar's extreme (intraday); H020 exit = close beyond the sweep bar's\n      extreme (close-based, as registered).\nH021: 'new 20-day low at least k bars after the prior 20-day low', close back above the prior low.\nH033: 'volume trend(10) < 0' = 5-day mean volume below the preceding 5-day mean.\nH038: limit entry at the gap edge, valid while the close is beyond it; close-stop at the far edge of the gap.\nH040: weekly bars = weeks completed BEFORE the current week (strictly no partial-week information).\nH044: hold exactly one daily bar starting on weekday d (UTC calendar).\nH045: entry at the open after the close with k1 business days left in the month; exit at the open after the k2-th\n      trading day of the new month (registry said close of day k2: one-bar difference, applied identically).\nH009: 'deciles' = max(1, round(0.1 x N)) names; position held H days, re-ranked every H bars.\nH023: weekly rebalance on the first trading day of each ISO week; s = skip of the most recent s bars.\nH026: sectors XLK..XLB ranked by k-day return minus SPY's; weekly rebalance.\nH027: underlying A1 rule with k from the H001 grid; weight = target vol / realised vol (lookback lb), capped at 3x,\n      rebalanced daily with costs. Sharpe is nearly invariant to tv (only the cap binds), registered grid kept.\nH029/H030: traded instruments SPY QQQ IWM DIA (H029) and SPY QQQ (H030); VXX short leg not testable in DISC (VXX data\n      from 2018).\nH046: market-on-close entry and market-on-open exit assumed (cost charged twice per night).\nH047: pairs GLD/SLV XLE/USO TLT/IEF SPY/QQQ EEM/FXI HYG/LQD; dir +1 = long-spread entries only, -1 = short-spread only.\nH048: signal TLT -> SPY QQQ IWM DIA (ETF), ZN -> ES NQ YM RTY (FUT); dir +1 = long equity after a positive bond\n      k-day return, dir -1 = short equity after a negative one.\nH049: SPY QQQ IWM DIA long while HYG/LQD > SMA(n) (dir +1) / short while below (dir -1).\nH050: CL -> USDCAD (inverse), GC -> AUDUSD; thr in units of the commodity's 250-day sd of k-day returns.\nH052: components fixed at H003(n=50, m=20) and H008(n=20, z=2, H=10); ER(n) > e selects trend; holding cap 40.\nH053: H023 with s=5, top=3, weekly; active only if the market (SPY / ES) 60-day return > 0 or 20-day vol percentile\n      (250) < p.\nH054: breadth = share of the ETF universe above SMA200; traded SPY QQQ IWM DIA. FUT version not run (needs the ETF\n      panel inside the FUT universe).\nAll: trades start only after 252 bars of history per instrument (warm-up); fills at the next open (stop/limit entries\n      intraday on the next bar); weights = 1 % / 20-day volatility, capped at 2x, fixed for the life of the trade.\n",
+ "configs": [
+  {
+   "id": "E-B002-0000",
+   "hash": "68ccd1cc4caba5a8",
+   "h": "H008",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0001",
+   "hash": "22143d57a89aff99",
+   "h": "H008",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0002",
+   "hash": "15c9d6eeecb30a0a",
+   "h": "H008",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0003",
+   "hash": "f90827a985f9ea13",
+   "h": "H008",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0004",
+   "hash": "3404bbb7491a280a",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0005",
+   "hash": "4b4234cee0891e2b",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0006",
+   "hash": "846305471ea6dd24",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0007",
+   "hash": "8d260fdf0cdd5452",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0008",
+   "hash": "0470f9c535eda3c8",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0009",
+   "hash": "e70e0256a6517fb7",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0010",
+   "hash": "76e5dc00a004ffc5",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0011",
+   "hash": "e36aa0fc1f30856b",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0012",
+   "hash": "4ecde7f421a0cbe9",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0013",
+   "hash": "95bceaa6022ece01",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0014",
+   "hash": "5d42487d07a4e9c6",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0015",
+   "hash": "831e387a6bdbe737",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0016",
+   "hash": "039d45dabc058640",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0017",
+   "hash": "8026f8c220a72434",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0018",
+   "hash": "a63ccde3afbf6133",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0019",
+   "hash": "5a51fc11c00c363c",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0020",
+   "hash": "c943a211a75c3c9d",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0021",
+   "hash": "aebea9ef26650c31",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0022",
+   "hash": "d668edf2e6122e1f",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0023",
+   "hash": "ccbd3ff489c1acda",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0024",
+   "hash": "d85a19a529fba4fd",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0025",
+   "hash": "d1bb374741044320",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0026",
+   "hash": "0db3455062ed1e07",
+   "h": "H008",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0027",
+   "hash": "98dcec8eab95d1a7",
+   "h": "H008",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0028",
+   "hash": "b9c92306989f57a7",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0029",
+   "hash": "5044097d0e5c969c",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0030",
+   "hash": "bdfe8703b07353dc",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0031",
+   "hash": "430a1850ed8b35b0",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0032",
+   "hash": "13c798134610c8ee",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0033",
+   "hash": "f1f028a2c90e3ee7",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0034",
+   "hash": "b92a8b2e5302fc91",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0035",
+   "hash": "bf20863b4e20c939",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0036",
+   "hash": "7bc417be52b41572",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0037",
+   "hash": "237970c7b69e5118",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0038",
+   "hash": "6c472e37ff4b0d53",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0039",
+   "hash": "578cf02755015e50",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0040",
+   "hash": "cb1d0170d1083210",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0041",
+   "hash": "ab18dafe2f61a2b1",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0042",
+   "hash": "e08408d8804a5661",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0043",
+   "hash": "7a50cce0520a178d",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0044",
+   "hash": "2fefce83aaf4db7f",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0045",
+   "hash": "0d3e0930b01e5b38",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0046",
+   "hash": "6dc8ff9682d499d3",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0047",
+   "hash": "f4f9ecdb53ea453f",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0048",
+   "hash": "1cd45f676715995a",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0049",
+   "hash": "531052205fbbbd40",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0050",
+   "hash": "9f0cfcdf61f4b790",
+   "h": "H008",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0051",
+   "hash": "1372f63c547069b1",
+   "h": "H008",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0052",
+   "hash": "cab8100d38089b2c",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0053",
+   "hash": "584a5f2a9290f48a",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0054",
+   "hash": "c8f1bf7b747855b5",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0055",
+   "hash": "c64637012b755499",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0056",
+   "hash": "4f737034e2e6e0a4",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0057",
+   "hash": "2b4790fdd3f10c48",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0058",
+   "hash": "9a47b67ec689102a",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0059",
+   "hash": "46a3f8958e9cc4cc",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0060",
+   "hash": "d694983e61698faf",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0061",
+   "hash": "c9637a97ee98487a",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0062",
+   "hash": "75f0d07bd58d9525",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0063",
+   "hash": "81c7e57e8165b967",
+   "h": "H008",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "z": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0064",
+   "hash": "cfbae21d4809e1cc",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0065",
+   "hash": "7b8dcc06d306ef57",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0066",
+   "hash": "ab247b1c8e2f8b2d",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0067",
+   "hash": "40f16141ecfa4f55",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0068",
+   "hash": "99b3fcbf97e2ddcc",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0069",
+   "hash": "f1dc54a38e45db49",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0070",
+   "hash": "615d7467ad01dc00",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0071",
+   "hash": "58d98de73ca331d7",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0072",
+   "hash": "febb3b5458359e46",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0073",
+   "hash": "55cb4b892be58ab7",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0074",
+   "hash": "bb9855dcc30b452c",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0075",
+   "hash": "d91a91e84b7c54a9",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0076",
+   "hash": "d15845240cbef345",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0077",
+   "hash": "c84a5084597e9ebe",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0078",
+   "hash": "45d482f6b122649c",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0079",
+   "hash": "29eb648c2940f3b0",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0080",
+   "hash": "9736ad0fad3cdeb9",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0081",
+   "hash": "4cdfb4ed89216728",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0082",
+   "hash": "9cb141c46781123e",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0083",
+   "hash": "7eeaea2b732347ca",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0084",
+   "hash": "952aa471d2367d69",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0085",
+   "hash": "294161bc6df573f5",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0086",
+   "hash": "ce0801588de65dc4",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0087",
+   "hash": "92174121f91d1e2f",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0088",
+   "hash": "f8f02e65bc982f23",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0089",
+   "hash": "fb9157b841cb1f5f",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0090",
+   "hash": "c581b643a982bd9e",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0091",
+   "hash": "41b1c36b0189d829",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0092",
+   "hash": "2251a29c92304869",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0093",
+   "hash": "367f2e848bf1e17a",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0094",
+   "hash": "a1715df547db0620",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0095",
+   "hash": "50092d6083791771",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0096",
+   "hash": "ce904014884fee8b",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0097",
+   "hash": "fa0d212fe6a3bd6c",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0098",
+   "hash": "87adb86efd267495",
+   "h": "H010",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0099",
+   "hash": "7dd46ba3aa99b6ab",
+   "h": "H010",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0100",
+   "hash": "28da8c84c83e11a9",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0101",
+   "hash": "45889a3cd7d2f51f",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0102",
+   "hash": "8277e3ffa264cfa0",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0103",
+   "hash": "9f2cf634d02971f8",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0104",
+   "hash": "36a20cb4be34fb0c",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0105",
+   "hash": "74cfa068f1623a95",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0106",
+   "hash": "e94e7c200dcf8a3e",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0107",
+   "hash": "c91e40f3f5c09ccb",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0108",
+   "hash": "e75a787c4a5c1a1d",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0109",
+   "hash": "2cc52f63d1b515f3",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0110",
+   "hash": "17d2025531183a6a",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0111",
+   "hash": "ac8fc30f43591a00",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0112",
+   "hash": "11672ecbd73ee5c6",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0113",
+   "hash": "a0d684c4a112b564",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0114",
+   "hash": "6607fc8ba5d34f99",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0115",
+   "hash": "f93be3a8d86e010d",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0116",
+   "hash": "601aa24885572803",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0117",
+   "hash": "a0e971f5909410f7",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0118",
+   "hash": "8e1fe537bc5334e7",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0119",
+   "hash": "9c9eb6013cdd44ee",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0120",
+   "hash": "cbd59b5f887515a7",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0121",
+   "hash": "a158f22f49c06a9d",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0122",
+   "hash": "571ec7949002de3b",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0123",
+   "hash": "b808baee1bd7c5d0",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0124",
+   "hash": "a8fa3eda035b0333",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0125",
+   "hash": "0a271fb8280b5f9c",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0126",
+   "hash": "9524f26260041ef6",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0127",
+   "hash": "98470ad408e55fcb",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0128",
+   "hash": "5f6af2d645bf80af",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0129",
+   "hash": "6fb9255d9aaca41a",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0130",
+   "hash": "9df8e1fd6ba9907b",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0131",
+   "hash": "a53d2d1d48e6ca6f",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0132",
+   "hash": "d8a1cef3e12d0d8c",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0133",
+   "hash": "2e711b7e55983f01",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0134",
+   "hash": "3b65ee7d30797fe1",
+   "h": "H010",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0135",
+   "hash": "204bbdd7fa1b09d3",
+   "h": "H010",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0136",
+   "hash": "05f498cd1934905f",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0137",
+   "hash": "09a9781ac31a8275",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0138",
+   "hash": "a15ca713f6e482ed",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0139",
+   "hash": "67367e1cd9b49ea7",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0140",
+   "hash": "4fa9eadbe285a480",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0141",
+   "hash": "cc099654c7c1439b",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0142",
+   "hash": "6f565c1cfc23a308",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0143",
+   "hash": "b0e7f95fe724b9f9",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0144",
+   "hash": "91913635716f0578",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0145",
+   "hash": "feaf9abe5f16169c",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0146",
+   "hash": "ef04f1d015b104af",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0147",
+   "hash": "89b45aefcc9c329d",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0148",
+   "hash": "21545e3569d5b671",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0149",
+   "hash": "3071418b1ea8f3a6",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0150",
+   "hash": "27064f060f7375d1",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0151",
+   "hash": "7096f75bca8d602c",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0152",
+   "hash": "f08f35eec37c7c00",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0153",
+   "hash": "03f41e968ad01cb0",
+   "h": "H010",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "s": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0154",
+   "hash": "ddf8483307d35198",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0155",
+   "hash": "678d7005105a7371",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0156",
+   "hash": "58df44f160f22465",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0157",
+   "hash": "1c044564addf63ed",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0158",
+   "hash": "e85efc11505148d2",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0159",
+   "hash": "c9415292e9a22bd7",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0160",
+   "hash": "a431fbd88643e57e",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0161",
+   "hash": "0942df26a4767b75",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0162",
+   "hash": "feaf90ad66577512",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0163",
+   "hash": "0e477c40257c8bb3",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0164",
+   "hash": "4b76cb405d710293",
+   "h": "H011",
+   "u": "ETF",
+   "dir": 1,
+   "n": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0165",
+   "hash": "524b40acc6e0624d",
+   "h": "H011",
+   "u": "ETF",
+   "dir": -1,
+   "n": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0166",
+   "hash": "a982cd26d74601c2",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0167",
+   "hash": "2f0dca276208616c",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0168",
+   "hash": "b4d0a68b5e4471a3",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0169",
+   "hash": "d9628bce914c73ae",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0170",
+   "hash": "7920f373f1d68196",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0171",
+   "hash": "7db650f3d2f1a2d0",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0172",
+   "hash": "f66c16ee68b69ea5",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0173",
+   "hash": "5a2a5366b1482bf3",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0174",
+   "hash": "ef79acf76ae59a91",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0175",
+   "hash": "c393ff9df66532eb",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0176",
+   "hash": "c438e87a9c52e730",
+   "h": "H011",
+   "u": "FUT",
+   "dir": 1,
+   "n": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0177",
+   "hash": "21eb2c5e13ffc03d",
+   "h": "H011",
+   "u": "FUT",
+   "dir": -1,
+   "n": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0178",
+   "hash": "80ab87646f1c80a8",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0179",
+   "hash": "50e2408d48c39f93",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0180",
+   "hash": "01d754cb8505036d",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0181",
+   "hash": "7444a8a4bae776bc",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0182",
+   "hash": "8a67d8828e5baa41",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0183",
+   "hash": "10daa4a3736f958a",
+   "h": "H011",
+   "u": "CRY",
+   "dir": 1,
+   "n": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0184",
+   "hash": "8154ceb1d3e0b513",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0185",
+   "hash": "32f5b3eb79639f8d",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0186",
+   "hash": "9eb7eecadac772ad",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0187",
+   "hash": "426edf3b355caa3a",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0188",
+   "hash": "1aea2f48b0b7bd4f",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0189",
+   "hash": "071892876938fc4b",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0190",
+   "hash": "dc4f86d8e42fa5af",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0191",
+   "hash": "506ef00e28226449",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0192",
+   "hash": "4c6eaa2475a2f6ca",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.2,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0193",
+   "hash": "dc3d04a77bcde1fd",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.2,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0194",
+   "hash": "aa9268e1b8f15b4d",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0195",
+   "hash": "e9c99fe386d49cc5",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0196",
+   "hash": "d3c3adc15a78bc45",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0197",
+   "hash": "7c7f418a64fcbc7b",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0198",
+   "hash": "bb292bc159d79463",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.3,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0199",
+   "hash": "294895fbbe0f167a",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.3,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0200",
+   "hash": "32a0d263d7a9ea42",
+   "h": "H012",
+   "u": "ETF",
+   "dir": 1,
+   "q": 0.3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0201",
+   "hash": "1975229feca6a74a",
+   "h": "H012",
+   "u": "ETF",
+   "dir": -1,
+   "q": 0.3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0202",
+   "hash": "861c4489e64fdee7",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0203",
+   "hash": "07a76cf069e4d8a3",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0204",
+   "hash": "73489e168ac1738a",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0205",
+   "hash": "bd566cde91b00b00",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0206",
+   "hash": "2a778a7af9f58186",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0207",
+   "hash": "f98cd26c7028d447",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0208",
+   "hash": "9baab37e7fab39d0",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0209",
+   "hash": "dc01798079afa2f9",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0210",
+   "hash": "62de3af0b41f1aad",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.2,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0211",
+   "hash": "5bbec14907c5d0ee",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.2,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0212",
+   "hash": "5666e8adfa5ac685",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0213",
+   "hash": "2f2dfa578b2508bc",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0214",
+   "hash": "de3662ad1aa3a772",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0215",
+   "hash": "cad4c709c6d4acbe",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0216",
+   "hash": "1b7c47fffa11104b",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.3,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0217",
+   "hash": "372eceaba87d7a92",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.3,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0218",
+   "hash": "6e5b91365092aa70",
+   "h": "H012",
+   "u": "FUT",
+   "dir": 1,
+   "q": 0.3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0219",
+   "hash": "efdd776c993db131",
+   "h": "H012",
+   "u": "FUT",
+   "dir": -1,
+   "q": 0.3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0220",
+   "hash": "65eb233d14e697a1",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0221",
+   "hash": "e5c6e0c9be848b2e",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0222",
+   "hash": "2ecb8d587d0d3dca",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0223",
+   "hash": "876350e5ae4e8151",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0224",
+   "hash": "debc85092974f5d7",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0225",
+   "hash": "96917f340ac3c414",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0226",
+   "hash": "f1c024d4a16de082",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0227",
+   "hash": "f57a84ca3ae01679",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0228",
+   "hash": "d1917f033f37eda4",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0229",
+   "hash": "f3357bffe564f5e2",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0230",
+   "hash": "30e3a463b2bfdd79",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0231",
+   "hash": "c3eb31a307a0a6b3",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0232",
+   "hash": "56033021a18d5a74",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0233",
+   "hash": "2da9b865bb98f44c",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0234",
+   "hash": "1b7018ae297ea5bf",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0235",
+   "hash": "9f2b2afc7624e4c7",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0236",
+   "hash": "716fcf87a3281ed6",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0237",
+   "hash": "765c9ec53c4cc3b2",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0238",
+   "hash": "94b06e9e29b245e7",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0239",
+   "hash": "2142192eb719271d",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0240",
+   "hash": "74db7cba6ae14609",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0241",
+   "hash": "b39c582dac5c65d0",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0242",
+   "hash": "ef148fe30f18b40f",
+   "h": "H013",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0243",
+   "hash": "20c5c8e1de793b70",
+   "h": "H013",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0244",
+   "hash": "bbe251660929bbc2",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0245",
+   "hash": "a77ea31b5c439b38",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0246",
+   "hash": "d5d4cf5a2e4cf3c9",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0247",
+   "hash": "f384d32a3d4a07c4",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0248",
+   "hash": "8f4c5d6c1909cf78",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0249",
+   "hash": "e840283231681ea9",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0250",
+   "hash": "621e05453ce32898",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0251",
+   "hash": "3f38c4bb632eeda0",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0252",
+   "hash": "1c076281c30826e2",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0253",
+   "hash": "e2a15ddc9be9e2a3",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0254",
+   "hash": "d0c7285e39422db3",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0255",
+   "hash": "689e638d43b99815",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0256",
+   "hash": "8c4e12d7f998f38b",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0257",
+   "hash": "842d3b1af1b34874",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0258",
+   "hash": "b7790d0ae7b17fe4",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0259",
+   "hash": "c2ec404adeed45db",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0260",
+   "hash": "3b117f1a9123db17",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0261",
+   "hash": "2c2b3be612664483",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0262",
+   "hash": "e9fcad97f36822f1",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0263",
+   "hash": "c8ad9a5fb2b1ddcc",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0264",
+   "hash": "4b22ef6d86bc8b59",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0265",
+   "hash": "15d2acdcc12c2718",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0266",
+   "hash": "eee5485061df2aa0",
+   "h": "H013",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0267",
+   "hash": "d172500da5aeccf0",
+   "h": "H013",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0268",
+   "hash": "56d9048313c5c472",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0269",
+   "hash": "0347007fe6701a81",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0270",
+   "hash": "f2398050168f3b70",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0271",
+   "hash": "68c79d30ca365444",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0272",
+   "hash": "ae8e7572530b2462",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0273",
+   "hash": "006d9d162fe9a24a",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0274",
+   "hash": "ba4402ece4e8c54c",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0275",
+   "hash": "086195f17bbc5c06",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0276",
+   "hash": "b495a9034c4f451c",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0277",
+   "hash": "07fef0b47515b6d1",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0278",
+   "hash": "ecfd61077899e285",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0279",
+   "hash": "1257bee0100e8dff",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0280",
+   "hash": "4ed859fd8d641d36",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0281",
+   "hash": "9dfa59dd9f0f3808",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0282",
+   "hash": "1782284fead710a2",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0283",
+   "hash": "8f21b3c9d7425bc5",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0284",
+   "hash": "6429fe79e3fd6ae7",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0285",
+   "hash": "134276f16ec45f25",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0286",
+   "hash": "a7df31126318b4e7",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0287",
+   "hash": "0758ecc5b6a6e3d7",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0288",
+   "hash": "50e1dd795a27ee72",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0289",
+   "hash": "1fb35d1369068e1a",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0290",
+   "hash": "df283e21a8d4d1f5",
+   "h": "H013",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0291",
+   "hash": "b45c2c19016dadce",
+   "h": "H013",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0292",
+   "hash": "87772283727a221a",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0293",
+   "hash": "3634c66ebd7a5a97",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0294",
+   "hash": "8a4123df7b893d2e",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0295",
+   "hash": "05f513a998232627",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0296",
+   "hash": "6f7184595d506d75",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0297",
+   "hash": "b6045b05a43f8ef9",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0298",
+   "hash": "3750ed15e0d12a7b",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0299",
+   "hash": "87c70b3d76619e17",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0300",
+   "hash": "63e242d78e797f34",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0301",
+   "hash": "9344d52fd4e9a639",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0302",
+   "hash": "95c4a546b6c10d76",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0303",
+   "hash": "97cec5762d6d088a",
+   "h": "H013",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0304",
+   "hash": "cb397c7a2c36d93a",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0305",
+   "hash": "57ad7f4f3fb0a7b8",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0306",
+   "hash": "4128a0746b4b5256",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0307",
+   "hash": "7f97e0838919ee89",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0308",
+   "hash": "915d31e705eb4bb6",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0309",
+   "hash": "ba1f613d2ee9564a",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0310",
+   "hash": "11f9678ba0ffe320",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0311",
+   "hash": "6950bd7f41925fb8",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0312",
+   "hash": "a7d9eb554fe1f780",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0313",
+   "hash": "378e2ebbc6b2919d",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0314",
+   "hash": "e76f5907a75859fe",
+   "h": "H014",
+   "u": "FUT",
+   "dir": 1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0315",
+   "hash": "17c728dcb1f6d3ba",
+   "h": "H014",
+   "u": "FUT",
+   "dir": -1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0316",
+   "hash": "52be78aa26daef4c",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0317",
+   "hash": "c2d77adb3ed95241",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0318",
+   "hash": "edaefa11412f2207",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0319",
+   "hash": "49f47af1dfd0bdbf",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0320",
+   "hash": "1c13cea1a8d9350d",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0321",
+   "hash": "f6b05a0bf0777254",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0322",
+   "hash": "fe561ccd90ebcd06",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0323",
+   "hash": "5afd5b3e81b66342",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0324",
+   "hash": "f491f73c21e758d9",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0325",
+   "hash": "c7cb578c4312f816",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0326",
+   "hash": "1bd4690d65a22b23",
+   "h": "H014",
+   "u": "ETF",
+   "dir": 1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0327",
+   "hash": "b4174af4c91df4d4",
+   "h": "H014",
+   "u": "ETF",
+   "dir": -1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0328",
+   "hash": "d5ff7c397d1f1298",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0329",
+   "hash": "fdcb755aa76fda68",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0330",
+   "hash": "8c3134294fdeff6a",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0331",
+   "hash": "f28edde9c2dfbef1",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0332",
+   "hash": "0409beb27251f261",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0333",
+   "hash": "53068eb807a8af7c",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0334",
+   "hash": "4cc8b7b1799208be",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0335",
+   "hash": "8034d45da2539a2d",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0336",
+   "hash": "0441aba5fd1557f0",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0337",
+   "hash": "ac08385f4ff52b4a",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0338",
+   "hash": "d2e6942a1ff6c6df",
+   "h": "H014",
+   "u": "FX",
+   "dir": 1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0339",
+   "hash": "6883e298df78a712",
+   "h": "H014",
+   "u": "FX",
+   "dir": -1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0340",
+   "hash": "1b9e3614e5d196de",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0341",
+   "hash": "bfea63c41b5baa38",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0342",
+   "hash": "e2b72b7d68fc8a4a",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 55,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0343",
+   "hash": "1dda36c93774a0f5",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 55,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0344",
+   "hash": "63265e013d304188",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 100,
+   "m": 10
+  },
+  {
+   "id": "E-B002-0345",
+   "hash": "1e45e86fc53a33c1",
+   "h": "H014",
+   "u": "CRY",
+   "dir": 1,
+   "n": 100,
+   "m": 20
+  },
+  {
+   "id": "E-B002-0346",
+   "hash": "9a69d752a2379d55",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0347",
+   "hash": "1cca42074cadef2d",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0348",
+   "hash": "83336bc13fbe5d99",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0349",
+   "hash": "6145369e856892eb",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0350",
+   "hash": "0f744847f4c0c310",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0351",
+   "hash": "c5fc039e9e7816b5",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0352",
+   "hash": "612a09b9c35aa7d1",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0353",
+   "hash": "9962bf31fafa7dbf",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0354",
+   "hash": "25ff338c31affed5",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0355",
+   "hash": "cb670016e042c178",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0356",
+   "hash": "b2ec404b2b4d3b5f",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0357",
+   "hash": "1f90cf7de4310f01",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0358",
+   "hash": "2b79e68392c1b3a2",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0359",
+   "hash": "79caf63420fe8c1b",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0360",
+   "hash": "4205d579a44e46b6",
+   "h": "H015",
+   "u": "FUT",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0361",
+   "hash": "2e60682b6f8b63eb",
+   "h": "H015",
+   "u": "FUT",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0362",
+   "hash": "e6f326960ecd5861",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0363",
+   "hash": "742193547ae75bb0",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0364",
+   "hash": "a1c3926753cd19fb",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0365",
+   "hash": "4e77ad6ae02cdbbe",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0366",
+   "hash": "6d544db79bc08bf1",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0367",
+   "hash": "2ef14936d7d2efcf",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0368",
+   "hash": "2c033c7cd3aa5078",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0369",
+   "hash": "cc2aac2421bc70fb",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0370",
+   "hash": "39d10b2973ded184",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0371",
+   "hash": "b66f92ba6374a56b",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0372",
+   "hash": "996aca54f2cc396e",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0373",
+   "hash": "98fce2b6db5ce568",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0374",
+   "hash": "ca62758f053b16d8",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0375",
+   "hash": "e7e8f4bdb67b4c5c",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0376",
+   "hash": "7195189fe4e95673",
+   "h": "H015",
+   "u": "ETF",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0377",
+   "hash": "a41097038f274fef",
+   "h": "H015",
+   "u": "ETF",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0378",
+   "hash": "629f91e543509ad0",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0379",
+   "hash": "4c631066b25771af",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0380",
+   "hash": "1aecc38bdff44e02",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0381",
+   "hash": "3244576449a6cd33",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0382",
+   "hash": "a1763e90ed986624",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0383",
+   "hash": "883faa4b2b058d72",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0384",
+   "hash": "aafd600708cf8fe9",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0385",
+   "hash": "6e727b46ae182b5f",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0386",
+   "hash": "e03154b2de1fb091",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0387",
+   "hash": "670cb0a121343767",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0388",
+   "hash": "905ebd8edfbad3d1",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0389",
+   "hash": "029fe3c73c9b068b",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0390",
+   "hash": "7293caca32f19ac1",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0391",
+   "hash": "ccfc6a42f0a92e5f",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0392",
+   "hash": "eb145b716e00d183",
+   "h": "H015",
+   "u": "FX",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0393",
+   "hash": "37c97668ae46396c",
+   "h": "H015",
+   "u": "FX",
+   "dir": -1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0394",
+   "hash": "ad31a6a202a8991f",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0395",
+   "hash": "00cf2d858d7c7712",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 10,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0396",
+   "hash": "e59a3145f2795bb8",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0397",
+   "hash": "49199af3fa029e35",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 10,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0398",
+   "hash": "e01705f0dcabd368",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0399",
+   "hash": "c430ab3517872b12",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 20,
+   "n": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0400",
+   "hash": "d84f760aeb55a991",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0401",
+   "hash": "9fe102c1d5c3f7ac",
+   "h": "H015",
+   "u": "CRY",
+   "dir": 1,
+   "p": 20,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0402",
+   "hash": "f5fcfe5f64a02a3d",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0403",
+   "hash": "b9bf2112f78848f6",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0404",
+   "hash": "72e1b8187359a132",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0405",
+   "hash": "f69a37b3eee5c656",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0406",
+   "hash": "2e1ea7d1394283f1",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0407",
+   "hash": "ac2e8e92141372e5",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0408",
+   "hash": "6963248204d4f030",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0409",
+   "hash": "2c4687984aade65b",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0410",
+   "hash": "0018f4dcfaf5b633",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 7,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0411",
+   "hash": "8e80d34deaec629b",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 7,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0412",
+   "hash": "14b9614dbd7a62d3",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 7,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0413",
+   "hash": "b6ab85e2d0a2ef7b",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 7,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0414",
+   "hash": "96c5d2c03cd64cae",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 7,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0415",
+   "hash": "b7cf6bd0ec479419",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 7,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0416",
+   "hash": "0d62fbfd0a6ab831",
+   "h": "H016",
+   "u": "FUT",
+   "dir": 1,
+   "n": 7,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0417",
+   "hash": "cc016498883dc7cb",
+   "h": "H016",
+   "u": "FUT",
+   "dir": -1,
+   "n": 7,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0418",
+   "hash": "8a7facd8009cfb63",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0419",
+   "hash": "be1c4c10aba55bc1",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0420",
+   "hash": "5e4fa889cac8df88",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0421",
+   "hash": "a4fed69c3f46a1b9",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0422",
+   "hash": "02be3552037feeb3",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0423",
+   "hash": "25012903d21cb855",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0424",
+   "hash": "015456873b7aea48",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0425",
+   "hash": "f512942008e4b475",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0426",
+   "hash": "753308dd5afcc588",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 7,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0427",
+   "hash": "b92c08646ad6b468",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 7,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0428",
+   "hash": "9ed89ab28b9c060f",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 7,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0429",
+   "hash": "0870db877638cf4b",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 7,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0430",
+   "hash": "21cd21d23193c905",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 7,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0431",
+   "hash": "84852a97bd9c077d",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 7,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0432",
+   "hash": "583298de7d977cbc",
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 7,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0433",
+   "hash": "d5a481af157aac94",
+   "h": "H016",
+   "u": "ETF",
+   "dir": -1,
+   "n": 7,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0434",
+   "hash": "da4ca73dff3a3200",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0435",
+   "hash": "ff3fb002d3904ff5",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0436",
+   "hash": "b96de951fe5fc72f",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0437",
+   "hash": "4c492040f3784528",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0438",
+   "hash": "c63bf1195d48f24c",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 7,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0439",
+   "hash": "04a63017cac3a6ab",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 7,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0440",
+   "hash": "f9f93554c1fdff38",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 7,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0441",
+   "hash": "fa7921b4a95b1aaf",
+   "h": "H016",
+   "u": "CRY",
+   "dir": 1,
+   "n": 7,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0442",
+   "hash": "cc78cb723a55776c",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0443",
+   "hash": "f8be45c1bd855a07",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0444",
+   "hash": "092869132f843101",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0445",
+   "hash": "69950f063e2748f6",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0446",
+   "hash": "3fe1932b7cbde019",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0447",
+   "hash": "0fffe9b6ff2707b2",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0448",
+   "hash": "099eff6074706245",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0449",
+   "hash": "6b96fbee58dcca26",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0450",
+   "hash": "48c6578d3000e5eb",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0451",
+   "hash": "94a73fd140718f47",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0452",
+   "hash": "4439f3bbe7accd5a",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0453",
+   "hash": "88a8a409a87d1ca6",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0454",
+   "hash": "b79a8cca19486ef1",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0455",
+   "hash": "8a46df0872afc295",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0456",
+   "hash": "0cb963db4421ebe7",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0457",
+   "hash": "7502f99415e4b743",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0458",
+   "hash": "00ae29ea14c47707",
+   "h": "H017",
+   "u": "ETF",
+   "dir": 1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0459",
+   "hash": "7e17a2829ea33099",
+   "h": "H017",
+   "u": "ETF",
+   "dir": -1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0460",
+   "hash": "a2c3137e8d5eae77",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0461",
+   "hash": "af17a6042d833c0c",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0462",
+   "hash": "48c9f9f9236c60db",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0463",
+   "hash": "43599be3890d1738",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0464",
+   "hash": "e6a1a70043ebc13c",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0465",
+   "hash": "f963cf798d21c23d",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0466",
+   "hash": "8ca8c21b748d240c",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0467",
+   "hash": "01aa83e374c13069",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0468",
+   "hash": "eab2ae87fca23ada",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0469",
+   "hash": "7b06c4bcdadf12d7",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0470",
+   "hash": "3851266b84ff6f68",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0471",
+   "hash": "669486c17bff67cb",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0472",
+   "hash": "6b8e6eead4662d7a",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0473",
+   "hash": "cb7a7d32e8f2f280",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0474",
+   "hash": "141b8118413bfb3d",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0475",
+   "hash": "1442331197214531",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0476",
+   "hash": "a81392304353b300",
+   "h": "H017",
+   "u": "FUT",
+   "dir": 1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0477",
+   "hash": "daf1855da5441bfa",
+   "h": "H017",
+   "u": "FUT",
+   "dir": -1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B002-0478",
+   "hash": "fc7c5d0e17ed28ec",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0479",
+   "hash": "49b19052281c669e",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0480",
+   "hash": "f77f2816069d8a87",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0481",
+   "hash": "2a53fe7bf1391aa6",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0482",
+   "hash": "f7fe4494e1a3f8fe",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0483",
+   "hash": "8a8b2549bdb80891",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0484",
+   "hash": "877a0aa1caa2dc0e",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0485",
+   "hash": "63e927633eda3dbd",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0486",
+   "hash": "aa4a538d437bb007",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0487",
+   "hash": "6dc6fce028c0943b",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0488",
+   "hash": "71f40c6eaf5a3d6e",
+   "h": "H018",
+   "u": "FUT",
+   "dir": 1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0489",
+   "hash": "2cf303eff16e1d47",
+   "h": "H018",
+   "u": "FUT",
+   "dir": -1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0490",
+   "hash": "4626de6e617c833b",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0491",
+   "hash": "19f17db6a23adffc",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0492",
+   "hash": "588ab1ce66830748",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0493",
+   "hash": "acad0f2d891a3fac",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0494",
+   "hash": "ba74d656ee554fdc",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0495",
+   "hash": "9134bcf2e5d238dd",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0496",
+   "hash": "fc98961716838d1b",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0497",
+   "hash": "b902a7af41105e8b",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0498",
+   "hash": "da663f1a3f2b849f",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0499",
+   "hash": "2476fe066190262c",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0500",
+   "hash": "e051b061b5d40a59",
+   "h": "H018",
+   "u": "ETF",
+   "dir": 1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0501",
+   "hash": "0558b1a5e9523d8c",
+   "h": "H018",
+   "u": "ETF",
+   "dir": -1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0502",
+   "hash": "0e71ccfbb9d967cf",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0503",
+   "hash": "5df15ab3b078c9c4",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0504",
+   "hash": "4c58097a538c17c0",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0505",
+   "hash": "8bc764664f4c0650",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0506",
+   "hash": "e1a7fee0f43f41f1",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0507",
+   "hash": "868e24b7ac7ccd5c",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0508",
+   "hash": "5bd5c3867183b15e",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0509",
+   "hash": "0ef237a233e4d7eb",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0510",
+   "hash": "11ead764b3215083",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0511",
+   "hash": "ab1d49c9694998c2",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0512",
+   "hash": "bdd2861d4e1a4118",
+   "h": "H018",
+   "u": "FX",
+   "dir": 1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0513",
+   "hash": "dd396282a215dc40",
+   "h": "H018",
+   "u": "FX",
+   "dir": -1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0514",
+   "hash": "61f206aa1db2f458",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0515",
+   "hash": "0705a8a9771bf580",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0516",
+   "hash": "2cab98c6d84892fc",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0517",
+   "hash": "fd04f1ca9db1f82e",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 50,
+   "k": 1.5
+  },
+  {
+   "id": "E-B002-0518",
+   "hash": "f84568b927b5493e",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 50,
+   "k": 2
+  },
+  {
+   "id": "E-B002-0519",
+   "hash": "267e5ee768bb76c1",
+   "h": "H018",
+   "u": "CRY",
+   "dir": 1,
+   "n": 50,
+   "k": 3
+  },
+  {
+   "id": "E-B002-0520",
+   "hash": "3a6098561da75bc2",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0521",
+   "hash": "f809b27499499022",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0522",
+   "hash": "63a95d83c39fe18f",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0523",
+   "hash": "5129e8caacea22fd",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0524",
+   "hash": "0d5c9634b9367813",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0525",
+   "hash": "647cf5f3908a0ab6",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0526",
+   "hash": "29300883f852d248",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0527",
+   "hash": "d34f3870628b2937",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0528",
+   "hash": "d5534abaf1b0ed9e",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0529",
+   "hash": "bd20b73e4cb9b5c9",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0530",
+   "hash": "a72e26db2af88c36",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0531",
+   "hash": "dba5239a4c280168",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0532",
+   "hash": "1a3e23436e26da2c",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0533",
+   "hash": "874895f4f653e8d3",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0534",
+   "hash": "145f8aabbb001fd9",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0535",
+   "hash": "c1596494058a8836",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0536",
+   "hash": "f888b57d7f03aaa4",
+   "h": "H019",
+   "u": "FUT",
+   "dir": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0537",
+   "hash": "ac5e881db2ca05d4",
+   "h": "H019",
+   "u": "FUT",
+   "dir": -1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0538",
+   "hash": "d9ffde5c43e8143c",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0539",
+   "hash": "1639c101b9ce845a",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0540",
+   "hash": "2cc5d0cea3f4f0e8",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0541",
+   "hash": "99022963025588f3",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0542",
+   "hash": "14e6e738f4c9828a",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0543",
+   "hash": "4e84447268c065ac",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0544",
+   "hash": "2fa69b29b4fe9927",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0545",
+   "hash": "df9b96b71cec3c77",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0546",
+   "hash": "768fb94edb131a7d",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0547",
+   "hash": "dae852d47750556f",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0548",
+   "hash": "0a1f7bb8a37912ec",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0549",
+   "hash": "448d1aa914198bf4",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0550",
+   "hash": "f3c5b2db80539173",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0551",
+   "hash": "fe6b3441529abd27",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0552",
+   "hash": "7240ee2227dfd980",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0553",
+   "hash": "a0f575761b9b423f",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0554",
+   "hash": "ff7a5d642b30d051",
+   "h": "H019",
+   "u": "ETF",
+   "dir": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0555",
+   "hash": "b3221c9a22b8cacf",
+   "h": "H019",
+   "u": "ETF",
+   "dir": -1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0556",
+   "hash": "42ac1df117ea7c56",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0557",
+   "hash": "85bf4f9f588ed293",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0558",
+   "hash": "843da5600e689114",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0559",
+   "hash": "cd5d72bfff762827",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0560",
+   "hash": "c47ed5705546f7ba",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0561",
+   "hash": "81ecd7d2486c535e",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0562",
+   "hash": "46e752729a495b6c",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0563",
+   "hash": "106d4eb0d2cb3704",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0564",
+   "hash": "cf0b043fcde18570",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0565",
+   "hash": "940028be60dd60ed",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0566",
+   "hash": "ff096305ee9851e9",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0567",
+   "hash": "57a7385aaedabb21",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0568",
+   "hash": "46baaa185765081c",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0569",
+   "hash": "b3c404300ef55666",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0570",
+   "hash": "0816280e9f49b5d4",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0571",
+   "hash": "99f4c706bd188511",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0572",
+   "hash": "171139dea85ac127",
+   "h": "H019",
+   "u": "FX",
+   "dir": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0573",
+   "hash": "1e1ca1197fd00bf0",
+   "h": "H019",
+   "u": "FX",
+   "dir": -1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0574",
+   "hash": "7ad9abd6220cbba4",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0575",
+   "hash": "11ebc1fa9fb74b61",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0576",
+   "hash": "6020eced62d787b3",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0577",
+   "hash": "795c6d8b5c2071ef",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0578",
+   "hash": "f8b4c3abf6da93af",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0579",
+   "hash": "90fa774f95383fd2",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0580",
+   "hash": "de26a570b41b911b",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 55,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0581",
+   "hash": "e8f2291119ab74b7",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0582",
+   "hash": "6643e6ee2e064310",
+   "h": "H019",
+   "u": "CRY",
+   "dir": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0583",
+   "hash": "5fa63095d148603f",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0584",
+   "hash": "1805da42a612bee3",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0585",
+   "hash": "f29369e1f8f20719",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0586",
+   "hash": "07e350df54136818",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0587",
+   "hash": "cc39219478f0bc00",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0588",
+   "hash": "e851c8cc587ea1bb",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0589",
+   "hash": "624a1cff44b7ee8e",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0590",
+   "hash": "6c57819b1bc9f6b5",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0591",
+   "hash": "19b23500f732d3c5",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0592",
+   "hash": "a4405c365636118d",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0593",
+   "hash": "c9bd033cfbd33bd3",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0594",
+   "hash": "8830bcdfd0afacdc",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0595",
+   "hash": "4458ff610baf9f03",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0596",
+   "hash": "ba0aeed95982ab7b",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0597",
+   "hash": "a9e6ba1455602eae",
+   "h": "H020",
+   "u": "FUT",
+   "dir": 1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0598",
+   "hash": "d7961d3eb3421f94",
+   "h": "H020",
+   "u": "FUT",
+   "dir": -1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0599",
+   "hash": "c25c57cdccc7dbc8",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0600",
+   "hash": "16c7198c8d5aaf5a",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0601",
+   "hash": "15b84f0183dfd836",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0602",
+   "hash": "b9e3339483b8c719",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0603",
+   "hash": "71ee0631e2775d0b",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0604",
+   "hash": "267f733ecd64ee3e",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0605",
+   "hash": "7ac89a2ade6006f5",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0606",
+   "hash": "3828bbd2f7a5eb26",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0607",
+   "hash": "9dd2b6d47f025424",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0608",
+   "hash": "defb5d1d18cd8880",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0609",
+   "hash": "50e87c2649de8fc2",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0610",
+   "hash": "944013dff124ef76",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0611",
+   "hash": "c3d261ef36a655e1",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0612",
+   "hash": "314d98b2fe1b7f3f",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0613",
+   "hash": "0017fd2c27911770",
+   "h": "H020",
+   "u": "ETF",
+   "dir": 1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0614",
+   "hash": "c45e8178e3174682",
+   "h": "H020",
+   "u": "ETF",
+   "dir": -1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0615",
+   "hash": "d7f6e1ad8052f400",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0616",
+   "hash": "374010ac43901184",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0617",
+   "hash": "ad3c1d81d234adcb",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0618",
+   "hash": "546125500d9543ef",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0619",
+   "hash": "433e4564ed8a1c8f",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0620",
+   "hash": "5f32804abb23d756",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0621",
+   "hash": "8d87af1106f55394",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0622",
+   "hash": "eb1db3a8a3e1b4f9",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0623",
+   "hash": "f61d7548e2b6fe33",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0624",
+   "hash": "b20f1d029a2a4c1c",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0625",
+   "hash": "d03e3616827c4f37",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0626",
+   "hash": "5c5f92a3c985b732",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0627",
+   "hash": "af333aecb89ccc8c",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0628",
+   "hash": "433b7b8bd86434e3",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0629",
+   "hash": "3d35f510826e583c",
+   "h": "H020",
+   "u": "FX",
+   "dir": 1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0630",
+   "hash": "59cfa62a0cada1ab",
+   "h": "H020",
+   "u": "FX",
+   "dir": -1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0631",
+   "hash": "ccdc5583390d8cea",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 2,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0632",
+   "hash": "6282a113ddd61d56",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 2,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0633",
+   "hash": "ae3fea6a95425c26",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 3,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0634",
+   "hash": "087c7e50748f0393",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 3,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0635",
+   "hash": "232cc9c2e40b4d47",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 5,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0636",
+   "hash": "b9a0e825e99b8ddd",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 5,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0637",
+   "hash": "4271fd084c73933f",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 10,
+   "tf": 0
+  },
+  {
+   "id": "E-B002-0638",
+   "hash": "6d0d114399d7761c",
+   "h": "H020",
+   "u": "CRY",
+   "dir": 1,
+   "H": 10,
+   "tf": 1
+  },
+  {
+   "id": "E-B002-0639",
+   "hash": "daba60917977be28",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0640",
+   "hash": "e642aec42018c284",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0641",
+   "hash": "26c32b8e8beb88c2",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0642",
+   "hash": "dd2b237d0eec02b8",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0643",
+   "hash": "04ebb76631c1d633",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0644",
+   "hash": "49212ef39205077b",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0645",
+   "hash": "db463e95fc769b7d",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0646",
+   "hash": "575a75a3a918b0f3",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0647",
+   "hash": "2805420ba83b5169",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0648",
+   "hash": "df9cd9540ba39922",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0649",
+   "hash": "50d4ebba68928d92",
+   "h": "H021",
+   "u": "FUT",
+   "dir": 1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0650",
+   "hash": "977046384169ae48",
+   "h": "H021",
+   "u": "FUT",
+   "dir": -1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0651",
+   "hash": "904f1531c54d647b",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0652",
+   "hash": "431bb3f776e96022",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0653",
+   "hash": "dc11c0e6cb544cc7",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0654",
+   "hash": "22a74aacefdce726",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0655",
+   "hash": "df17edc402db69f9",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0656",
+   "hash": "cb4aeef65ef16545",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0657",
+   "hash": "6383817e6204ca82",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0658",
+   "hash": "699f2eddfaa491da",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0659",
+   "hash": "cd89eff0f763bbe9",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0660",
+   "hash": "2cd5cc82b17748e1",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0661",
+   "hash": "1c91e8a1c9ad90b5",
+   "h": "H021",
+   "u": "ETF",
+   "dir": 1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0662",
+   "hash": "2982c05d838f9962",
+   "h": "H021",
+   "u": "ETF",
+   "dir": -1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0663",
+   "hash": "e9224d6ff7fdda4c",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0664",
+   "hash": "dc232f9f6fa0ac72",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0665",
+   "hash": "da8ba11a5d6b25f3",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0666",
+   "hash": "734fbe2a8731578a",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0667",
+   "hash": "8ce9b9797252de7a",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0668",
+   "hash": "6fb9a7cb23de979b",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0669",
+   "hash": "97adf6b5047e06ba",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0670",
+   "hash": "c74335f2d15d906d",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0671",
+   "hash": "0ca88ea5107fa68c",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0672",
+   "hash": "db1664ed3a312689",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0673",
+   "hash": "fbb7fffe929d8f10",
+   "h": "H021",
+   "u": "FX",
+   "dir": 1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0674",
+   "hash": "4ce9091f213bb511",
+   "h": "H021",
+   "u": "FX",
+   "dir": -1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0675",
+   "hash": "21ad2b04d1d23bce",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0676",
+   "hash": "81778abd947049c1",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0677",
+   "hash": "6c67f9c583570b3e",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0678",
+   "hash": "2ff3705803d0e4df",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 4,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0679",
+   "hash": "bb8f482ba8a2e5f3",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 4,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0680",
+   "hash": "45e770ae13d1508e",
+   "h": "H021",
+   "u": "CRY",
+   "dir": 1,
+   "k": 4,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0681",
+   "hash": "24b9f768e389ef79",
+   "h": "H022",
+   "u": "ETF",
+   "dir": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0682",
+   "hash": "9c7982df0c5ec15f",
+   "h": "H022",
+   "u": "ETF",
+   "dir": -1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0683",
+   "hash": "f869ed3e8850de99",
+   "h": "H022",
+   "u": "ETF",
+   "dir": 1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0684",
+   "hash": "b73406fbbb7a1273",
+   "h": "H022",
+   "u": "ETF",
+   "dir": -1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0685",
+   "hash": "1c702926db0015e4",
+   "h": "H022",
+   "u": "ETF",
+   "dir": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0686",
+   "hash": "91a21973461c4619",
+   "h": "H022",
+   "u": "ETF",
+   "dir": -1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0687",
+   "hash": "9af1fa8a7b0f1602",
+   "h": "H022",
+   "u": "ETF",
+   "dir": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0688",
+   "hash": "1f5c4404078e0c90",
+   "h": "H022",
+   "u": "ETF",
+   "dir": -1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0689",
+   "hash": "ec517d42fd3cb9a5",
+   "h": "H022",
+   "u": "FUT",
+   "dir": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0690",
+   "hash": "009b4e910cb46832",
+   "h": "H022",
+   "u": "FUT",
+   "dir": -1,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0691",
+   "hash": "895691479b777810",
+   "h": "H022",
+   "u": "FUT",
+   "dir": 1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0692",
+   "hash": "b7d2379671340200",
+   "h": "H022",
+   "u": "FUT",
+   "dir": -1,
+   "H": 2
+  },
+  {
+   "id": "E-B002-0693",
+   "hash": "c5564a48f4321044",
+   "h": "H022",
+   "u": "FUT",
+   "dir": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0694",
+   "hash": "38a0aeb38fb788ce",
+   "h": "H022",
+   "u": "FUT",
+   "dir": -1,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0695",
+   "hash": "7556ea3117ea6d14",
+   "h": "H022",
+   "u": "FUT",
+   "dir": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0696",
+   "hash": "08393359f84de47b",
+   "h": "H022",
+   "u": "FUT",
+   "dir": -1,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0697",
+   "hash": "3d80bc9066b13a49",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 7,
+   "H": 7
+  },
+  {
+   "id": "E-B002-0698",
+   "hash": "86446f2bc5cb7fca",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 7,
+   "H": 14
+  },
+  {
+   "id": "E-B002-0699",
+   "hash": "30468cbaa986836d",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 14,
+   "H": 7
+  },
+  {
+   "id": "E-B002-0700",
+   "hash": "952e8009fb6ba179",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 14,
+   "H": 14
+  },
+  {
+   "id": "E-B002-0701",
+   "hash": "c45cd76d3075eeea",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 21,
+   "H": 7
+  },
+  {
+   "id": "E-B002-0702",
+   "hash": "626b8e6fd35accc8",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 21,
+   "H": 14
+  },
+  {
+   "id": "E-B002-0703",
+   "hash": "9b0e01136d115d5f",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 28,
+   "H": 7
+  },
+  {
+   "id": "E-B002-0704",
+   "hash": "39f95a0c1f64ac62",
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 28,
+   "H": 14
+  },
+  {
+   "id": "E-B002-0705",
+   "hash": "8f9766fe69c9735f",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0706",
+   "hash": "754f34ef2f2b3bae",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0707",
+   "hash": "2205c799d18c6ce9",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0708",
+   "hash": "76b50b02679d2077",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0709",
+   "hash": "1658df6f14cc0897",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0710",
+   "hash": "6f36c77a5d2697c7",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0711",
+   "hash": "bf722708bf2deccc",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0712",
+   "hash": "16b8d2aa81977ed9",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0713",
+   "hash": "8e3ebfde25b114b7",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0714",
+   "hash": "0512e169bbbec325",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0715",
+   "hash": "f49993e20f3de08d",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0716",
+   "hash": "3fa38b6559762e06",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0717",
+   "hash": "aa9c836cf23dcbe1",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 40,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0718",
+   "hash": "9e4eda0be1c916cb",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 40,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0719",
+   "hash": "f661910f80f89265",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 40,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0720",
+   "hash": "e6c4678979f25c5b",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 40,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0721",
+   "hash": "3a061c8fc0fafef8",
+   "h": "H025",
+   "u": "FUT",
+   "dir": 1,
+   "k": 40,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0722",
+   "hash": "6a95f30b5551e908",
+   "h": "H025",
+   "u": "FUT",
+   "dir": -1,
+   "k": 40,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0723",
+   "hash": "803d1203335a80bf",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0724",
+   "hash": "498670a24b638b29",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0725",
+   "hash": "850358ec28d782ad",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0726",
+   "hash": "b8c7860cd8944154",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0727",
+   "hash": "005f96da864d0b2b",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0728",
+   "hash": "0149749504998dd6",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0729",
+   "hash": "371ae46a00350e24",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0730",
+   "hash": "fd08cf94d20155fb",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0731",
+   "hash": "08471373251d9541",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0732",
+   "hash": "9adc3e8c2bb03a3d",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0733",
+   "hash": "72b093a17d7e28ac",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0734",
+   "hash": "5842118157571f59",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0735",
+   "hash": "16705ae46e64e336",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 40,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0736",
+   "hash": "e3a6d57813fdd0c2",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 40,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0737",
+   "hash": "fbaeb566ecacd93b",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 40,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0738",
+   "hash": "3f28e2585cfb6de3",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 40,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0739",
+   "hash": "2884ca0a39205070",
+   "h": "H025",
+   "u": "ETF",
+   "dir": 1,
+   "k": 40,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0740",
+   "hash": "4e215617b9b697f9",
+   "h": "H025",
+   "u": "ETF",
+   "dir": -1,
+   "k": 40,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0741",
+   "hash": "f935fed34872f279",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 10,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0742",
+   "hash": "eea53398b6da9355",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 10,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0743",
+   "hash": "9efda3746c273f81",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 10,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0744",
+   "hash": "3834904dca3a6811",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0745",
+   "hash": "40b3a987d46fac4b",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0746",
+   "hash": "1fa45505255f8613",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0747",
+   "hash": "f432f9225b454d3a",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 40,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0748",
+   "hash": "58b39b4947ba22da",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 40,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0749",
+   "hash": "7e9415115696602c",
+   "h": "H025",
+   "u": "CRY",
+   "dir": 1,
+   "k": 40,
+   "H": 20
+  },
+  {
+   "id": "E-B002-0750",
+   "hash": "1a53f4a846658782",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0751",
+   "hash": "ef1c3066bfa830df",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0752",
+   "hash": "d72c791454531cf7",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0753",
+   "hash": "2c49fc0d0760d2e9",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0754",
+   "hash": "fa8e9c3346c5e846",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0755",
+   "hash": "1d4ab89663437341",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0756",
+   "hash": "5cae87ad9f560200",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0757",
+   "hash": "59f3efbf9ec9f297",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0758",
+   "hash": "0ed64d26ee6ecc7b",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0759",
+   "hash": "c9413d49c8b8242a",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0760",
+   "hash": "60eef83065710096",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0761",
+   "hash": "955b4017b2357cf7",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0762",
+   "hash": "d87ee61dae1f69e0",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0763",
+   "hash": "cf10ceb0878f6972",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0764",
+   "hash": "e70cf5b1a127296f",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0765",
+   "hash": "5f4bec01e2da8b2e",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0766",
+   "hash": "99d7e8918e18bd03",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0767",
+   "hash": "4da6f3c835e4bd22",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0768",
+   "hash": "457782c5d30b8c84",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0769",
+   "hash": "6f0e4a70972555ae",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0770",
+   "hash": "707f2827e4811cc5",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0771",
+   "hash": "2bbd851f4aa9f88a",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0772",
+   "hash": "d3cb2d54fdf9ddc2",
+   "h": "H028",
+   "u": "FUT",
+   "dir": 1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0773",
+   "hash": "cccacf8a99fa1086",
+   "h": "H028",
+   "u": "FUT",
+   "dir": -1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0774",
+   "hash": "53ca94a49bb329f1",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0775",
+   "hash": "cb82627d78ec4176",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0776",
+   "hash": "2c78dddc144bdc08",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0777",
+   "hash": "c6a893f4840f8fae",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0778",
+   "hash": "8156e47f91a9e471",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0779",
+   "hash": "cccdc71a3af3b4c5",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0780",
+   "hash": "450effa4bd8ec05d",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0781",
+   "hash": "424ccde4ee792da0",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0782",
+   "hash": "c8578f37e17b7d10",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0783",
+   "hash": "c80587158d70c719",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0784",
+   "hash": "35d39fc58b7c0e6d",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0785",
+   "hash": "0994428c64fbc336",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0786",
+   "hash": "8d5a2d1270a1e848",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0787",
+   "hash": "dc07c93e508e3c36",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0788",
+   "hash": "069a3547c734319b",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0789",
+   "hash": "ca926524ba5678af",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0790",
+   "hash": "3f94dd964569e9e9",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0791",
+   "hash": "7dab75ec4dd41afb",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0792",
+   "hash": "71cbb119533a6c9d",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0793",
+   "hash": "991f6c69301dbb9b",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0794",
+   "hash": "67cfbde9b61e0246",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0795",
+   "hash": "312ad8ea94068ed5",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0796",
+   "hash": "77123f7df989417a",
+   "h": "H028",
+   "u": "ETF",
+   "dir": 1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0797",
+   "hash": "d70d880857a90355",
+   "h": "H028",
+   "u": "ETF",
+   "dir": -1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0798",
+   "hash": "8757fe3e18110b7b",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0799",
+   "hash": "99cf72e39ad42a96",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0800",
+   "hash": "c5b7d70fdbd8c42e",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0801",
+   "hash": "b440e56226343035",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0802",
+   "hash": "45177bb32a6457d5",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0803",
+   "hash": "27ba12cf0a3befe8",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0804",
+   "hash": "5daf269f4635d2ef",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0805",
+   "hash": "6a536d211fe6a18a",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0806",
+   "hash": "29813134dcb992d6",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0807",
+   "hash": "2c774034373d3006",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0808",
+   "hash": "f4fa6f95e2fb784e",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0809",
+   "hash": "baf74f9dd7730a5d",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0810",
+   "hash": "b998cfe51838352e",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0811",
+   "hash": "ba0da257c549ad2d",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0812",
+   "hash": "f62a8c61f9dd4c78",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0813",
+   "hash": "bba45878b08ee845",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0814",
+   "hash": "55399b556a445a8f",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0815",
+   "hash": "4dcd85324403cb82",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0816",
+   "hash": "94821ba767502c6a",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0817",
+   "hash": "24e78053a6e21190",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0818",
+   "hash": "e2dba7665c2262f8",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0819",
+   "hash": "d6658926fb2fe4bb",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0820",
+   "hash": "55a048b473ce6594",
+   "h": "H028",
+   "u": "FX",
+   "dir": 1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0821",
+   "hash": "991810d9f4cd5d1e",
+   "h": "H028",
+   "u": "FX",
+   "dir": -1,
+   "k": 2.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0822",
+   "hash": "c0b5bf3f854b3461",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0823",
+   "hash": "7e6adaeda9a8bd4c",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 3
+  },
+  {
+   "id": "E-B002-0824",
+   "hash": "dd863739548cd6bb",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 5
+  },
+  {
+   "id": "E-B002-0825",
+   "hash": "cfd6c3d63487a0c0",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 1.5,
+   "H": 10
+  },
+  {
+   "id": "E-B002-0826",
+   "hash": "d0812f0bf932ee3a",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B002-0827",
+   "hash": "19c6be4948ae8092",
+   "h": "H028",
+   "u": "CRY",
+   "dir": 1,
+   "k": 2,
+   "H": 3
+  }
+ ]
+}

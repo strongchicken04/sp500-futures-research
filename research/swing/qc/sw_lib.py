@@ -105,7 +105,7 @@ def b(x):
 # Timing: a decision at the close of bar t takes effect at the OPEN of bar t+1 (or intraday on t+1 for stop entries).
 # Daily accounting on bar t: overnight gap with yesterday's holding, cost of the change at the open, intraday return.
 def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=None, stop_out=None, reset=None, direction=1,
-             limit_in=None, stop_close=None):
+             limit_in=None, stop_close=None, wdaily=None):
     """Returns (gross[T], costs[T], entries[T], expo[T]).
     w[t]: notional weight set at decision time t (vol scaling), held fixed for the trade.
     Mode 'pos': S[t] in {-1,0,1} target decided at close t.
@@ -116,6 +116,7 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                    at min(open, level) for longs / max(open, level) for shorts.
       stop_out[t] (optional) protective stop level fixed at entry decision; intraday exit at min(open, level) (long).
       stop_close[t] (optional) level fixed at entry decision; exit at the next open once a close is beyond it.
+    wdaily[t] (optional, mode 'pos'): target = S[t] * wdaily[t], rebalanced every day (cost on each change).
     reset[t]: force flat at the close of t (window boundary).
     cost: cost per unit notional per side (fraction); roll: per-day holding cost per unit notional."""
     T = len(c)
@@ -125,6 +126,7 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     ex = np.zeros(T)
     o_ = o.tolist(); h_ = h.tolist(); l_ = l.tolist(); c_ = c.tolist(); w_ = w.tolist()
     rs = reset.tolist() if reset is not None else [False] * T
+    wd = wdaily.tolist() if wdaily is not None else None
     if S is not None:
         S_ = S.tolist()
     else:
@@ -203,6 +205,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                 s = 0.0
             if s == 0:
                 tgt = 0.0
+            elif wd is not None:
+                tgt = s * wd[t] if wd[t] == wd[t] else 0.0
             elif hold != 0.0 and np.sign(s) == np.sign(hold):
                 tgt = hold            # keep the entry weight while the signal persists
             else:
@@ -230,6 +234,18 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     return g, k, en, ex
 
 
+def overnight(o, c, w, on, cost):
+    """hold close t -> open t+1 whenever on[t] (market-on-close entry, market-on-open exit)"""
+    T = len(c)
+    g = np.zeros(T); k = np.zeros(T); en = np.zeros(T); ex = np.zeros(T)
+    for t in range(T - 1):
+        if on[t] and w[t] == w[t] and c[t] > 0 and o[t + 1] > 0:
+            g[t + 1] = w[t] * (o[t + 1] / c[t] - 1.0)
+            k[t + 1] = 2 * w[t] * cost
+            en[t + 1] = 1.0; ex[t + 1] = 1.0
+    return g, k, en, ex
+
+
 def vol_weight(c, target=0.01, n=20, cap=2.0):
     r = ret(c)
     sd = rstd(r, n)
@@ -247,7 +263,7 @@ def sharpe(r, ann):
     s = r.std()
     return np.nan if s == 0 else r.mean() / s * np.sqrt(ann)
 
-def window_metrics(port_g, port_k, entries, expo, active, years, mask, ann):
+def window_metrics(port_g, port_k, entries, expo, active, years, mask, ann, bench=None):
     """port_g/port_k: [K, T] portfolio gross return and cost; entries/expo: [K, T] counts; active: [T] instruments
     active. Returns dict of arrays [K] for the window mask."""
     G = port_g[:, mask]; C = port_k[:, mask]
@@ -260,6 +276,18 @@ def window_metrics(port_g, port_k, entries, expo, active, years, mask, ann):
             out[key] = np.where(sd > 0, mu / sd * np.sqrt(ann), np.nan)
     R = G - C
     out["ar"] = R.mean(axis=1) * ann
+    if bench is not None:                 # appraisal ratio vs the benchmark stream (AP-1a)
+        Bm = bench[mask]
+        bc = Bm - Bm.mean()
+        vb = (bc ** 2).mean()
+        Rc = R - R.mean(axis=1, keepdims=True)
+        beta = (Rc * bc).mean(axis=1) / vb if vb > 0 else np.zeros(R.shape[0])
+        resid = Rc - beta[:, None] * bc
+        alpha = R.mean(axis=1) - beta * Bm.mean()
+        rs = resid.std(axis=1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            out["a"] = np.where(rs > 0, alpha / rs * np.sqrt(ann), np.nan)
+        out["beta"] = beta
     cum = np.cumsum(R, axis=1)
     out["dd"] = np.max(np.maximum.accumulate(np.maximum(cum, 0), axis=1) - cum, axis=1)
     uy = np.unique(yr)
@@ -268,8 +296,8 @@ def window_metrics(port_g, port_k, entries, expo, active, years, mask, ann):
         pos += (R[:, yr == y].sum(axis=1) > 0)
     out["py"] = pos / max(len(uy), 1)
     out["n"] = entries[:, mask].sum(axis=1)
-    act = active[mask].sum()
-    out["ex"] = expo[:, mask].sum(axis=1) / max(act, 1)
+    act = active[:, mask].sum(axis=1) if active.ndim == 2 else np.full(G.shape[0], active[mask].sum())
+    out["ex"] = expo[:, mask].sum(axis=1) / np.maximum(act, 1)
     return out
 
 def encode(m, i):
@@ -312,6 +340,17 @@ def decode62(rec):
         pos += wd
         out[key] = float("nan") if v == 62 ** wd - 1 else (v - off) / sc
     return out
+
+RFIELDS = (("s", 100), ("s2", 100), ("n", 1), ("py", 100), ("ar", 1000), ("dd", 1000), ("a", 100))
+
+def encode_txt(m, i):
+    """human-readable record: s,s2,n,py,ar,dd (Sharpe x100, 2x-cost Sharpe x100, trades, % years positive,
+    ann. net return x1000, max drawdown x1000); NA when undefined"""
+    return ",".join("NA" if (k not in m or not np.isfinite(m[k][i])) else str(int(round(m[k][i] * sc))) for k, sc in RFIELDS)
+
+def decode_txt(rec):
+    vals = rec.split(",")
+    return {k: (float("nan") if v == "NA" else int(v) / sc) for (k, sc), v in zip(RFIELDS, vals)}
 
 def pack(items, maxlen=198):
     """pack strings into chunks of <= maxlen characters separated by ';'"""

@@ -1,0 +1,331 @@
+# SWING cross-sectional / cross-asset signal library (engine SWE-1.1). Functions take a panel P of one universe plus
+# auxiliary series and return {ticker: spec} for sw_lib.simulate (spec aligned to that instrument's own dates).
+# Every value at union date t uses data with date <= t only (verified by xs_lookahead_test).
+import numpy as np
+import pandas as pd
+from sw_lib import sma, rstd, lag, ret, pctrank, b
+from sw_sig import h003, h008
+
+INF = 10 ** 9
+IDX_ETF = ["SPY", "QQQ", "IWM", "DIA"]
+IDX_FUT = ["ES", "NQ", "YM", "RTY"]
+SECTORS = ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB"]
+PAIRS = [("GLD", "SLV"), ("XLE", "USO"), ("TLT", "IEF"), ("SPY", "QQQ"), ("EEM", "FXI"), ("HYG", "LQD")]
+
+
+def panel(insts, aux):
+    alld = np.unique(np.concatenate([x["dates"] for x in insts]))
+    names = [x["t"] for x in insts]
+    T, N = len(alld), len(insts)
+    Cm = np.full((T, N), np.nan)
+    idx = []
+    for j, x in enumerate(insts):
+        ix = np.searchsorted(alld, x["dates"])
+        Cm[ix, j] = x["c"]
+        idx.append(ix)
+    return {"alld": alld, "names": names, "C": Cm, "idx": idx, "insts": {x["t"]: x for x in insts}, "aux": aux}
+
+
+def on_union(P, dates, x):
+    """value of series x (on its own dates) at the last date <= each union date (NaN before the first)"""
+    j = np.searchsorted(dates, P["alld"], side="right") - 1
+    out = np.where(j >= 0, np.asarray(x, dtype=float)[np.clip(j, 0, None)], np.nan)
+    return out
+
+
+def to_inst(P, t, X):
+    return X[P["idx"][P["names"].index(t)]]
+
+
+def colret(Cm, k):
+    """k-bar return per column computed on each column's own bars (missing dates skipped)"""
+    out = np.full(Cm.shape, np.nan)
+    for j in range(Cm.shape[1]):
+        m = np.isfinite(Cm[:, j])
+        c = Cm[m, j]
+        out[np.where(m)[0], j] = ret(c, k)
+    return out
+
+
+def rebal_mask(alld, freq):
+    if freq == "D":
+        return np.ones(len(alld), dtype=bool)
+    wk = pd.DatetimeIndex(alld).isocalendar()
+    w = wk["year"].values * 100 + wk["week"].values
+    return np.r_[True, w[1:] != w[:-1]]          # first trading day of each ISO week
+
+
+def hold_last(S, reb):
+    """carry the target forward between rebalance dates"""
+    out = np.zeros_like(S)
+    cur = np.zeros(S.shape[1])
+    for t in range(S.shape[0]):
+        if reb[t]:
+            cur = S[t]
+        out[t] = cur
+    return out
+
+
+def xs_rank_sig(R, n_side, direction, valid=None):
+    """+1 for the n_side highest values (direction=+1) or -1 for the n_side lowest (direction=-1), per row."""
+    T, N = R.shape
+    S = np.zeros((T, N))
+    for t in range(T):
+        r = R[t]
+        ok = np.isfinite(r) if valid is None else (np.isfinite(r) & valid[t])
+        if ok.sum() < 2 * n_side:
+            continue
+        ii = np.where(ok)[0]
+        order = ii[np.argsort(r[ii], kind="stable")]
+        if direction > 0:
+            S[t, order[-n_side:]] = 1.0
+        else:
+            S[t, order[:n_side]] = -1.0
+    return S
+
+
+def specs_from_S(P, S, names=None):
+    names = names or P["names"]
+    return {t: {"S": to_inst(P, t, S[:, P["names"].index(t)])} for t in names}
+
+
+def avail(P):
+    """instrument tradable at t: has a bar and >= 252 bars of history"""
+    A = np.zeros(P["C"].shape, dtype=bool)
+    for j, t in enumerate(P["names"]):
+        w = P["insts"][t]["w"]
+        A[P["idx"][j], j] = np.isfinite(w)
+    return A
+
+
+# ------------------------------------------------------------------ B / E cross-sectional
+def x009(P, p):          # short-term reversal: long the k-day losers / short the winners, hold H days (rebalance every H)
+    R = colret(P["C"], p["k"])
+    n = max(1, int(round(0.1 * len(P["names"]))))
+    S = xs_rank_sig(-R, n, p["dir"], avail(P))     # dir +1: long the highest -R (= losers); dir -1: short the winners
+    reb = np.zeros(len(P["alld"]), dtype=bool); reb[::p["H"]] = True
+    return specs_from_S(P, hold_last(S, reb))
+
+def x023(P, p):          # cross-sectional momentum, weekly rebalance, skip s days
+    R = colret(P["C"], p["k"])
+    if p["s"]:                       # return from t-k to t-s (skip the most recent s bars)
+        R = (1 + R) / (1 + colret(P["C"], p["s"])) - 1
+    S = xs_rank_sig(R, p["top"], p["dir"], avail(P))
+    return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+def x026(P, p):          # sector relative strength vs SPY
+    if "SPY" not in P["names"]:
+        return {}
+    secs = [s for s in SECTORS if s in P["names"]]
+    R = colret(P["C"], p["k"])
+    ex = R - R[:, [P["names"].index("SPY")]]
+    mask = np.zeros(len(P["names"]), dtype=bool)
+    for s in secs:
+        mask[P["names"].index(s)] = True
+    ex[:, ~mask] = np.nan
+    S = xs_rank_sig(ex, p["top"], p["dir"], avail(P))
+    return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")), secs)
+
+def x053(P, p):          # momentum with crash protection: active only if market 60d return > 0 or vol percentile < p
+    mk = "SPY" if "SPY" in P["names"] else "ES"
+    if mk not in P["names"]:
+        return {}
+    x = P["insts"][mk]
+    r60 = ret(x["c"], 60)
+    vp = pctrank(rstd(ret(x["c"]), 20), 250)
+    ok = b((r60 > 0) | (vp < p["p"] / 100.0)).astype(float)
+    okU = on_union(P, x["dates"], ok)
+    sp = {"k": p["k"], "s": 5, "top": 3, "dir": p["dir"]}
+    R = (1 + colret(P["C"], sp["k"])) / (1 + colret(P["C"], 5)) - 1
+    S = xs_rank_sig(R, 3, p["dir"], avail(P))
+    S = hold_last(S, rebal_mask(P["alld"], "W")) * np.nan_to_num(okU)[:, None]
+    return specs_from_S(P, S)
+
+
+# ------------------------------------------------------------------ A / F with daily scaling, regimes
+def x027(P, p):          # vol-managed TSMOM: weight = target / realised vol, rebalanced daily (cost on every change)
+    out = {}
+    for t, x in P["insts"].items():
+        r = ret(x["c"], p["k"])
+        s = np.where(b(r > 0 if p["dir"] > 0 else r < 0), float(p["dir"]), 0.0)
+        rv = rstd(ret(x["c"]), p["lb"]) * np.sqrt(252)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            sc = np.minimum(p["tv"] / 100.0 / rv, 3.0)
+        out[t] = {"S": s, "scale": np.nan_to_num(sc)}
+    return out
+
+def x052(P, p):          # efficiency-ratio regime switch between H003 (trend) and H008 (reversion)
+    out = {}
+    for t, x in P["insts"].items():
+        c = x["c"]; n = p["n"]
+        num = np.abs(c - lag(c, n))
+        den = pd.Series(np.abs(np.diff(c, prepend=np.nan))).rolling(n, min_periods=n).sum().values
+        with np.errstate(divide="ignore", invalid="ignore"):
+            er = num / den
+        tr = h003(x, {"n": 50, "m": 20, "dir": p["dir"]})
+        mr = h008(x, {"n": 20, "z": 2, "H": 10, "dir": p["dir"]})
+        hi = b(er > p["e"])
+        E = (tr["E"] & hi) | (mr["E"] & ~hi)
+        X = np.where(hi, tr["X"], mr["X"])          # exit rule of the regime active at the decision bar
+        out[t] = {"E": E, "X": b(X), "H": 40}
+    return out
+
+def x054(P, p):          # breadth regime: share of the universe above SMA200
+    A = avail(P)
+    above = np.full(P["C"].shape, np.nan)
+    for j, t in enumerate(P["names"]):
+        x = P["insts"][t]
+        above[P["idx"][j], j] = (x["c"] > sma(x["c"], 200)).astype(float)
+    above[~A] = np.nan
+    br = np.nanmean(above, axis=1) if np.isfinite(above).any() else np.zeros(len(P["alld"]))
+    tgt = [t for t in IDX_ETF + IDX_FUT if t in P["names"]]
+    if "breadth" in P["aux"]:
+        d, v = P["aux"]["breadth"]; br = on_union(P, d, v)
+    E = br > p["b"] if p["dir"] > 0 else br < 1 - p["b"]
+    X = br < p["b"] if p["dir"] > 0 else br > 1 - p["b"]
+    return {t: {"E": b(to_inst(P, t, E)), "X": b(to_inst(P, t, X)), "H": p["H"]} for t in tgt}
+
+
+# ------------------------------------------------------------------ F volatility with VIX
+def _vix(P):
+    if "VIX" not in P["aux"]:
+        return None
+    d, v = P["aux"]["VIX"]
+    return d, v
+
+def x029(P, p):          # high-VIX regime: long index ETFs after a k-day decline
+    vx = _vix(P)
+    if vx is None:
+        return {}
+    d, v = vx
+    vp = on_union(P, d, pctrank(v, 250))
+    out = {}
+    for t in [s for s in IDX_ETF if s in P["names"]]:
+        x = P["insts"][t]
+        dn = ret(x["c"], p["k"]) < 0
+        out[t] = {"E": b((to_inst(P, t, vp) > p["p"] / 100.0) & dn), "X": np.zeros(len(dn), dtype=bool), "H": p["H"]}
+    return out
+
+def x030(P, p):          # VIX spike fade: long SPY/QQQ while VIX / SMA20(VIX) > r
+    vx = _vix(P)
+    if vx is None:
+        return {}
+    d, v = vx
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ratio = on_union(P, d, v / sma(v, 20))
+    out = {}
+    for t in [s for s in ("SPY", "QQQ") if s in P["names"]]:
+        rr = to_inst(P, t, ratio)
+        out[t] = {"E": b(rr > p["r"]), "X": b(rr < 1), "H": p["H"]}
+    return out
+
+
+# ------------------------------------------------------------------ J overnight-only
+def x046(P, p):          # hold close -> next open while close > SMA(n) (market-on-close entry assumption)
+    return {t: {"ON": b(x["c"] > sma(x["c"], p["n"]))} for t, x in P["insts"].items()}
+
+
+# ------------------------------------------------------------------ K cross-asset
+def x047(P, p):          # pair spread mean reversion: dir +1 trades only long-spread (A up, B down) entries
+    out = {}
+    for a, c2 in PAIRS:
+        if a not in P["names"] or c2 not in P["names"]:
+            continue
+        ca, cb = P["C"][:, P["names"].index(a)], P["C"][:, P["names"].index(c2)]
+        ls = np.log(ca) - np.log(cb)
+        ok = np.isfinite(ls)
+        z = np.full(len(ls), np.nan)
+        s = pd.Series(ls[ok])
+        z[ok] = ((s - s.rolling(p["n"], min_periods=p["n"]).mean()) / s.rolling(p["n"], min_periods=p["n"]).std()).values
+        E = z < -p["z"] if p["dir"] > 0 else z > p["z"]
+        X = z > 0 if p["dir"] > 0 else z < 0
+        for leg, sg in ((a, 1), (c2, -1)):
+            out[f"{a}/{c2}:{leg}"] = {"E": b(to_inst(P, leg, E)), "X": b(to_inst(P, leg, X)), "H": p["H"],
+                                       "leg": leg, "sign": sg}
+    return out
+
+def x048(P, p):          # bond -> equity lead-lag
+    src, tg = ("TLT", IDX_ETF) if "TLT" in P["names"] else ("ZN", IDX_FUT)
+    if src not in P["names"]:
+        return {}
+    x = P["insts"][src]
+    r = on_union(P, x["dates"], ret(x["c"], p["k"]))
+    out = {}
+    for t in [s for s in tg if s in P["names"]]:
+        rr = to_inst(P, t, r)
+        out[t] = {"E": b(rr > 0 if p["dir"] > 0 else rr < 0), "X": np.zeros(len(rr), dtype=bool), "H": p["H"]}
+    return out
+
+def x049(P, p):          # credit risk-on/off: HYG/LQD ratio vs its SMA(n)
+    if "HYG" not in P["names"] or "LQD" not in P["names"]:
+        return {}
+    rt = P["C"][:, P["names"].index("HYG")] / P["C"][:, P["names"].index("LQD")]
+    ok = np.isfinite(rt)
+    m = np.full(len(rt), np.nan); m[ok] = sma(rt[ok], p["n"])
+    on = rt > m if p["dir"] > 0 else rt < m
+    out = {}
+    for t in [s for s in IDX_ETF if s in P["names"]]:
+        out[t] = {"S": p["dir"] * b(to_inst(P, t, on)).astype(float)}
+    return out
+
+def x050(P, p):          # commodity -> currency: CL -> USDCAD (inverse), GC -> AUDUSD
+    out = {}
+    for com, fx, sgn in (("CL", "USDCAD", -1), ("GC", "AUDUSD", 1)):
+        if com not in P["aux"] or fx not in P["names"]:
+            continue
+        d, c = P["aux"][com]
+        r = ret(c, p["k"])
+        z = r / rstd(r, 250)
+        zU = on_union(P, d, z)
+        ev = zU > p["thr"] if p["dir"] > 0 else zU < -p["thr"]
+        # dir +1: after commodity up-moves go long the commodity currency (short USDCAD / long AUDUSD); dir -1 mirror
+        out[fx] = {"E": b(to_inst(P, fx, ev)), "X": np.zeros(len(P["insts"][fx]["c"]), dtype=bool), "H": p["H"],
+                   "sign": sgn * (1 if p["dir"] > 0 else -1)}
+    return out
+
+
+XS = {"H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+      "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
+
+
+def xs_lookahead_test(fn, insts, aux, p, cuts=(0.5, 0.8), seed=11):
+    """perturb every series after a cut date and check all output arrays up to the cut are unchanged"""
+    rng = np.random.default_rng(seed)
+    def run(ii, aa):
+        P = panel(ii, aa)
+        return fn(P, p)
+    base = run(insts, aux)
+    alld = np.unique(np.concatenate([x["dates"] for x in insts]))
+    bad = 0
+    for cf in cuts:
+        cd = alld[int(len(alld) * cf)]
+        ii2 = []
+        for x in insts:
+            y = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in x.items() if k != "_m"}
+            m = y["dates"] > cd
+            f = np.exp(rng.normal(0, 0.05, m.sum()))
+            for k in ("o", "h", "l", "c"):
+                y[k][m] = y[k][m] * f
+            y["h"] = np.maximum.reduce([y["h"], y["o"], y["c"]]); y["l"] = np.minimum.reduce([y["l"], y["o"], y["c"]])
+            ii2.append(y)
+        aa2 = {}
+        for k, (d, v) in aux.items():
+            v2 = v.copy(); m = d > cd; v2[m] = v2[m] * np.exp(rng.normal(0, 0.05, m.sum())); aa2[k] = (d, v2)
+        alt = run(ii2, aa2)
+        for key in base:
+            dd = P_dates(insts, key)
+            keep = dd <= cd
+            for a in base[key]:
+                if isinstance(base[key][a], np.ndarray):
+                    x = np.nan_to_num(np.asarray(base[key][a], dtype=float)[keep], nan=-9e9)
+                    y = np.nan_to_num(np.asarray(alt[key][a], dtype=float)[keep], nan=-9e9)
+                    if not np.allclose(x, y):
+                        bad += 1
+    return bad
+
+def P_dates(insts, key):
+    leg = key.split(":")[-1]
+    for x in insts:
+        if x["t"] == leg:
+            return x["dates"]
+    raise KeyError(key)

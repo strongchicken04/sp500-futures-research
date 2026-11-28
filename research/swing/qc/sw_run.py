@@ -3,8 +3,9 @@
 import time
 import numpy as np
 import pandas as pd
-from sw_lib import simulate, vol_weight, window_metrics, encode, lookahead_test
+from sw_lib import simulate, vol_weight, window_metrics, lookahead_test, overnight
 from sw_sig import SIG
+from sw_xs import XS, panel, xs_lookahead_test
 
 WARMUP = 252
 # cost per side (fraction of notional) and holding cost per year (roll / financing / borrow), base scenario.
@@ -67,46 +68,93 @@ def run_spec(d, cfg, cost, roll, reset=None):
     return simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, **kw)
 
 
-def run_universe(insts, cfgs, windows, ann=None, budget=None):
-    """insts: list of prepped instruments of one universe; cfgs: configs for this universe; windows: dict name ->
-    (start datetime64, end datetime64). Returns (dict name -> metrics dict of arrays [K]), info dict."""
+def run_xs(P, cf, reset_of):
+    """simulate one cross-sectional / cross-asset config; yields (instrument, g, k, en, ex)"""
+    p = {k: v for k, v in cf.items() if k not in ("h", "u", "id")}
+    for key, sp in XS[cf["h"]](P, p).items():
+        t = sp.get("leg", key)
+        d = P["insts"][t]
+        dr = cf["dir"] * sp.get("sign", 1)
+        cost, roll = cost_of(d["cls"], t, dr)
+        if "ON" in sp:
+            yield t, overnight(d["o"], d["c"], d["w"], sp["ON"], cost)
+            continue
+        if "scale" in sp:
+            wd = sp["scale"].copy(); wd[~np.isfinite(d["w"])] = np.nan
+            yield t, simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=sp["S"], wdaily=wd, reset=reset_of[t], direction=dr)
+            continue
+        S = sp.get("S")
+        if S is not None and sp.get("sign", 1) < 0:
+            S = -S
+        yield t, simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=S, E=sp.get("E"), X=sp.get("X"),
+                          H=sp.get("H", 0), reset=reset_of[t], direction=dr)
+
+
+def run_universe(insts, cfgs, windows, ann=None, aux=None):
+    """insts: prepped instruments of one universe; cfgs: configs for this universe; windows: name -> (start, end).
+    Portfolio return per day = sum of instrument streams / number of instruments the config can trade that day."""
     t0 = time.time()
     alld = np.unique(np.concatenate([x["dates"] for x in insts]))
     T, K = len(alld), len(cfgs)
-    PG = np.zeros((K, T)); PK = np.zeros((K, T)); EN = np.zeros((K, T)); EX = np.zeros((K, T)); ACT = np.zeros(T)
+    PG = np.zeros((K, T)); PK = np.zeros((K, T)); EN = np.zeros((K, T)); EX = np.zeros((K, T)); ACT = np.zeros((K, T))
     bounds = [w[1] for w in windows.values()]
+    reset_of, idx_of, act_of = {}, {}, {}
     for d in insts:
-        idx = np.searchsorted(alld, d["dates"])
-        act = np.isfinite(d["w"])
-        ACT[idx] += act
+        idx_of[d["t"]] = np.searchsorted(alld, d["dates"])
+        act_of[d["t"]] = np.isfinite(d["w"]).astype(float)
         reset = np.zeros(len(d["dates"]), dtype=bool)
         for bd in bounds:                      # force flat at the last bar of every window
             j = np.searchsorted(d["dates"], np.datetime64(bd, "D"), side="right") - 1
             if 0 <= j < len(reset) - 1:
                 reset[j] = True
-        for k, cf in enumerate(cfgs):
+        reset_of[d["t"]] = reset
+    sig = [k for k, c in enumerate(cfgs) if c["h"] in SIG]
+    xs = [k for k, c in enumerate(cfgs) if c["h"] in XS]
+    for d in insts:
+        idx = idx_of[d["t"]]
+        for k in sig:
+            cf = cfgs[k]
             cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
-            g, kc, en, ex = run_spec(d, cf, cost, roll, reset)
-            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex
-    div = np.maximum(ACT, 1.0)
-    PG /= div; PK /= div
+            g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])
+            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += act_of[d["t"]]
+    if xs:
+        P = panel(insts, aux or {})
+        for k in xs:
+            used = set()
+            for t, (g, kc, en, ex) in run_xs(P, cfgs[k], reset_of):
+                idx = idx_of[t]
+                PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex
+                if t not in used:
+                    ACT[k, idx] += act_of[t]; used.add(t)
+    with np.errstate(invalid="ignore"):
+        PG = PG / np.maximum(ACT, 1.0); PK = PK / np.maximum(ACT, 1.0)
+    # equal-risk buy-and-hold benchmark of the universe (always long, same weights and costs), AP-1a
+    BG = np.zeros(T); BA = np.zeros(T)
+    for d in insts:
+        cost, roll = cost_of(d["cls"], d["t"], 1)
+        g, kc, en, ex = simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=np.ones(len(d["c"])), reset=reset_of[d["t"]])
+        BG[idx_of[d["t"]]] += g - kc; BA[idx_of[d["t"]]] += act_of[d["t"]]
+    BEN = BG / np.maximum(BA, 1.0)
     years = pd.DatetimeIndex(alld).year.values
+    ACT1 = ACT.max(axis=0)
     out = {}
     info = {"T": T, "K": K, "sec": round(time.time() - t0, 1)}
     for name, (a, z) in windows.items():
-        m = (alld >= a) & (alld <= z) & (ACT > 0)
+        m = (alld >= a) & (alld <= z) & (ACT1 > 0)
         if m.sum() < 60:
             out[name] = None
             continue
         span = (alld[m][-1] - alld[m][0]).astype(int) / 365.25
         an = ann or (m.sum() / max(span, 1e-9))
-        out[name] = window_metrics(PG, PK, EN, EX, ACT, years, m, an)
-        info[name] = (str(alld[m][0]), str(alld[m][-1]), int(m.sum()), round(an, 1))
+        out[name] = window_metrics(PG, PK, EN, EX, ACT, years, m, an, bench=BEN)
+        bm = BEN[m]
+        info[name] = (str(alld[m][0]), str(alld[m][-1]), int(m.sum()), round(an, 1), "BH_S", round(float(bm.mean() / bm.std() * np.sqrt(an)), 2))
     return out, info, (PG, PK, alld, ACT)
 
 
-def lookahead_suite(insts, cfgs):
-    """one look-ahead perturbation test per (hypothesis, direction) on the first instrument with enough data"""
+def lookahead_suite(insts, cfgs, aux=None):
+    """one look-ahead perturbation test per (hypothesis, direction): single-instrument signals on the longest
+    instrument, cross-sectional signals on the whole panel"""
     seen = {}
     d = max(insts, key=lambda x: len(x["c"]))
     for cf in cfgs:
@@ -114,6 +162,9 @@ def lookahead_suite(insts, cfgs):
         if key in seen:
             continue
         p = {k: v for k, v in cf.items() if k not in ("h", "u", "id")}
-        base = {k: v for k, v in d.items() if k != "_m"}
-        seen[key] = lookahead_test(SIG[cf["h"]], base, p)
+        if cf["h"] in XS:
+            seen[key] = xs_lookahead_test(XS[cf["h"]], insts, aux or {}, p)
+        else:
+            base = {k: v for k, v in d.items() if k != "_m"}
+            seen[key] = lookahead_test(SIG[cf["h"]], base, p)
     return seen
