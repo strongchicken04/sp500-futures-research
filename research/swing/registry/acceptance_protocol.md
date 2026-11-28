@@ -61,3 +61,21 @@ specifications are frozen in `registry/frozen/` before VAL is computed.
 - Effective trials are estimated by clustering configuration return streams (correlation > 0.7 = same cluster) inside
   QC, reported per hypothesis and program-wide.
 - BH-FDR at q = 0.10 is applied to Gate-V p-values across candidates (block-bootstrap p-values, block = 20 sessions).
+
+## Amendment AP-1a (2026-11-28 ~23:55 UTC)
+
+**Timing.** Written after the B001 run finished but BEFORE any B001 metric was opened. The trigger was the synthetic null
+test of the cross-sectional module (tests/test_xs.py). On driftless-noise data with a small positive drift, long-only
+rules on 25 independent instruments reached portfolio Sharpe 0.7–0.9 purely from diversified drift (buy-and-hold of
+the same panel ≈ 0.78).
+
+**Rule.** Every configuration is also measured against the **equal-risk buy-and-hold benchmark of its universe**: the
+same weighting, permanently long, same costs. The engine (SWE-1.1) reports the **appraisal ratio**: the annualised
+intercept of the daily net stream regressed on the benchmark stream, divided by the residual volatility.
+
+**Gate S additionally requires an appraisal ratio ≥ 0.30.** The benchmark Sharpe per universe and window is reported
+next to every result. Short and market-neutral configurations are subject to the same rule.
+
+**B001 under SWE-1.0.** It is kept as a record. Its configurations are re-evaluated under SWE-1.1 with identical
+signals. This adds no new configurations to the trial count: the same configuration hashes are evaluated once more,
+with an extra statistic.
