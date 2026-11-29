@@ -44,6 +44,7 @@ WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"
        "VALIDATE": {u: {"DISC": (D("1998-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))} for u in ("FUT", "ETF", "FX")}}
 WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
 WIN["VALIDATE"]["M15"] = {"DISC": (D("2010-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))}
+WIN["PYA"] = WIN["SCREEN"]   # AP-1c re-evaluation of explicit configs on DISC (same windows / data ends as SCREEN)
 WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
 HOLD_END = D("2026-08-31")
 ENDS_P = {u: datetime(2026, 9, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}   # PORTFOLIO only: first holdout load
@@ -61,12 +62,12 @@ class SwingBatch(QCAlgorithm):
             self.set_start_date(2026, 7, 1)
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
-        _pool = FROZEN if MODE in ("VALIDATE", "SELECT", "PORTFOLIO") else configs(HYPS)[LO:HI]
+        _pool = FROZEN if MODE in ("VALIDATE", "SELECT", "PORTFOLIO", "PYA") else configs(HYPS)[LO:HI]
         self.hourly = any(c["h"] in ("R042", "R043", "R058") for c in _pool)
         if self.hourly:
             self.set_time_zone(TimeZones.UTC)          # hourly runs: all timestamps in UTC (sw_hr cut-offs)
         self.add_equity("SPY", Resolution.DAILY)
-        if MODE in ("SELECT", "PORTFOLIO"):
+        if MODE in ("SELECT", "PORTFOLIO", "PYA"):
             self.cfgs = list(FROZEN)
         elif MODE == "NEFF":
             self.cfgs = [c for c in configs() if NEFF_U is None or c["u"] in NEFF_U]
@@ -131,7 +132,7 @@ class SwingBatch(QCAlgorithm):
         return t.dt.normalize().values.astype("datetime64[D]")
 
     def _load(self):
-        ends = ENDS["SCREEN" if MODE == "NEFF" else "VALIDATE" if MODE == "SELECT" else MODE]
+        ends = ENDS["SCREEN" if MODE in ("NEFF", "PYA") else "VALIDATE" if MODE == "SELECT" else MODE]
         # date convention from SPY: choose the variant with no weekend dates
         spy = self._frame(self.syms["ETF"][0][1] if self.syms["ETF"] else self.securities["SPY"].symbol, ends["ETF"])
         wk = {}
@@ -429,7 +430,7 @@ class SwingBatch(QCAlgorithm):
         except Exception as e:
             import traceback
             self.err.append(f"END {type(e).__name__}:{str(e)[:80]}:{traceback.format_exc()[-300:]}")
-        sha = hashlib.sha1(json.dumps(self.cfgs if MODE not in ("VALIDATE", "SELECT", "PORTFOLIO") else FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        sha = hashlib.sha1(json.dumps(self.cfgs if MODE not in ("VALIDATE", "SELECT", "PORTFOLIO", "PYA") else FROZEN, sort_keys=True).encode()).hexdigest()[:12]
         if MODE in ("SELECT", "PORTFOLIO"):
             return self._emit_port(S, sha)
         if MODE == "NEFF":
@@ -460,7 +461,8 @@ class SwingBatch(QCAlgorithm):
             if res is None or res.get("DISC") is None:
                 recs.append("NA,NA,NA,NA,NA,NA")
                 continue
-            recs.append(encode_txt(res["DISC"], cf.index(c)))
+            j = cf.index(c)
+            recs.append(encode_txt(res["DISC"], j) + (f",{res['DISC']['pya'][j]:.3f},{int(res['DISC']['nya'][j])}" if MODE == "PYA" else ""))
         chunks = pack(recs, maxlen=198)
         for i, ch in enumerate(chunks[:44]):
             S(f"Z{i:02d}", ch)

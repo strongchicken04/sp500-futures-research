@@ -79,3 +79,30 @@ next to every result. Short and market-neutral configurations are subject to the
 **B001 under SWE-1.0.** It is kept as a record. Its configurations are re-evaluated under SWE-1.1 with identical
 signals. This adds no new configurations to the trial count: the same configuration hashes are evaluated once more,
 with an extra statistic.
+
+## Amendment AP-1c (2026-11-29, registered BEFORE any active-year statistic was computed)
+**Defect.** The gate-S years criterion ("positive net return in ≥ 55 % of DISC calendar years") divides by *all* DISC
+calendar years, including years in which a configuration cannot trade because its instruments have no data yet.
+- U-FUT: QC continuous futures start ES 1998 and NQ 1999, but YM / CL / NG / ZN / ZB / 6E / 6J / grains start in 2007,
+  SI / HG in 2011, GC 2012-11 and RTY 2017-07 (data/environment_audit.md).
+- A cross-sectional construction that needs ≥ 2·n_q instruments is therefore flat for 1999–2007. Its years ratio is
+  capped at about 10/19 = 0.53 < 0.55, whatever its returns.
+- Found on 2026-11-29 while reading B018 (H083 U-FUT: DISC Sharpe 0.45–0.74, years 0.32–0.53).
+
+**Rule.**
+- The years criterion is evaluated over **active years**: calendar years with at least one exposed day.
+- A positive year requires a position, so positive years are a subset of active years and the new ratio is
+  ≥ the old one. The amendment can therefore only change a FAIL into a PASS. It cannot remove an earlier pass.
+- **Uniform application.** It applies to every configuration of the program, past and future, that meets all other
+  gate-S criteria and fails only the years criterion.
+  - At registration these are 14 non-EQ configurations: H083 FUT ×4, H029 ETF ×3, H023 FUT ×2, H028 FX −1,
+    H061 CRY, H072 CRY, H061 FX, H076 FUT.
+  - EQ configurations from B019 are added by the same rule when that batch is ingested.
+- **Execution.** They are re-evaluated in QC (mode PYA: same windows, data ends and engine as SCREEN, plus the
+  active-year ratio). The original screen statistics must be reproduced exactly; if not, the run is invalid.
+- **Safeguards.** Every candidate that passes only through AP-1c is labelled "AP-1c" in all reports.
+- Gate V is unchanged. The DSR uses the program's effective number of trials, so the amendment adds no free pass at
+  the binding gate.
+- **Max-3 rule.** It still applies per registry hypothesis, counted over all frozen sets.
+  - H023 / H029 / H028 / H061 / H072 / H076 already used frozen slots in F001–F004.
+  - A hypothesis whose 3 slots are used gets no new candidates from AP-1c.

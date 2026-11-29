@@ -319,6 +319,12 @@ def window_metrics(port_g, port_k, entries, expo, active, years, mask, ann, benc
     for y in uy:
         pos += (R[:, yr == y].sum(axis=1) > 0)
     out["py"] = pos / max(len(uy), 1)
+    nact = np.zeros(R.shape[0])                    # AP-1c: years with >= 1 exposed day (positive years are a subset)
+    E_ = expo[:, mask] if expo.ndim == 2 else np.broadcast_to(expo[mask], R.shape)
+    for y in uy:
+        nact += (E_[:, yr == y] > 0).any(axis=1)
+    out["nya"] = nact
+    out["pya"] = np.where(nact > 0, pos / np.maximum(nact, 1), np.nan)
     out["n"] = entries[:, mask].sum(axis=1)
     act = active[:, mask].sum(axis=1) if active.ndim == 2 else np.full(G.shape[0], active[mask].sum())
     out["ex"] = expo[:, mask].sum(axis=1) / np.maximum(act, 1)
