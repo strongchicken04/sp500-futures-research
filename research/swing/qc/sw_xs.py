@@ -391,7 +391,58 @@ def x082(P, p):          # futures carry (roll yield) from RAW front / second co
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
-XS = {"H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def _risk_rank(P, p):
+    """trailing k-day realised volatility or k-day beta vs the universe-average daily return (estimated to t-1)"""
+    A = avail(P)
+    r1 = colret(P["C"], 1)
+    k = p["k"]
+    if p["measure"] == "vol":
+        return pd.DataFrame(r1).rolling(k, min_periods=int(0.8 * k)).std().values, A
+    mkt = pd.Series(np.nan_to_num(np.nanmean(np.where(A, r1, np.nan), axis=1)))
+    vm = mkt.rolling(k, min_periods=int(0.8 * k)).var().values
+    out = np.full(r1.shape, np.nan)
+    for j in range(r1.shape[1]):
+        cov = pd.Series(r1[:, j]).rolling(k, min_periods=int(0.8 * k)).cov(mkt).values
+        out[:, j] = np.where(vm > 0, cov / vm, np.nan)
+    return out, A
+
+
+def x083(P, p):          # market-neutral low-risk: long the least risky q, short the most risky q, weekly
+    R, A = _risk_rank(P, p)
+    S = xs_ls(-R, _nq(P, p["q"]), A)
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+def x084(P, p):          # market-neutral calendar-month seasonality (Heston-Sadka), rebalanced on the last trading day of a month
+    alld = P["alld"]
+    T = len(alld)
+    mon = alld.astype("datetime64[M]")
+    nxt = np.r_[mon[1:], mon[-1] + 1]
+    reb = nxt != mon                                   # last union day of each month (calendar-known)
+    score = np.full(P["C"].shape, np.nan)
+    Y = p["Y"]
+    for j, t in enumerate(P["names"]):
+        x = P["insts"][t]
+        dm = x["dates"].astype("datetime64[M]")
+        last = np.r_[dm[1:] != dm[:-1], True]
+        last[-1] = False                               # the instrument's final month may be incomplete
+        me_m, me_c = dm[last], x["c"][last]
+        mr = me_c[1:] / me_c[:-1] - 1.0                # return of month me_m[1:] (consecutive month ends only)
+        ok = (me_m[1:] - me_m[:-1]).astype(int) == 1
+        rm = {m: r for m, r, o in zip(me_m[1:], mr, ok) if o}
+        for ti in np.where(reb)[0]:
+            target = nxt[ti]
+            vals = [rm.get(target - 12 * yy) for yy in range(1, Y + 1)]
+            if all(v is not None for v in vals) and (target - 12) <= mon[ti]:
+                score[ti, j] = float(np.mean(vals))
+    S = np.zeros(P["C"].shape)
+    A = avail(P)
+    Sr = xs_ls(score, _nq(P, p["q"]), A & np.isfinite(score))
+    S[reb] = Sr[reb]
+    return ls_specs(P, hold_last(S, reb))
+
+
+XS = {"H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

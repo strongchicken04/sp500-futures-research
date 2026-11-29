@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"H083", "H084", "H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -262,6 +262,19 @@ def configs(hyps=None):
                 out.append({"h": "H082", "u": "FUT", "dir": dr, "mode": "TS", "sm": sm, "q": 0})
             for q in (0.2, 0.33):
                 out.append({"h": "H082", "u": "FUT", "dir": 1, "mode": "XS", "sm": sm, "q": q})
+    # H083 market-neutral low-risk and H084 calendar seasonality (combined portfolios, dir = +1); non-EQ first, EQ last
+    QN = {"EQ": [0.1, 0.2]}
+    for u in ("ETF", "FUT", "EQ"):
+        qs = QN.get(u, [0.2, 0.33])
+        if not hyps or "H083" in hyps:
+            for me in ("vol", "beta"):
+                for k in (60, 250):
+                    for q in qs:
+                        out.append({"h": "H083", "u": u, "dir": 1, "measure": me, "k": k, "q": q})
+        if not hyps or "H084" in hyps:
+            for Y in (3, 5, 10):
+                for q in qs:
+                    out.append({"h": "H084", "u": u, "dir": 1, "Y": Y, "q": q})
     return out
 
 

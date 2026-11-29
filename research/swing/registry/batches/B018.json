@@ -1,0 +1,284 @@
+{
+ "batch": "B018",
+ "engine": "SWE-1.1",
+ "mode": "SCREEN",
+ "slice": [
+  13221,
+  13249
+ ],
+ "sha": "2bc5a04ff9de",
+ "created": "2026-11-29T10:37:11Z",
+ "windows": "DISC: FUT/ETF/FX data start..2017-12-31, CRY 2015-01-01..2020-12-31 (history loaded only to these dates)",
+ "cost_model": "C1 (qc/sw_run.py cost_of; costs.md)",
+ "impl_notes": "\nH006: n=10 with c=12 is infeasible and skipped. Swing low/high for the exit uses confirmed fractals with k=3.\nH013: shock normalised by the prior day's ATR(20).\nH015: compression = 250-day percentile of Bollinger width(20, 2 sd) on the prior bar; the 'ATR stop' is 2 x ATR(14)\n      intraday from the signal close.\nH017: short mirror = close within (1/p) of the 252-day closing low.\nH019/H020: the primary registered direction is short for H019 (failed high) and long for H020; the mirror direction is\n      tested as registered. H019 stop = the failed bar's extreme (intraday); H020 exit = close beyond the sweep bar's\n      extreme (close-based, as registered).\nH021: 'new 20-day low at least k bars after the prior 20-day low', close back above the prior low.\nH033: 'volume trend(10) < 0' = 5-day mean volume below the preceding 5-day mean.\nH038: limit entry at the gap edge, valid while the close is beyond it; close-stop at the far edge of the gap.\nH040: weekly bars = weeks completed BEFORE the current week (strictly no partial-week information).\nH044: hold exactly one daily bar starting on weekday d (UTC calendar).\nH045: entry at the open after the close with k1 business days left in the month; exit at the open after the k2-th\n      trading day of the new month (registry said close of day k2: one-bar difference, applied identically).\nH009: 'deciles' = max(1, round(0.1 x N)) names; position held H days, re-ranked every H bars.\nH023: weekly rebalance on the first trading day of each ISO week; s = skip of the most recent s bars.\nH026: sectors XLK..XLB ranked by k-day return minus SPY's; weekly rebalance.\nH027: underlying A1 rule with k from the H001 grid; weight = target vol / realised vol (lookback lb), capped at 3x,\n      rebalanced daily with costs. Sharpe is nearly invariant to tv (only the cap binds), registered grid kept.\nH029/H030: traded instruments SPY QQQ IWM DIA (H029) and SPY QQQ (H030); VXX short leg not testable in DISC (VXX data\n      from 2018).\nH046: market-on-close entry and market-on-open exit assumed (cost charged twice per night).\nH047: pairs GLD/SLV XLE/USO TLT/IEF SPY/QQQ EEM/FXI HYG/LQD; dir +1 = long-spread entries only, -1 = short-spread only.\nH048: signal TLT -> SPY QQQ IWM DIA (ETF), ZN -> ES NQ YM RTY (FUT); dir +1 = long equity after a positive bond\n      k-day return, dir -1 = short equity after a negative one.\nH049: SPY QQQ IWM DIA long while HYG/LQD > SMA(n) (dir +1) / short while below (dir -1).\nH050: CL -> USDCAD (inverse), GC -> AUDUSD; thr in units of the commodity's 250-day sd of k-day returns.\nH052: components fixed at H003(n=50, m=20) and H008(n=20, z=2, H=10); ER(n) > e selects trend; holding cap 40.\nH053: H023 with s=5, top=3, weekly; active only if the market (SPY / ES) 60-day return > 0 or 20-day vol percentile\n      (250) < p.\nH054: breadth = share of the ETF universe above SMA200; traded SPY QQQ IWM DIA. FUT version not run (needs the ETF\n      panel inside the FUT universe).\nAll: trades start only after 252 bars of history per instrument (warm-up); fills at the next open (stop/limit entries\n      intraday on the next bar); weights = 1 % / 20-day volatility, capped at 2x, fixed for the life of the trade.\n",
+ "configs": [
+  {
+   "id": "E-B018-0000",
+   "hash": "38beac9fdbe94202",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "vol",
+   "k": 60,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0001",
+   "hash": "60d344c62640d5c2",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "vol",
+   "k": 60,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0002",
+   "hash": "a4b8e3e9af945d57",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "vol",
+   "k": 250,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0003",
+   "hash": "c443de3dbb94beeb",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "vol",
+   "k": 250,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0004",
+   "hash": "c4a7396c382c0693",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "beta",
+   "k": 60,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0005",
+   "hash": "cd47eae79fc5e323",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "beta",
+   "k": 60,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0006",
+   "hash": "ecb0dd01d61bd03a",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "beta",
+   "k": 250,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0007",
+   "hash": "a780546554e346a0",
+   "h": "H083",
+   "u": "ETF",
+   "dir": 1,
+   "measure": "beta",
+   "k": 250,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0008",
+   "hash": "a5370f50ca93cbae",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 3,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0009",
+   "hash": "07b52398b76d64f7",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 3,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0010",
+   "hash": "5218ff5c65019862",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 5,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0011",
+   "hash": "90beb382860261cf",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 5,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0012",
+   "hash": "7b85cf21caa1cdcc",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 10,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0013",
+   "hash": "e33dcbaf7ddab35f",
+   "h": "H084",
+   "u": "ETF",
+   "dir": 1,
+   "Y": 10,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0014",
+   "hash": "c892c88bbaf6f8bb",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "vol",
+   "k": 60,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0015",
+   "hash": "bc7795ffd3b9a134",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "vol",
+   "k": 60,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0016",
+   "hash": "4c89a3a14ef0795e",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "vol",
+   "k": 250,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0017",
+   "hash": "8f172f33fbaf146a",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "vol",
+   "k": 250,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0018",
+   "hash": "5f8d254fa4397aa8",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "beta",
+   "k": 60,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0019",
+   "hash": "d2d2dad69efcf647",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "beta",
+   "k": 60,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0020",
+   "hash": "b682dd4055bba198",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "beta",
+   "k": 250,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0021",
+   "hash": "177fcf496241c4fe",
+   "h": "H083",
+   "u": "FUT",
+   "dir": 1,
+   "measure": "beta",
+   "k": 250,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0022",
+   "hash": "4eeef2033ea3e026",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 3,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0023",
+   "hash": "dd05a0796c7b23fa",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 3,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0024",
+   "hash": "2683cc35231d0b69",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 5,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0025",
+   "hash": "23dbde21a4385c8c",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 5,
+   "q": 0.33
+  },
+  {
+   "id": "E-B018-0026",
+   "hash": "52929bbf313aaff0",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 10,
+   "q": 0.2
+  },
+  {
+   "id": "E-B018-0027",
+   "hash": "cc73b325e1b638fb",
+   "h": "H084",
+   "u": "FUT",
+   "dir": 1,
+   "Y": 10,
+   "q": 0.33
+  }
+ ]
+}
