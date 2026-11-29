@@ -329,3 +329,13 @@ err
 --- LOG ---
 QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
 Algorithm Id:(7d4aca0b0e1343e2d365a0e4722b6f2a) completed in 57.41 seconds at 21k data points per second. Processing total of 1,226,762 data points.
+### SWING YRS4 | project 40156751 backtest 48d62a23150253e08dda37be03001e8f | VALID | collected 2026-11-29 11:55 UTC
+M batch = YRS4 SWE-1.2 YRS n 20 detail 0 sha d57fa357d119 expect d57fa357d119 chunks 5
+Y00 = 0:-47,0|8,0|8,0|8,0|8,0|8,0;1:-66,0|8,0|8,0|8,0|8,0|8,0;2:-91,0|8,0|8,0|8,0|8,0|8,0;3:-84,0|8,0|8,0|8,0|8,0|8,0;4:-60,12|8,1|8,1|8,1|8,1|8,1;5:-39,38|8,3|8,3|8,3|8,3|8,3;6:-71,12|8,1|8,1|8,1|8,1|8,1
+Y01 = 7:-79,12|8,1|8,1|8,1|8,1|8,1;8:-96,25|8,2|8,2|8,2|8,2|8,2;9:-23,38|8,3|8,3|8,3|8,3|8,3;10:3,50|8,4|8,4|8,4|8,4|8,4;11:-100,0|8,0|8,0|8,0|8,0|8,0;12:-52,38|8,3|8,3|8,3|8,3|8,3
+Y02 = 13:20,50|8,4|8,4|8,4|8,4|8,4;14:58,75|8,6|8,6|8,6|8,6|8,6;15:-109,0|8,0|8,0|8,0|8,0|8,0;16:12,50|8,4|8,4|8,4|8,4|8,4;17:26,50|8,4|8,4|8,4|8,4|8,4;18:-75,0|8,0|8,0|8,0|8,0|8,0
+Y03 = 19:-33,38|8,3|8,3|8,3|8,3|8,3
+Y04 = #
+err 
+--- LOG ---
+Algorithm Id:(48d62a23150253e08dda37be03001e8f) completed in 145.61 seconds at 91k data points per second. Processing total of 13,208,769 data points.
