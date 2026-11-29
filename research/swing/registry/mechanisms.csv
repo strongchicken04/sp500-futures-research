@@ -32,3 +32,4 @@ M28,value (earnings yield / book-to-price),H085;H087
 M29,profitability / quality (gross profits to assets / ROE),H086
 M30,macro-announcement premium (pre-FOMC drift),H088
 M31,variance risk premium (implied minus realised variance),H089
+M32,FX trading-session seasonality (home-hours depreciation),H090

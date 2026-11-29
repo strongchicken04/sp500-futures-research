@@ -40,6 +40,7 @@
 | L30 | Asness, Moskowitz, Pedersen (2013). Value and momentum everywhere. *J. Finance* 68(3), 929–985. doi:10.1111/jofi.12021 | yes | yes |
 | L31 | Lucca, Moench (2015). The pre-FOMC announcement drift. *J. Finance* 70(1), 329–371. doi:10.1111/jofi.12196 | yes | yes |
 | L32 | Bollerslev, Tauchen, Zhou (2009). Expected stock returns and variance risk premia. *Review of Financial Studies* 22(11), 4463–4492. doi:10.1093/rfs/hhp008 | yes | yes |
+| L33 | Breedon, Ranaldo (2013). Intraday patterns in FX returns and order flow. *J. Money, Credit and Banking* 45(5), 953–965. doi:10.1111/jmcb.12032 | yes | yes |
 
 ## Abstract-level content and relevance
 - **L01.** 58 liquid futures (equity, FX, commodity, bonds), 1985–2009.
@@ -124,3 +125,6 @@
 - **L32.** The variance risk premium (implied minus realised variance) predicts post-1990 aggregate stock returns,
   strongest at the quarterly horizon; relies on model-free implied variance and intraday realised variance.
   - *Relevance:* H089.
+- **L33.** Currencies tend to depreciate during their local trading hours (ten years of high-frequency data, several
+  currencies and time zones); mirrored in order flow.
+  - *Relevance:* H090.
