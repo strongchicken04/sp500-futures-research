@@ -223,8 +223,8 @@ class SwingEq(QCAlgorithm):
             S("ERR", " ; ".join(self.err)[:200])
 
     def _emit_yrs(self, S, res, mats, end):
-        from sw_run import year_table, year_summary, LAST_EX
-        rows_all = year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], np.datetime64("2005-01-01"), end)
+        from sw_run import year_table, year_summary, LAST_EX, m_required
+        rows_all = year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], np.datetime64("2005-01-01"), end, [m_required(x) for x in self.cfgs])
         recs, det = [], []
         for i, rows in enumerate(rows_all):
             if res.get("DISC") is None:

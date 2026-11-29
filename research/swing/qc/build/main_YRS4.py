@@ -21,7 +21,8 @@ HYPS = None
 CFG_SHA = "d57fa357d119"
 MODE = "YRS"
 NEFF_U = None                # NEFF mode: restrict to these universes (list) to keep a run short
-FROZEN = [{"h": "H073", "u": "M15", "dir": 1, "m": 30, "H": 1}, {"h": "H073", "u": "M15", "dir": -1, "m": 30, "H": 5}, {"h": "H075", "u": "M15", "dir": -1, "thr": 0, "H": 2}, {"h": "H074", "u": "M15", "dir": -1, "m": 2, "H": 5}, {"h": "H073", "u": "M15", "dir": -1, "m": 60, "H": 5}, {"h": "H073", "u": "M15", "dir": 1, "m": 60, "H": 3}, {"h": "H075", "u": "M15", "dir": -1, "thr": 0.5, "H": 2}, {"h": "H074", "u": "M15", "dir": -1, "m": 4, "H": 1}, {"h": "H075", "u": "M15", "dir": -1, "thr": 0.5, "H": 1}, {"h": "H074", "u": "M15", "dir": 1, "m": 4, "H": 1}, {"h": "H073", "u": "M15", "dir": 1, "m": 60, "H": 5}, {"h": "H074", "u": "M15", "dir": -1, "m": 4, "H": 3}, {"h": "H073", "u": "M15", "dir": -1, "m": 60, "H": 3}, {"h": "H074", "u": "M15", "dir": 1, "m": 2, "H": 3}, {"h": "H074", "u": "M15", "dir": 1, "m": 2, "H": 5}, {"h": "H074", "u": "M15", "dir": -1, "m": 2, "H": 3}, {"h": "H073", "u": "M15", "dir": 1, "m": 30, "H": 5}, {"h": "H075", "u": "M15", "dir": 1, "thr": 0, "H": 2}, {"h": "H074", "u": "M15", "dir": -1, "m": 4, "H": 5}, {"h": "H073", "u": "M15", "dir": 1, "m": 30, "H": 3}]                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
+from grids import configs as _cfgs
+FROZEN = [_cfgs()[i] for i in [12953, 12958, 12980, 12970, 12964, 12961, 12984, 12972, 12982, 12971, 12963, 12974, 12962, 12967, 12969, 12968, 12957, 12979, 12976, 12955]]                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
 ENGINE = "SWE-1.2"
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB", "GLD", "SLV", "USO", "UNG",
@@ -320,10 +321,10 @@ class SwingBatch(QCAlgorithm):
         res, info, mats = run_universe(insts, cf, WIN[MODE][u], aux=self.aux)
         self.res[u] = (cf, res)
         if MODE == "YRS":
-            from sw_run import year_table, LAST_EX
+            from sw_run import year_table, LAST_EX, m_required
             a, z = WIN["YRS"][u]["DISC"]
             self.ytab = getattr(self, "ytab", {})
-            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z)):
+            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z, [m_required(x) for x in cf])):
                 self.ytab[json.dumps(c, sort_keys=True)] = rows
         la = lookahead_suite(insts, cf, self.aux)
         w = info.get("DISC") or ("-",) * 6

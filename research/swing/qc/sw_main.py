@@ -320,10 +320,10 @@ class SwingBatch(QCAlgorithm):
         res, info, mats = run_universe(insts, cf, WIN[MODE][u], aux=self.aux)
         self.res[u] = (cf, res)
         if MODE == "YRS":
-            from sw_run import year_table, LAST_EX
+            from sw_run import year_table, LAST_EX, m_required
             a, z = WIN["YRS"][u]["DISC"]
             self.ytab = getattr(self, "ytab", {})
-            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z)):
+            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z, [m_required(x) for x in cf])):
                 self.ytab[json.dumps(c, sort_keys=True)] = rows
         la = lookahead_suite(insts, cf, self.aux)
         w = info.get("DISC") or ("-",) * 6

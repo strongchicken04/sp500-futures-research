@@ -309,9 +309,23 @@ def run_validate(insts, cfgs, cand, groups, windows, aux=None):
     return out, gout, info
 
 
-def year_table(PG, PK, EX, ACT, alld, a, z):
+MN_HYP = {"H076", "H077", "H078", "H079", "H083", "H084", "H085", "H086", "H087"}
+
+
+def m_required(c):
+    """AP-1c audit: instruments a configuration needs on a day before it can hold any position (signal-independent):
+    market-neutral xs_ls constructions MN_MIN = 6; top-n cross-sectional rankings 2 x top; otherwise 1"""
+    if c["h"] in MN_HYP or (c["h"] == "H082" and c.get("mode") == "XS"):
+        return 6
+    if "top" in c:
+        return 2 * int(c["top"])
+    return 1
+
+
+def year_table(PG, PK, EX, ACT, alld, a, z, mreq=None):
     """AP-1c audit: per configuration and DISC calendar year -> (year, net return, exposed days, days with >= 1
-    tradable instrument, days with >= 6 tradable instruments, window days). Window mask exactly as run_universe."""
+    tradable instrument, days with >= m_required tradable instruments, window days). Window mask exactly as
+    run_universe."""
     m = (alld >= a) & (alld <= z) & (ACT.max(axis=0) > 0)
     yrs = pd.DatetimeIndex(alld).year.values
     R = PG - PK
@@ -321,7 +335,7 @@ def year_table(PG, PK, EX, ACT, alld, a, z):
         for y in np.unique(yrs[m]):
             mm = m & (yrs == y)
             rows.append((int(y), float(R[k, mm].sum()), int((EX[k, mm] > 0).sum()), int((ACT[k, mm] >= 1).sum()),
-                         int((ACT[k, mm] >= 6).sum()), int(mm.sum())))
+                         int((ACT[k, mm] >= (mreq[k] if mreq else 6)).sum()), int(mm.sum())))
         out.append(rows)
     return out
 
@@ -329,7 +343,7 @@ def year_table(PG, PK, EX, ACT, alld, a, z):
 def year_summary(rows):
     """compact AP-1c audit summary of one configuration's year table:
     nY,posY | nA1,posA1 (>=1 exposed day) | nA20,posA20 (>=20 exposed days) | nE1,posE1 (>=126 days with >=1 tradable
-    instrument) | nE6,posE6 (>=126 days with >=6 tradable instruments)"""
+    instrument) | nEm,posEm (>=126 days with >= m_required tradable instruments)"""
     def cnt(sel):
         r = [x for x in rows if sel(x)]
         return f"{len(r)},{sum(x[1] > 0 for x in r)}"

@@ -29,7 +29,10 @@ def build_main(label, cfgs, detail, eq):
     sha = hashlib.sha1(json.dumps(cfgs, sort_keys=True).encode()).hexdigest()[:12]
     src = (ROOT / "qc" / ("sw_eq_main.py" if eq else "sw_main.py")).read_text()
     src = src.replace('BATCH = "__BATCH__"', f'BATCH = "{label}"').replace('CFG_SHA = "__SHA__"', f'CFG_SHA = "{sha}"')
-    src = src.replace('MODE = "SCREEN"', 'MODE = "YRS"').replace("FROZEN = []", "FROZEN = " + json.dumps(cfgs))
+    allc = configs()
+    idx = [allc.index(c) for c in cfgs]                      # configs() is append-only: indices are stable
+    inj = "from grids import configs as _cfgs\nFROZEN = [_cfgs()[i] for i in " + json.dumps(idx) + "]"
+    src = src.replace('MODE = "SCREEN"', 'MODE = "YRS"').replace("FROZEN = []", inj)
     src = src.replace("DETAIL = []", "DETAIL = " + json.dumps(detail))
     (ROOT / "qc" / "build" / f"main_{label}.py").write_text(src)
     return sha
@@ -106,12 +109,12 @@ def parse(raw):
                 s, py = head.split(",")
                 c["s"] = int(s) / 100 if s != "NA" else None
                 c["py"] = int(py) / 100
-                names = ["Y", "A1", "A20", "E1", "E6"]
+                names = ["Y", "A1", "A20", "E1", "Em"]
                 for nm, p in zip(names, parts):
                     n, pos = (int(x) for x in p.split(","))
                     c["n" + nm], c["pos" + nm] = n, pos
             if i in detd:
-                c["years"] = detd[i]          # (yy, net return bp, exposed days, days >=1 tradable, days >=6 tradable)
+                c["years"] = detd[i]          # (yy, net return bp, exposed days, days >=1 tradable, days >= m_required tradable)
             out["configs"][h] = c
     (ROOT / "results" / "ap1c_years.json").write_text(json.dumps(out, indent=1))
     print({k: (v if isinstance(v, str) else v["valid"]) for k, v in out["runs"].items()}, "configs", len(out["configs"]))

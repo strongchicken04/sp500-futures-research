@@ -21,7 +21,8 @@ HYPS = None
 CFG_SHA = "957853a95b7c"
 MODE = "YRS"
 NEFF_U = None                # NEFF mode: restrict to these universes (list) to keep a run short
-FROZEN = [{"h": "R042", "u": "CRY", "dir": 1, "n": 20, "H": 10}, {"h": "R058", "u": "FX", "dir": -1, "r": 1.5, "H": 5, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": 1, "r": 1.5, "H": 5, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": 1, "r": 1.5, "H": 1, "mode": "fade"}, {"h": "R058", "u": "FX", "dir": -1, "r": 1.5, "H": 1, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": -1, "r": 2, "H": 3, "mode": "cont"}, {"h": "R058", "u": "FX", "dir": -1, "r": 2, "H": 3, "mode": "fade"}, {"h": "R042", "u": "CRY", "dir": 1, "n": 10, "H": 10}, {"h": "R058", "u": "FUT", "dir": 1, "r": 1.5, "H": 1, "mode": "cont"}, {"h": "R043", "u": "FUT", "dir": -1, "H": 1}, {"h": "R058", "u": "FX", "dir": 1, "r": 1.5, "H": 1, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": -1, "r": 2, "H": 5, "mode": "fade"}, {"h": "R043", "u": "FX", "dir": 1, "H": 3}, {"h": "R058", "u": "FUT", "dir": -1, "r": 1.5, "H": 1, "mode": "fade"}, {"h": "R042", "u": "FX", "dir": 1, "n": 20, "H": 5}, {"h": "R042", "u": "FUT", "dir": -1, "n": 10, "H": 5}, {"h": "R042", "u": "FUT", "dir": 1, "n": 20, "H": 5}, {"h": "R058", "u": "FX", "dir": 1, "r": 1.5, "H": 3, "mode": "fade"}, {"h": "R058", "u": "FX", "dir": -1, "r": 1.5, "H": 3, "mode": "fade"}, {"h": "R058", "u": "FX", "dir": 1, "r": 2, "H": 5, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": -1, "r": 2, "H": 5, "mode": "cont"}, {"h": "R058", "u": "CRY", "dir": 1, "r": 1.5, "H": 3, "mode": "cont"}, {"h": "R043", "u": "CRY", "dir": 1, "H": 3}, {"h": "R058", "u": "FUT", "dir": 1, "r": 2, "H": 1, "mode": "cont"}, {"h": "R058", "u": "FUT", "dir": 1, "r": 1.5, "H": 3, "mode": "fade"}, {"h": "R058", "u": "FUT", "dir": -1, "r": 1.5, "H": 3, "mode": "cont"}, {"h": "R058", "u": "FX", "dir": 1, "r": 1.5, "H": 3, "mode": "cont"}, {"h": "R042", "u": "FUT", "dir": 1, "n": 20, "H": 10}, {"h": "R042", "u": "FX", "dir": 1, "n": 20, "H": 10}, {"h": "R058", "u": "CRY", "dir": 1, "r": 1.5, "H": 1, "mode": "fade"}]                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
+from grids import configs as _cfgs
+FROZEN = [_cfgs()[i] for i in [12749, 12822, 12785, 12779, 12814, 12794, 12832, 12746, 12777, 12772, 12813, 12800, 12767, 12780, 12758, 12735, 12740, 12819, 12820, 12833, 12798, 12803, 12763, 12789, 12783, 12782, 12817, 12742, 12760, 12802]]                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
 ENGINE = "SWE-1.2"
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB", "GLD", "SLV", "USO", "UNG",
@@ -320,10 +321,10 @@ class SwingBatch(QCAlgorithm):
         res, info, mats = run_universe(insts, cf, WIN[MODE][u], aux=self.aux)
         self.res[u] = (cf, res)
         if MODE == "YRS":
-            from sw_run import year_table, LAST_EX
+            from sw_run import year_table, LAST_EX, m_required
             a, z = WIN["YRS"][u]["DISC"]
             self.ytab = getattr(self, "ytab", {})
-            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z)):
+            for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z, [m_required(x) for x in cf])):
                 self.ytab[json.dumps(c, sort_keys=True)] = rows
         la = lookahead_suite(insts, cf, self.aux)
         w = info.get("DISC") or ("-",) * 6

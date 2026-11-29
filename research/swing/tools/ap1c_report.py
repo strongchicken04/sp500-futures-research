@@ -6,7 +6,8 @@ Year-criterion definitions (all with the registered 55 % threshold):
   AP1C  positive years / years with >= 1 exposed day                           (AP-1c as registered)
   A20   positive years with >= 20 exposed days / years with >= 20 exposed days (exposure-threshold variant)
   ELIG  positive eligible years / eligible years; eligible = >= 126 window days on which the configuration has
-        >= m tradable instruments (m = 6 for market-neutral xs_ls constructions, else 1)  (signal-independent)"""
+        >= m_required tradable instruments (sw_run.m_required: 6 market-neutral, 2 x top for top-n rankings, else 1)
+        (signal-independent)"""
 import csv, json, sys, pathlib, statistics as stt
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -20,7 +21,7 @@ def is_mn(c):
 
 
 def rules(c):
-    e = "E6" if is_mn(c["cfg"]) else "E1"
+    e = "Em"
     def r(n, p):
         return (p / n if n else float("nan")), n, p
     return {"ORIG": r(c["nY"], c["posY"]), "AP1C": r(c["nA1"], c["posA1"]), "A20": r(c["nA20"], c["posA20"]), "ELIG": r(c["n" + e], c["pos" + e]), "elig_col": e}

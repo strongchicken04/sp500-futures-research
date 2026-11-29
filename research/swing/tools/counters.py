@@ -53,7 +53,7 @@ for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt",
             runs["empirical_screen"] += valid
         elif re.match(r"F\d{3}(R\d?)?V", lab):
             runs["empirical_validation"] += valid
-        elif lab.startswith("PYA"):
+        elif lab.startswith(("PYA", "YRS")):
             runs["empirical_reeval_ap1c"] += valid         # AP-1c re-evaluation of existing configs (no new configs)
         elif lab.startswith("NEFF"):
             runs["empirical_neff"] += valid

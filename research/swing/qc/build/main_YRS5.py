@@ -21,7 +21,8 @@ CFG_SHA = "bcd4bee01256"
 ENGINE = "SWE-1.2"
 TOPN = 500
 MODE = "YRS"
-FROZEN = [{"h": "H056", "u": "EQ", "dir": 1, "k": 1.5, "split": "lo", "H": 5}, {"h": "H076", "u": "EQ", "dir": 1, "k": 60, "s": 0, "q": 0.2}, {"h": "H017", "u": "EQ", "dir": 1, "p": 1.0, "H": 20}, {"h": "H078", "u": "EQ", "dir": 1, "k": 120, "s": 5, "q": 0.1}, {"h": "H078", "u": "EQ", "dir": 1, "k": 250, "s": 5, "q": 0.1}, {"h": "H031", "u": "EQ", "dir": 1, "v": 3, "H": 3}, {"h": "H056", "u": "EQ", "dir": 1, "k": 1.5, "split": "hi", "H": 1}, {"h": "H009", "u": "EQ", "dir": -1, "k": 5, "H": 1}, {"h": "H056", "u": "EQ", "dir": -1, "k": 1.5, "split": "lo", "H": 1}, {"h": "H032", "u": "EQ", "dir": 1, "v": 0.8, "H": 5}, {"h": "H086", "u": "EQ", "dir": 1, "q": 0.1, "measure": "gpa"}, {"h": "H077", "u": "EQ", "dir": 1, "k": 1, "H": 5, "q": 0.2}, {"h": "H056", "u": "EQ", "dir": -1, "k": 2, "split": "lo", "H": 3}, {"h": "H009", "u": "EQ", "dir": -1, "k": 1, "H": 3}, {"h": "H087", "u": "EQ", "dir": 1, "q": 0.1}, {"h": "H079", "u": "EQ", "dir": 1, "q": 0.2}, {"h": "H083", "u": "EQ", "dir": 1, "measure": "beta", "k": 60, "q": 0.1}, {"h": "H083", "u": "EQ", "dir": 1, "measure": "beta", "k": 250, "q": 0.2}, {"h": "H033", "u": "EQ", "dir": 1, "n": 55, "H": 10}, {"h": "H009", "u": "EQ", "dir": -1, "k": 3, "H": 3}, {"h": "H056", "u": "EQ", "dir": -1, "k": 2, "split": "hi", "H": 1}, {"h": "H017", "u": "EQ", "dir": 1, "p": 0.95, "H": 10}, {"h": "H017", "u": "EQ", "dir": 1, "p": 0.98, "H": 20}, {"h": "H017", "u": "EQ", "dir": -1, "p": 0.95, "H": 10}, {"h": "H034", "u": "EQ", "dir": 1, "v": 1, "n": 20, "H": 10}, {"h": "H077", "u": "EQ", "dir": 1, "k": 3, "H": 3, "q": 0.1}, {"h": "H031", "u": "EQ", "dir": 1, "v": 3, "H": 5}, {"h": "H034", "u": "EQ", "dir": 1, "v": 1.5, "n": 55, "H": 20}, {"h": "H009", "u": "EQ", "dir": -1, "k": 1, "H": 5}, {"h": "H084", "u": "EQ", "dir": 1, "Y": 10, "q": 0.2}]
+from grids import configs as _cfgs
+FROZEN = [_cfgs()[i] for i in [12933, 13076, 12869, 13105, 13109, 12883, 12935, 12850, 12930, 12893, 13269, 13092, 12944, 12840, 13273, 13114, 13253, 13256, 12903, 12846, 12948, 12855, 12863, 12856, 12905, 13095, 12885, 12919, 12842, 13262]]
 DETAIL = []                  # YRS (AP-1c audit): indices into FROZEN with full per-year output
 
 
@@ -223,8 +224,8 @@ class SwingEq(QCAlgorithm):
             S("ERR", " ; ".join(self.err)[:200])
 
     def _emit_yrs(self, S, res, mats, end):
-        from sw_run import year_table, year_summary, LAST_EX
-        rows_all = year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], np.datetime64("2005-01-01"), end)
+        from sw_run import year_table, year_summary, LAST_EX, m_required
+        rows_all = year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], np.datetime64("2005-01-01"), end, [m_required(x) for x in self.cfgs])
         recs, det = [], []
         for i, rows in enumerate(rows_all):
             if res.get("DISC") is None:
