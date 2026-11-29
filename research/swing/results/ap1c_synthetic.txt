@@ -1,0 +1,15 @@
+case A: ORIG 0.37 AP1C 1.00 ELIG 1.00 | nY 19 nA 7 nE 7 | pass {'ORIG': False, 'AP1C': True, 'ELIG': True}
+case A0: ORIG 1.00 AP1C 1.00 ELIG 1.00 | nY 7 nA 7 nE 7 | pass {'ORIG': True, 'AP1C': True, 'ELIG': True}
+case B: ORIG 0.21 AP1C 1.00 ELIG 0.21 | nY 19 nA 4 nE 19 | pass {'ORIG': False, 'AP1C': True, 'ELIG': False}
+case C: ORIG 0.47 AP1C 0.47 ELIG 0.47 | nY 19 nA 19 nE 19 | pass {'ORIG': False, 'AP1C': False, 'ELIG': False}
+case D: ORIG 0.53 AP1C 1.00 ELIG 1.00 | nY 19 nA 10 nE 10 | pass {'ORIG': False, 'AP1C': True, 'ELIG': True}
+year_summary format: 19,10|10,10|10,10|19,10|10,10
+
+n  need  P(pass|null p=.5)  P(pass|SR .5, p=0.691)  P(pass|SR .75, p=0.773)
+ 5   3/5   0.500               0.825                 0.920
+ 6   4/6   0.344               0.728                 0.866
+ 8   5/8   0.363               0.790                 0.916
+10   6/10  0.377               0.835                 0.946
+12   7/12  0.387               0.868                 0.965
+15   9/15  0.304               0.852                 0.965
+19  11/19  0.324               0.902                 0.985

@@ -22,6 +22,7 @@ ENGINE = "SWE-1.2"
 TOPN = 500
 MODE = "SCREEN"
 FROZEN = []
+DETAIL = []                  # YRS (AP-1c audit): indices into FROZEN with full per-year output
 
 
 class SwingEq(QCAlgorithm):
@@ -30,13 +31,13 @@ class SwingEq(QCAlgorithm):
         self.set_start_date(2005, 1, 1)
         if MODE == "HOLDEQ":
             self.set_end_date(2026, 8, 27)            # PP-1b one-shot holdout (pre-registered)
-        elif MODE == "SCREEN":
+        elif MODE in ("SCREEN", "YRS"):
             self.set_end_date(2017, 12, 31)
         else:
             self.set_end_date(2023, 12, 31)           # holdout never loaded
         self.set_cash(100000)
         self.t0 = time.time()
-        if MODE == "HOLDEQ":
+        if MODE in ("HOLDEQ", "YRS"):
             self.cfgs = list(FROZEN)
         elif MODE == "VALIDATE":
             keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
@@ -221,13 +222,31 @@ class SwingEq(QCAlgorithm):
         if self.err:
             S("ERR", " ; ".join(self.err)[:200])
 
+    def _emit_yrs(self, S, res, mats, end):
+        from sw_run import year_table, year_summary, LAST_EX
+        rows_all = year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], np.datetime64("2005-01-01"), end)
+        recs, det = [], []
+        for i, rows in enumerate(rows_all):
+            if res.get("DISC") is None:
+                recs.append(f"{i}:NA"); continue
+            recs.append(f"{i}:" + encode_txt(res["DISC"], i).split(",")[0] + "," + str(int(round(res["DISC"]["py"][i] * 100))) + "|" + year_summary(rows))
+            if i in DETAIL:
+                det.append(f"{i}:" + " ".join(f"{y % 100:02d}:{int(round(r * 1e4))}:{e}:{e1}:{e6}" for y, r, e, e1, e6, n in rows))
+        ch = pack(recs, 198) + ["#"] + pack(det, 198)
+        for i, c in enumerate(ch[:42]):
+            S(f"Y{i:02d}", c)
+        sha = hashlib.sha1(json.dumps(FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        S("M batch", f"{BATCH} {ENGINE} YRS n {len(self.cfgs)} detail {len(DETAIL)} sha {sha} expect {CFG_SHA} chunks {len(ch)}")
+        if self.err:
+            S("ERR", " ; ".join(self.err)[:200])
+
     def on_end_of_algorithm(self):
         S = self.set_runtime_statistic
         try:
             t_load = round(time.time() - self.t0, 1)
             self._complete_history()
             insts = []
-            end = np.datetime64("2017-12-31") if MODE == "SCREEN" else np.datetime64("2026-08-31") if MODE == "HOLDEQ" else np.datetime64("2023-12-31")
+            end = np.datetime64("2017-12-31") if MODE in ("SCREEN", "YRS") else np.datetime64("2026-08-31") if MODE == "HOLDEQ" else np.datetime64("2023-12-31")
             for k, a in self.data.items():
                 if len(a["dates"]) < 300:
                     continue
@@ -246,7 +265,9 @@ class SwingEq(QCAlgorithm):
                 return self._validate(S, insts)
             if MODE == "HOLDEQ":
                 return self._holdeq(S, insts)
-            res, info, _ = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)}, aux=self._aux())
+            res, info, mats = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)}, aux=self._aux())
+            if MODE == "YRS":
+                return self._emit_yrs(S, res, mats, end)
             recs = []
             for i in range(len(self.cfgs)):
                 recs.append(encode_txt(res["DISC"], i) if res.get("DISC") else "NA,NA,NA,NA,NA,NA,NA")

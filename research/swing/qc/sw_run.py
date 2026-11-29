@@ -11,6 +11,7 @@ from sw_m15 import M15, run_m15, m15_lookahead_test
 
 WARMUP = 252
 LAST_BENCH = {}            # universe class -> (dates, equal-risk buy-and-hold net stream) of the last run_universe call
+LAST_EX = {}               # exposure matrix [K, T] of the last run_universe call (AP-1c audit, mode YRS)
 # cost per side (fraction of notional) and holding cost per year (roll / financing / borrow), base scenario.
 # Sources and reasoning: costs.md. Multipliers 0.5 / 1 / 1.5 / 2 / 3 are applied to the whole cost stream.
 FUT_COST = {"ES": 1.0, "NQ": 1.0, "YM": 1.0, "RTY": 1.5, "ZN": 1.0, "ZB": 1.0, "6E": 1.0, "6J": 1.0, "GC": 2.0,
@@ -190,6 +191,7 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
         BG[idx_of[d["t"]]] += g - kc; BA[idx_of[d["t"]]] += act_of[d["t"]]
     BEN = BG / np.maximum(BA, 1.0)
     LAST_BENCH[insts[0]["cls"]] = (alld, BEN, BA > 0)
+    LAST_EX["EX"] = EX
     years = pd.DatetimeIndex(alld).year.values
     ACT1 = ACT.max(axis=0)
     out = {}
@@ -305,3 +307,30 @@ def run_validate(insts, cfgs, cand, groups, windows, aux=None):
         pbo, nc, med = cscv_pbo(Rg[:, mD | mV])
         gout[key] = {"pbo": pbo, "nc": nc, "med": med, "neff": eff_trials(Rg[:, mD]), "K": len(ii)}
     return out, gout, info
+
+
+def year_table(PG, PK, EX, ACT, alld, a, z):
+    """AP-1c audit: per configuration and DISC calendar year -> (year, net return, exposed days, days with >= 1
+    tradable instrument, days with >= 6 tradable instruments, window days). Window mask exactly as run_universe."""
+    m = (alld >= a) & (alld <= z) & (ACT.max(axis=0) > 0)
+    yrs = pd.DatetimeIndex(alld).year.values
+    R = PG - PK
+    out = []
+    for k in range(PG.shape[0]):
+        rows = []
+        for y in np.unique(yrs[m]):
+            mm = m & (yrs == y)
+            rows.append((int(y), float(R[k, mm].sum()), int((EX[k, mm] > 0).sum()), int((ACT[k, mm] >= 1).sum()),
+                         int((ACT[k, mm] >= 6).sum()), int(mm.sum())))
+        out.append(rows)
+    return out
+
+
+def year_summary(rows):
+    """compact AP-1c audit summary of one configuration's year table:
+    nY,posY | nA1,posA1 (>=1 exposed day) | nA20,posA20 (>=20 exposed days) | nE1,posE1 (>=126 days with >=1 tradable
+    instrument) | nE6,posE6 (>=126 days with >=6 tradable instruments)"""
+    def cnt(sel):
+        r = [x for x in rows if sel(x)]
+        return f"{len(r)},{sum(x[1] > 0 for x in r)}"
+    return "|".join([cnt(lambda x: True), cnt(lambda x: x[2] >= 1), cnt(lambda x: x[2] >= 20), cnt(lambda x: x[3] >= 126), cnt(lambda x: x[4] >= 126)])
