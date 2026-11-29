@@ -33,3 +33,14 @@
 | H040 | H041 | | |
 
 H061 is the stop overlay; its base hypothesis is shown in brackets as a registry ID, e.g. H061[H041].
+
+## New code labels (2026-11-29)
+Registry hypotheses that were skipped get code labels with an R prefix, so that they cannot collide with the shifted
+H labels:
+
+| code | registry |
+|---|---|
+| R027 | H027 currency cross-sectional momentum |
+| R042 | H042 daily trend + 4h breakout |
+| R043 | H043 4h structure + 1h confirmation |
+| R058 | H058 cross-timeframe volatility transition |
