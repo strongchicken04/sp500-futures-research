@@ -15,7 +15,7 @@ def main():
     assert not out.exists(), "frozen files are immutable"
     rows = [r for r in csv.DictReader(open(ROOT / "results" / "screen_DISC.csv")) if r["pass"] == "1"]
     prev = set(); used = {}
-    for f in [x for x in (ROOT / "registry" / "frozen").glob("F*.json") if "_" not in x.stem]:
+    for f in [x for x in (ROOT / "registry" / "frozen").glob("F0*.json") if "_" not in x.stem]:
         for c in json.loads(f.read_text())["candidates"]:
             prev.add(c["hash"]); used[c["cfg"]["h"]] = used.get(c["cfg"]["h"], 0) + 1
     rows = [r for r in rows if r["hash"] not in prev]
@@ -37,7 +37,8 @@ def main():
                                "candidates": cands}, indent=1))
     order = sorted(range(len(frozen)), key=lambda i: (frozen[i]["u"], frozen[i]["h"]))
     parts = [order[i:i + 36] for i in range(0, len(order), 36)]
-    src0 = (ROOT / "qc" / "sw_main.py").read_text()
+    src0 = (ROOT / "qc" / ("sw_eq_main.py" if all(c["u"] == "EQ" for c in frozen) else "sw_main.py")).read_text()
+    assert all(c["u"] == "EQ" for c in frozen) or not any(c["u"] == "EQ" for c in frozen), "EQ candidates need their own frozen set"
     runs = []
     for j, ii in enumerate(parts, 1):
         fr = [frozen[i] for i in ii]

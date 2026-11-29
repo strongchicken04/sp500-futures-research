@@ -20,16 +20,23 @@ LO, HI = 0, 0
 CFG_SHA = "__SHA__"
 ENGINE = "SWE-1.1"
 TOPN = 500
+MODE = "SCREEN"
+FROZEN = []
 
 
 class SwingEq(QCAlgorithm):
 
     def initialize(self):
         self.set_start_date(2005, 1, 1)
-        self.set_end_date(2017, 12, 31)
+        self.set_end_date(2017, 12, 31) if MODE == "SCREEN" else self.set_end_date(2023, 12, 31)   # holdout never loaded
         self.set_cash(100000)
         self.t0 = time.time()
-        self.cfgs = configs()[LO:HI]
+        if MODE == "VALIDATE":
+            keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
+            self.cfgs = [c for c in configs() if (c["h"], c["u"], c["dir"]) in keys]
+            self.cand = [self.cfgs.index(c) for c in FROZEN]
+        else:
+            self.cfgs = configs()[LO:HI]
         self.universe_settings.resolution = Resolution.DAILY
         self.add_universe(self.select)
         self.last_month = None
@@ -84,12 +91,40 @@ class SwingEq(QCAlgorithm):
             if k in self.data:
                 self._add(k, pd.Timestamp(bar.end_time), bar.open, bar.high, bar.low, bar.close, bar.volume)
 
+    def _validate(self, S, insts):
+        from sw_run import run_validate
+        groups = {}
+        for j, c in enumerate(self.cfgs):
+            groups.setdefault((c["h"], c["u"], c["dir"]), []).append(j)
+        win = {"DISC": (np.datetime64("2005-01-01"), np.datetime64("2017-12-31")), "VAL": (np.datetime64("2018-01-01"), np.datetime64("2023-12-31"))}
+        out, gout, info = run_validate(insts, self.cfgs, self.cand, groups, win)
+        f = lambda x, n=2: "NA" if (x is None or not np.isfinite(x)) else f"{x:.{n}f}"
+        recs = []
+        for i, k in enumerate(self.cand):
+            r = out.get(k)
+            if r is None:
+                recs.append(f"{i}:NA"); continue
+            recs.append(f"{i}:" + ",".join([f(r['s1.0']), f(r['s1.5']), f(r['s2.0']), f(r['s3.0']), f"{r['pyV']}/{r['nyV']}", str(int(r['nV'])),
+                        f(r['aV']), f(r['sD']), f(r['skew']), f(r['kurt'], 1), f(r['p'], 4), f(r['maxshare']), f(r['s_exbest'])]))
+        for i, c in enumerate(pack(recs, 198)[:30]):
+            S(f"V{i:02d}", c)
+        grs = [f"{k[0]}{k[1]}{'+' if k[2] > 0 else '-'}:{f(v['pbo'], 3)},{v['nc']},{f(v['med'])},{v['neff']},{v['K']}" for k, v in gout.items()]
+        for i, c in enumerate(pack(grs, 198)[:10]):
+            S(f"W{i:02d}", c)
+        sha = hashlib.sha1(json.dumps(FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        v = info.get("VAL") or ("-",) * 6
+        S("M batch", f"{BATCH} {ENGINE} VALIDATE cand {len(FROZEN)} grid {len(self.cfgs)} sha {sha} expect {CFG_SHA}")
+        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n}")
+        S("M u EQ", f"stocks seen {len(self.data)} usable {len(insts)} | VAL {v[0]}..{v[1]} days {v[2]} ann {v[3]} BH_S {v[5]}")
+        if self.err:
+            S("ERR", " ; ".join(self.err)[:200])
+
     def on_end_of_algorithm(self):
         S = self.set_runtime_statistic
         try:
             t_load = round(time.time() - self.t0, 1)
             insts = []
-            end = np.datetime64("2017-12-31")
+            end = np.datetime64("2017-12-31") if MODE == "SCREEN" else np.datetime64("2023-12-31")
             for k, a in self.data.items():
                 if len(a["dates"]) < 300:
                     continue
@@ -104,6 +139,8 @@ class SwingEq(QCAlgorithm):
                     mem |= (d["dates"] >= a0) & (d["dates"] <= a1)
                 d["w"] = np.where(mem, d["w"], np.nan)          # entries only while a universe member
                 insts.append(d)
+            if MODE == "VALIDATE":
+                return self._validate(S, insts)
             res, info, _ = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)})
             recs = []
             for i in range(len(self.cfgs)):

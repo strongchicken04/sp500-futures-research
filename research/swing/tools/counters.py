@@ -18,7 +18,13 @@ def blocks(fn):
     p = ROOT / "results" / fn
     if not p.exists():
         return []
-    return [b.splitlines()[0] for b in re.split(r"(?m)^### SWING ", p.read_text())[1:]]
+    out = []
+    for b in re.split(r"(?m)^### SWING ", p.read_text())[1:]:
+        h = b.splitlines()[0]
+        if "exceeded maximum number of orders" in b and "| VALID |" in h:
+            h = h.replace("| VALID |", "| PARTIAL (order cap) |")
+        out.append(h)
+    return out
 
 
 exp = list(csv.reader(open(ROOT / "registry" / "experiments.csv")))[1:]
@@ -33,10 +39,13 @@ for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt",
     for h in blocks(fn):
         lab = h.split(" ")[0]
         valid = "| VALID |" in h
+        if not valid and not lab.startswith("audit"):
+            runs["invalid_or_no_metrics"] += 1          # import failures, rejected statistics, order-cap partial runs
+            continue
         if lab.startswith("audit"):
             runs["infrastructure"] += 1
         elif lab == "B001":
-            runs["invalid_or_no_metrics"] += 1          # statistics rejected by QC (encoded values)
+            runs["invalid_or_no_metrics"] += 1          # statistics rejected by QC (encoded values), collected as VALID
         elif re.match(r"B\d{3}", lab):
             runs["empirical_screen"] += valid
         elif re.match(r"F\d{3}V", lab):
@@ -59,7 +68,7 @@ fin = json.loads((ROOT / "registry" / "frozen" / "FINAL.json").read_text())["fin
 local = sorted(pathlib.Path(p).name for p in glob.glob(str(ROOT / "tests" / "test_*.py")))
 L = ["COUNTERS (recomputed by tools/counters.py)", "",
      "A. EMPIRICAL RESEARCH EXPERIMENTS: QuantConnect cloud, real market data",
-     f"   configurations COMPLETED (discovery screen): {len(last)}; status {dict(status)}",
+     f"   registered configurations: {len(last)}; latest status {dict(status)} (only COMPLETED count)",
      f"   frozen candidates evaluated on VAL: {val}; finalists evaluated on the holdout: {len(fin)}",
      f"   QC runs: screen {runs['empirical_screen']}, validation {runs['empirical_validation']}, effective-trial (NEFF) {runs['empirical_neff']}, "
      f"finalist selection {runs['empirical_portfolio_select']}, holdout {runs['empirical_holdout']}",
