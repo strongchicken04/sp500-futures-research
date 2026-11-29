@@ -129,3 +129,8 @@ F funding ETHUSDT-PERP@binance = MarginInterestRate rows 7398 first 2019-11-27
 err 
 --- LOG ---
 Algorithm Id:(cf76922839dad2ef24a86d5470064bc1) completed in 18.48 seconds at 15k data points per second. Processing total of 282,484 data points.
+### SWING audit_dataend | project 40156751 backtest 6fb057d4c2b1a5df5f7da5a1ce519aae | VALID | collected 2026-11-29 12:48 UTC
+A dataend = SPY:2026-09-01:44 ES:2026-09-01:45 EURUSD:2026-09-01:54 BTCUSD:2026-09-02:63 VIX:2026-09-01:44
+err 
+--- LOG ---
+Algorithm Id:(6fb057d4c2b1a5df5f7da5a1ce519aae) completed in 0.46 seconds at 1k data points per second. Processing total of 422 data points.
