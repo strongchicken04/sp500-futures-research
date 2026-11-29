@@ -6,6 +6,7 @@ import pandas as pd
 from sw_lib import simulate, vol_weight, window_metrics, lookahead_test, overnight
 from sw_sig import SIG
 from sw_xs import XS, panel, xs_lookahead_test
+from sw_hr import HR, run_hr, hr_lookahead_test
 
 WARMUP = 252
 # cost per side (fraction of notional) and holding cost per year (roll / financing / borrow), base scenario.
@@ -140,6 +141,15 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
             cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
             g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])
             PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += act_of[d["t"]]
+    hr = [k for k, c in enumerate(cfgs) if c["h"] in HR]
+    for d in insts:
+        if "hb" not in d:
+            continue
+        idx = idx_of[d["t"]]
+        for k in hr:
+            cost, roll = cost_of(d["cls"], d["t"], cfgs[k]["dir"])
+            g, kc, en, ex = run_hr(d, d["hb"], cfgs[k], cost, roll)
+            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += act_of[d["t"]]
     if xs:
         P = panel(insts, aux or {})
         for k in xs:
@@ -185,7 +195,10 @@ def lookahead_suite(insts, cfgs, aux=None):
         if key in seen:
             continue
         p = {k: v for k, v in cf.items() if k not in ("h", "u", "id")}
-        if cf["h"] in XS:
+        if cf["h"] in HR:
+            dh = max([x for x in insts if "hb" in x], key=lambda x: len(x["hb"]["t"]), default=None)
+            seen[key] = hr_lookahead_test(cf, dh, dh["hb"]) if dh is not None else -1
+        elif cf["h"] in XS:
             seen[key] = xs_lookahead_test(XS[cf["h"]], insts, aux or {}, p)
         else:
             base = {k: v for k, v in d.items() if k != "_m"}

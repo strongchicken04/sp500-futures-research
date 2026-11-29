@@ -189,6 +189,18 @@ def configs(hyps=None):
             for top in (2, 3):
                 for dr in (1, -1):
                     out.append({"h": "R027", "u": "FX", "dir": dr, "k": k, "top": top})
+    # hourly multi-timeframe (registry H042, H043, H058); FUT/FX hourly from 2010, CRY from 2015 (DISC part only)
+    HRG = [("R042", {"n": [10, 20], "H": [2, 5, 10]}, "FUT CRY FX"), ("R043", {"H": [1, 3, 5]}, "CRY FX FUT"),
+           ("R058", {"r": [1.5, 2], "H": [1, 3, 5], "mode": ["cont", "fade"]}, "FUT CRY FX")]
+    for h, grid, unis in HRG:
+        if hyps and h not in hyps:
+            continue
+        keys = list(grid)
+        for u in unis.split():
+            dirs = [1] if u == "CRY" else [1, -1]
+            for vals in itertools.product(*[grid[k] for k in keys]):
+                for dr in dirs:
+                    out.append({"h": h, "u": u, "dir": dr, **dict(zip(keys, vals))})
     return out
 
 

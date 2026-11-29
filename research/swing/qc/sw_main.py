@@ -51,6 +51,9 @@ class SwingBatch(QCAlgorithm):
         self.set_start_date(2026, 7, 1)
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
+        self.hourly = MODE != "VALIDATE" and any(c["h"] in ("R042", "R043", "R058") for c in configs(HYPS)[LO:HI])
+        if self.hourly:
+            self.set_time_zone(TimeZones.UTC)          # hourly runs: all timestamps in UTC (sw_hr cut-offs)
         self.add_equity("SPY", Resolution.DAILY)
         if MODE == "NEFF":
             self.cfgs = configs()
@@ -139,6 +142,10 @@ class SwingBatch(QCAlgorithm):
                 inst = {"cls": u, "t": t, "dates": dates[keep], "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep], "v": v[keep]}
                 if u == "PERP":
                     inst["fund"] = self._funding(s, inst["dates"], ends[u])
+                if self.hourly and u in ("FUT", "FX", "CRY"):
+                    hb = self._hourly(s, ends[u], datetime(2015, 1, 1) if u == "CRY" else datetime(2010, 1, 1))
+                    if hb is not None:
+                        inst["hb"] = hb
                 insts.append(prep(inst))
                 if bad_hl:
                     self.meta.setdefault("hlfix", []).append(f"{t}:{bad_hl}")
@@ -154,6 +161,25 @@ class SwingBatch(QCAlgorithm):
                 self.aux["VIX"] = (vd[ok], vc[ok])
         self.meta["load_s"] = round(time.time() - self.t0, 1)
         self.loaded = True
+
+    def _hourly(self, s, end, start):
+        """hourly bars with START times (UTC); aggregates only ever leave QC"""
+        try:
+            df = self.history(s, start, end, Resolution.HOUR)
+            if df is None or len(df) == 0:
+                return None
+            df = df.reset_index()
+            tcol = "time" if "time" in df.columns else df.columns[1]
+            df = df.sort_values(tcol).drop_duplicates(tcol, keep="last")
+            t = (pd.to_datetime(df[tcol]).values.astype("datetime64[h]") - np.timedelta64(1, "h"))
+            o, h, l, c = (df[k].values.astype(float) for k in ("open", "high", "low", "close"))
+            ok = np.isfinite(o) & np.isfinite(c) & (c > 0) & (o > 0) & np.isfinite(h) & np.isfinite(l)
+            h = np.maximum.reduce([h, o, c]); l = np.minimum.reduce([l, o, c])
+            self.meta["hb_n"] = self.meta.get("hb_n", 0) + int(ok.sum())
+            return {"t": t[ok], "o": o[ok], "h": h[ok], "l": l[ok], "c": c[ok]}
+        except Exception as e:
+            self.err.append(f"hourly {type(e).__name__}:{str(e)[:50]}")
+            return None
 
     def _funding(self, s, dates, end):
         """daily sum of perpetual funding rates (QC MarginInterestRate), aligned to bar dates; 0 where missing"""
@@ -305,7 +331,7 @@ class SwingBatch(QCAlgorithm):
             S(f"Z{i:02d}", ch)
         S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)} recs {len(recs)}")
         S("M time", (f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')} " +
-                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith("fund")))[:200])
+                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("fund", "hb_n"))))[:200])
         for k, v in self.meta.items():
             if k.startswith("u "):
                 S("M " + k, v[:200])
