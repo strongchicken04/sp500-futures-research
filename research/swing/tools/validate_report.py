@@ -5,6 +5,8 @@ Usage: validate_report.py F001 [NEFF_LABEL]"""
 import csv, json, math, re, sys, pathlib
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from id_map import reg
 EG = 0.5772156649
 
 
@@ -92,7 +94,7 @@ def main():
         cf = c["cfg"]; v = vrec.get(i)
         key = f"{cf['h']}{cf['u']}{'+' if cf['dir'] > 0 else '-'}"
         g = grec.get(key, ["nan"] * 5)
-        row = {"i": i, "hash": c["hash"], "h": cf["h"], "u": cf["u"], "dir": cf["dir"],
+        row = {"i": i, "hash": c["hash"], "reg": reg(cf["h"], cf.get("base")), "h": cf["h"], "u": cf["u"], "dir": cf["dir"],
                "params": ";".join(f"{k}={x}" for k, x in cf.items() if k not in ("h", "u", "dir")),
                "sD": c["disc"]["s"], "pbo": float(g[0]), "neff_group": g[3] if len(g) > 3 else "", "K_group": g[4] if len(g) > 4 else ""}
         if v is None or v[0] == "NA":
@@ -126,16 +128,17 @@ def main():
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
-    lines = [f"VALIDATION {F}: {len(cands)} frozen candidates; N_eff (program, NEFF run) {N_eff}, N_raw {N_raw}; var(SR per period, DISC) {var_pp:.6f}",
+    lines = ["Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)",
+             f"VALIDATION {F}: {len(cands)} frozen candidates; N_eff (program, NEFF run) {N_eff}, N_raw {N_raw}; var(SR per period, DISC) {var_pp:.6f}",
              "runs: " + " || ".join(meta), "NEFF: " + uni_all,
              f"gate V pass: {sum(1 for r in rows if r.get('gateV'))}; class 4: {sum(1 for r in rows if r.get('class') == 4)}; "
              f"class 3: {sum(1 for r in rows if r.get('class') == 3)}; class 2: {sum(1 for r in rows if r.get('class') == 2)}", ""]
-    hdr = f"{'h':5s} {'u':4s} {'d':>2s} {'params':28s} {'sD':>5s} {'sV':>6s} {'sV2':>6s} {'sV3':>6s} {'yrs':>5s} {'nV':>5s} {'aV':>5s} {'p':>7s} {'DSR':>5s} {'PBO':>5s} {'mxsh':>5s} {'exb':>5s} cls failed"
+    hdr = f"{'reg':11s} {'u':4s} {'d':>2s} {'params':28s} {'sD':>5s} {'sV':>6s} {'sV2':>6s} {'sV3':>6s} {'yrs':>5s} {'nV':>5s} {'aV':>5s} {'p':>7s} {'DSR':>5s} {'PBO':>5s} {'mxsh':>5s} {'exb':>5s} cls failed"
     lines.append(hdr)
     for r in sorted(rows, key=lambda r: -(r.get("sV") if r.get("sV") == r.get("sV") and "sV" in r else -9)):
         if "sV" not in r:
-            lines.append(f"{r['h']:5s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} NO VAL RESULT"); continue
-        lines.append(f"{r['h']:5s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} {float(r['sD']):5.2f} {r['sV']:6.2f} {r['sV2']:6.2f} {r['sV3']:6.2f} "
+            lines.append(f"{r['reg']:11s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} NO VAL RESULT"); continue
+        lines.append(f"{r['reg']:11s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} {float(r['sD']):5.2f} {r['sV']:6.2f} {r['sV2']:6.2f} {r['sV3']:6.2f} "
                      f"{r['yearsV']:>5s} {r['nV']:5d} {r['aV']:5.2f} {r['p_boot']:7.4f} {r['DSR_eff']:5.2f} {r['pbo']:5.2f} {r['maxshare']:5.2f} "
                      f"{r['s_exbest']:5.2f} {r['class']}   {r['failed']}")
     (ROOT / "results" / f"validation_{F}.txt").write_text("\n".join(lines) + "\n")

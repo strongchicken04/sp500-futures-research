@@ -31,6 +31,8 @@ def cost_of(cls, t, direction):
         return c, 0.005 / 252.0                                       # financing/swap 0.5 %/yr (assumption)
     if cls == "CRY":
         return 15e-4, 0.0
+    if cls == "PERP":
+        return 5e-4, 0.0                                              # funding enters via the 'fund' carry array
     return 5e-4, 0.0
 
 
@@ -77,7 +79,7 @@ def run_spec(d, cfg, cost, roll, reset=None):
     spec = get_spec(d, cfg)
     kw = dict(S=spec.get("S"), E=spec.get("E"), X=spec.get("X"), H=spec.get("H", 0),
               stop_in=spec.get("si"), limit_in=spec.get("li"), stop_out=spec.get("so"), stop_close=spec.get("sc"),
-              reset=reset, direction=cfg["dir"])
+              reset=reset, direction=cfg["dir"], carry=d.get("fund"))
     return simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, **kw)
 
 

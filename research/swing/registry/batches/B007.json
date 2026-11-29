@@ -1,0 +1,592 @@
+{
+ "batch": "B007",
+ "engine": "SWE-1.1",
+ "mode": "SCREEN",
+ "slice": [
+  7022,
+  7084
+ ],
+ "sha": "051e1d4b4362",
+ "created": "2026-11-29T00:21:20Z",
+ "windows": "DISC: FUT/ETF/FX data start..2017-12-31, CRY 2015-01-01..2020-12-31 (history loaded only to these dates)",
+ "cost_model": "C1 (qc/sw_run.py cost_of; costs.md)",
+ "impl_notes": "\nH006: n=10 with c=12 is infeasible and skipped. Swing low/high for the exit uses confirmed fractals with k=3.\nH013: shock normalised by the prior day's ATR(20).\nH015: compression = 250-day percentile of Bollinger width(20, 2 sd) on the prior bar; the 'ATR stop' is 2 x ATR(14)\n      intraday from the signal close.\nH017: short mirror = close within (1/p) of the 252-day closing low.\nH019/H020: the primary registered direction is short for H019 (failed high) and long for H020; the mirror direction is\n      tested as registered. H019 stop = the failed bar's extreme (intraday); H020 exit = close beyond the sweep bar's\n      extreme (close-based, as registered).\nH021: 'new 20-day low at least k bars after the prior 20-day low', close back above the prior low.\nH033: 'volume trend(10) < 0' = 5-day mean volume below the preceding 5-day mean.\nH038: limit entry at the gap edge, valid while the close is beyond it; close-stop at the far edge of the gap.\nH040: weekly bars = weeks completed BEFORE the current week (strictly no partial-week information).\nH044: hold exactly one daily bar starting on weekday d (UTC calendar).\nH045: entry at the open after the close with k1 business days left in the month; exit at the open after the k2-th\n      trading day of the new month (registry said close of day k2: one-bar difference, applied identically).\nH009: 'deciles' = max(1, round(0.1 x N)) names; position held H days, re-ranked every H bars.\nH023: weekly rebalance on the first trading day of each ISO week; s = skip of the most recent s bars.\nH026: sectors XLK..XLB ranked by k-day return minus SPY's; weekly rebalance.\nH027: underlying A1 rule with k from the H001 grid; weight = target vol / realised vol (lookback lb), capped at 3x,\n      rebalanced daily with costs. Sharpe is nearly invariant to tv (only the cap binds), registered grid kept.\nH029/H030: traded instruments SPY QQQ IWM DIA (H029) and SPY QQQ (H030); VXX short leg not testable in DISC (VXX data\n      from 2018).\nH046: market-on-close entry and market-on-open exit assumed (cost charged twice per night).\nH047: pairs GLD/SLV XLE/USO TLT/IEF SPY/QQQ EEM/FXI HYG/LQD; dir +1 = long-spread entries only, -1 = short-spread only.\nH048: signal TLT -> SPY QQQ IWM DIA (ETF), ZN -> ES NQ YM RTY (FUT); dir +1 = long equity after a positive bond\n      k-day return, dir -1 = short equity after a negative one.\nH049: SPY QQQ IWM DIA long while HYG/LQD > SMA(n) (dir +1) / short while below (dir -1).\nH050: CL -> USDCAD (inverse), GC -> AUDUSD; thr in units of the commodity's 250-day sd of k-day returns.\nH052: components fixed at H003(n=50, m=20) and H008(n=20, z=2, H=10); ER(n) > e selects trend; holding cap 40.\nH053: H023 with s=5, top=3, weekly; active only if the market (SPY / ES) 60-day return > 0 or 20-day vol percentile\n      (250) < p.\nH054: breadth = share of the ETF universe above SMA200; traded SPY QQQ IWM DIA. FUT version not run (needs the ETF\n      panel inside the FUT universe).\nAll: trades start only after 252 bars of history per instrument (warm-up); fills at the next open (stop/limit entries\n      intraday on the next bar); weights = 1 % / 20-day volatility, capped at 2x, fixed for the life of the trade.\n",
+ "configs": [
+  {
+   "id": "E-B007-0000",
+   "hash": "d6e600ad7f24bce8",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 7,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0001",
+   "hash": "ae8abcad59d56cec",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 7,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0002",
+   "hash": "0aead0046b5a3436",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 7,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0003",
+   "hash": "d97b625eae92cbc8",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 7,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0004",
+   "hash": "7134abb38c820433",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 14,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0005",
+   "hash": "530f9db4f4eee907",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 14,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0006",
+   "hash": "1ed7bee84a44bca5",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 14,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0007",
+   "hash": "9ca00b900ebc0676",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 14,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0008",
+   "hash": "8c1ddd8306f948fe",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 21,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0009",
+   "hash": "22852ddcd5e4c581",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 21,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0010",
+   "hash": "859baeec5b2b88f0",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 21,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0011",
+   "hash": "01e927ac23e6dd33",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 21,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0012",
+   "hash": "5ada7466cd955e82",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 28,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0013",
+   "hash": "394563da74695397",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 28,
+   "H": 7
+  },
+  {
+   "id": "E-B007-0014",
+   "hash": "0be83096f9af62d8",
+   "h": "H024",
+   "u": "PERP",
+   "dir": 1,
+   "k": 28,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0015",
+   "hash": "826fba9668550fe2",
+   "h": "H024",
+   "u": "PERP",
+   "dir": -1,
+   "k": 28,
+   "H": 14
+  },
+  {
+   "id": "E-B007-0016",
+   "hash": "fbea7f48b28b78b8",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 0
+  },
+  {
+   "id": "E-B007-0017",
+   "hash": "73459520c55a66c5",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 0
+  },
+  {
+   "id": "E-B007-0018",
+   "hash": "9b00e52d5437c1af",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 1
+  },
+  {
+   "id": "E-B007-0019",
+   "hash": "6ce4d341a98955b3",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 1
+  },
+  {
+   "id": "E-B007-0020",
+   "hash": "ef612eb02a6d41b9",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 2
+  },
+  {
+   "id": "E-B007-0021",
+   "hash": "298c3f72c2febcb7",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 2
+  },
+  {
+   "id": "E-B007-0022",
+   "hash": "1167bf62067ee3e7",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 3
+  },
+  {
+   "id": "E-B007-0023",
+   "hash": "920a69561bffee5c",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 3
+  },
+  {
+   "id": "E-B007-0024",
+   "hash": "48e95ff64ae06841",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 4
+  },
+  {
+   "id": "E-B007-0025",
+   "hash": "ca3fa372ac7c06bf",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 4
+  },
+  {
+   "id": "E-B007-0026",
+   "hash": "f01d899b0980adff",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 5
+  },
+  {
+   "id": "E-B007-0027",
+   "hash": "2c4b41bccf447e4c",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 5
+  },
+  {
+   "id": "E-B007-0028",
+   "hash": "0d4242206b0926b7",
+   "h": "H044",
+   "u": "PERP",
+   "dir": 1,
+   "d": 6
+  },
+  {
+   "id": "E-B007-0029",
+   "hash": "2d3d2607188b057a",
+   "h": "H044",
+   "u": "PERP",
+   "dir": -1,
+   "d": 6
+  },
+  {
+   "id": "E-B007-0030",
+   "hash": "ded2c265bf3361e3",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0031",
+   "hash": "c096575b730e50f1",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0032",
+   "hash": "9bb1724e5ba8a16a",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0033",
+   "hash": "f3e1d12a822291b4",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0034",
+   "hash": "83aa83e0e30649f7",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0035",
+   "hash": "87e1e9cd3e3b061c",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0036",
+   "hash": "50b3cd76568abed8",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0037",
+   "hash": "9c429e058ebfbd77",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0038",
+   "hash": "1399e122e11d6466",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0039",
+   "hash": "4f0ae9f9977b95b4",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0040",
+   "hash": "d4e7f3bd8c90f097",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0041",
+   "hash": "6671d82159179560",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0042",
+   "hash": "22a11c35f643eabb",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0043",
+   "hash": "06dd7b29911fd646",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0044",
+   "hash": "b5cae327fcb5778e",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 90,
+   "d": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0045",
+   "hash": "dac9ee075ec310b6",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 90,
+   "d": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0046",
+   "hash": "7e855dc0e3bdc558",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0047",
+   "hash": "a4018dbbe650c9f3",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0048",
+   "hash": "b2fe05d33a1651b3",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0049",
+   "hash": "7599ae4140e25e08",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0050",
+   "hash": "1a3849b1ac23a854",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0051",
+   "hash": "e7dcf0d1a3a9cb72",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0052",
+   "hash": "c8f5d92110096278",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0053",
+   "hash": "4fa6de30ad3f4b44",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 1,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0054",
+   "hash": "97bdd7fed56869f3",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0055",
+   "hash": "031915fe18631691",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B007-0056",
+   "hash": "4f8136aeb0502ad5",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0057",
+   "hash": "e3eb35e6d13ac745",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B007-0058",
+   "hash": "533216b3ce829772",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0059",
+   "hash": "a27398da0960cffb",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B007-0060",
+   "hash": "e970acb176d59788",
+   "h": "H060",
+   "u": "PERP",
+   "dir": 1,
+   "p": 95,
+   "d": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B007-0061",
+   "hash": "aaaddb1eb2c96b08",
+   "h": "H060",
+   "u": "PERP",
+   "dir": -1,
+   "p": 95,
+   "d": 3,
+   "H": 10
+  }
+ ]
+}

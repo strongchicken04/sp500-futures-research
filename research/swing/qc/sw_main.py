@@ -32,13 +32,17 @@ FUT = [("ES", Futures.Indices.SP_500_E_MINI), ("NQ", Futures.Indices.NASDAQ_100_
        ("ZC", Futures.Grains.CORN), ("ZS", Futures.Grains.SOYBEANS), ("ZW", Futures.Grains.WHEAT)]
 FX = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURJPY", "EURGBP"]
 CRY = ["BTCUSD", "ETHUSD", "SOLUSD"]
+PERP = ["BTCUSDT", "ETHUSDT"]
 D = np.datetime64
 WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"DISC": (D("1998-01-01"), D("2017-12-31"))},
-                  "FX": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "CRY": {"DISC": (D("2015-01-01"), D("2020-12-31"))}},
+                  "FX": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "CRY": {"DISC": (D("2015-01-01"), D("2020-12-31"))},
+                  "PERP": {"DISC": (D("2019-10-01"), D("2021-12-31"))}},
        "VALIDATE": {u: {"DISC": (D("1998-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))} for u in ("FUT", "ETF", "FX")}}
 WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
-ENDS = {"SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1)},
-        "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY")}}     # holdout never loaded
+WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
+ENDS = {"SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1),
+                   "PERP": datetime(2022, 1, 1)},
+        "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}}     # holdout never loaded
 
 
 class SwingBatch(QCAlgorithm):
@@ -58,7 +62,7 @@ class SwingBatch(QCAlgorithm):
             self.cfgs = configs(HYPS)[LO:HI]
         self.need = sorted(set(c["u"] for c in self.cfgs))
         self.load_set = sorted(set(self.need) | ({"FUT"} if any(c["h"] == "H050" for c in self.cfgs) else set()))
-        self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": []}
+        self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": [], "PERP": []}
         if "FUT" in self.load_set:
             for t, f in FUT:
                 self.syms["FUT"].append((t, self.add_future(f, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.BACKWARDS_RATIO,
@@ -72,6 +76,9 @@ class SwingBatch(QCAlgorithm):
         if "CRY" in self.need:
             for t in CRY:
                 self.syms["CRY"].append((t, self.add_crypto(t, Resolution.DAILY, Market.COINBASE).symbol))
+        if "PERP" in self.load_set:
+            for t in PERP:
+                self.syms["PERP"].append((t, self.add_crypto_future(t, Resolution.DAILY, Market.BINANCE).symbol))
         self.vix = self.add_index("VIX", Resolution.DAILY).symbol if "ETF" in self.need else None
         self.data = {}
         self.aux = {}
@@ -129,7 +136,10 @@ class SwingBatch(QCAlgorithm):
                 o, h, l, c, v, dates = o[ok], h[ok], l[ok], c[ok], np.nan_to_num(v[ok]), dates[ok]
                 h = np.maximum.reduce([h, o, c]); l = np.minimum.reduce([l, o, c])
                 keep = np.r_[True, dates[1:] != dates[:-1]]
-                insts.append(prep({"cls": u, "t": t, "dates": dates[keep], "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep], "v": v[keep]}))
+                inst = {"cls": u, "t": t, "dates": dates[keep], "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep], "v": v[keep]}
+                if u == "PERP":
+                    inst["fund"] = self._funding(s, inst["dates"], ends[u])
+                insts.append(prep(inst))
                 if bad_hl:
                     self.meta.setdefault("hlfix", []).append(f"{t}:{bad_hl}")
             self.data[u] = insts
@@ -144,6 +154,29 @@ class SwingBatch(QCAlgorithm):
                 self.aux["VIX"] = (vd[ok], vc[ok])
         self.meta["load_s"] = round(time.time() - self.t0, 1)
         self.loaded = True
+
+    def _funding(self, s, dates, end):
+        """daily sum of perpetual funding rates (QC MarginInterestRate), aligned to bar dates; 0 where missing"""
+        out = np.zeros(len(dates))
+        try:
+            fdf = self.history(MarginInterestRate, s, datetime(2019, 1, 1), end)
+            if fdf is None or len(fdf) == 0:
+                self.err.append(f"no funding {s.value}")
+                return out
+            fdf = fdf.reset_index()
+            tcol = "time" if "time" in fdf.columns else fdf.columns[1]
+            vcol = [c for c in fdf.columns if "rate" in str(c).lower()]
+            vcol = vcol[0] if vcol else [c for c in fdf.columns if c not in (tcol, "symbol")][-1]
+            ft = pd.to_datetime(fdf[tcol]).dt.normalize().values.astype("datetime64[D]")
+            fv = pd.to_numeric(fdf[vcol], errors="coerce").fillna(0).values
+            ser = pd.Series(fv).groupby(ft).sum()
+            idx = np.searchsorted(ser.index.values.astype("datetime64[D]"), dates)
+            hit = (idx < len(ser)) & (ser.index.values.astype("datetime64[D]")[np.clip(idx, 0, len(ser) - 1)] == dates)
+            out[hit] = ser.values[idx[hit]]
+            self.meta["fund " + s.value[:7]] = f"n {len(fdf)} days {int(hit.sum())} mean/day {out[hit].mean():.6f} col {vcol}"
+        except Exception as e:
+            self.err.append(f"funding {type(e).__name__}:{str(e)[:60]}")
+        return out
 
     # ---------------------------------------------------------------- processing, one universe per data step
     def on_data(self, slice):
@@ -271,7 +304,8 @@ class SwingBatch(QCAlgorithm):
         for i, ch in enumerate(chunks[:44]):
             S(f"Z{i:02d}", ch)
         S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)} recs {len(recs)}")
-        S("M time", f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')}")
+        S("M time", (f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')} " +
+                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith("fund")))[:200])
         for k, v in self.meta.items():
             if k.startswith("u "):
                 S("M " + k, v[:200])

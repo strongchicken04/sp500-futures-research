@@ -105,7 +105,7 @@ def b(x):
 # Timing: a decision at the close of bar t takes effect at the OPEN of bar t+1 (or intraday on t+1 for stop entries).
 # Daily accounting on bar t: overnight gap with yesterday's holding, cost of the change at the open, intraday return.
 def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=None, stop_out=None, reset=None, direction=1,
-             limit_in=None, stop_close=None, wdaily=None):
+             limit_in=None, stop_close=None, wdaily=None, carry=None):
     """Returns (gross[T], costs[T], entries[T], expo[T]).
     w[t]: notional weight set at decision time t (vol scaling), held fixed for the trade.
     Mode 'pos': S[t] in {-1,0,1} target decided at close t.
@@ -116,6 +116,7 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                    at min(open, level) for longs / max(open, level) for shorts.
       stop_out[t] (optional) protective stop level fixed at entry decision; intraday exit at min(open, level) (long).
       stop_close[t] (optional) level fixed at entry decision; exit at the next open once a close is beyond it.
+    carry[t] (optional): holding cost per unit of LONG notional on bar t (e.g. perpetual funding; shorts receive it).
     wdaily[t] (optional, mode 'pos'): target = S[t] * wdaily[t], rebalanced every day (cost on each change).
     reset[t]: force flat at the close of t (window boundary).
     cost: cost per unit notional per side (fraction); roll: per-day holding cost per unit notional."""
@@ -127,6 +128,7 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     o_ = o.tolist(); h_ = h.tolist(); l_ = l.tolist(); c_ = c.tolist(); w_ = w.tolist()
     rs = reset.tolist() if reset is not None else [False] * T
     wd = wdaily.tolist() if wdaily is not None else None
+    cy = carry.tolist() if carry is not None else None
     if S is not None:
         S_ = S.tolist()
     else:
@@ -193,6 +195,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
             else:
                 g[t] += hold * (ct / entry_px - 1.0)
                 k[t] += abs(hold) * roll
+                if cy is not None and cy[t] == cy[t]:
+                    k[t] += hold * cy[t]
                 ex[t] = 1.0
                 held += 1
         # close: decide next target
@@ -384,6 +388,8 @@ def lookahead_test(sigfn, d, p, cuts=(0.4, 0.6, 0.8), seed=7):
         d2["h"][cut + 1:] = np.maximum.reduce([d2["h"][cut + 1:], d2["o"][cut + 1:], d2["c"][cut + 1:]])
         d2["l"][cut + 1:] = np.minimum.reduce([d2["l"][cut + 1:], d2["o"][cut + 1:], d2["c"][cut + 1:]])
         d2["v"][cut + 1:] = d2["v"][cut + 1:] * np.exp(rng.normal(0, 0.3, T - cut - 1))
+        if "fund" in d2:
+            d2["fund"][cut + 1:] = d2["fund"][cut + 1:] + rng.normal(0, 1e-4, T - cut - 1)
         alt = sigfn(d2, p)
         for a, b_ in zip(_arrays(base), _arrays(alt)):
             x = np.nan_to_num(np.asarray(a, dtype=float)[:cut + 1], nan=-9e9)

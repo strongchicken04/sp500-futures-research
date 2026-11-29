@@ -3,7 +3,7 @@ Implementation notes that fix details left open in the registry are listed in IM
 result was seen. EQ (single-stock universe) and PERP are deferred to later engine versions (see STATUS.md)."""
 import itertools
 
-U_SINGLE = {"FUT", "ETF", "FX", "CRY"}
+U_SINGLE = {"FUT", "ETF", "FX", "CRY", "PERP"}
 G = {
     "H001": ({"k": [20, 40, 60, 120, 250]}, "FUT ETF FX CRY"),
     "H002": ({"f": [5, 10, 20, 50], "s": [50, 100, 200]}, "FUT ETF FX CRY"),
@@ -155,6 +155,16 @@ def configs(hyps=None):
                     for st in (2, 3):
                         for dr in dirs:
                             out.append({"h": "H061", "u": u, "dir": dr, "base": h, **p, "st": st})
+    # PERP universe (registered for H024, H044, H060 in the original registry); both directions, funding charged
+    PERP_G = [("H024", G["H024"][0]), ("H044", G["H044"][0]), ("H060", {"p": [90, 95], "d": [1, 3], "H": [1, 3, 5, 10]})]
+    if not hyps or any(h in hyps for h, _ in PERP_G):
+        for h, grid in PERP_G:
+            if hyps and h not in hyps:
+                continue
+            keys = list(grid)
+            for vals in itertools.product(*[grid[k] for k in keys]):
+                for dr in (1, -1):
+                    out.append({"h": h, "u": "PERP", "dir": dr, **dict(zip(keys, vals))})
     return out
 
 

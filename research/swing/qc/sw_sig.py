@@ -357,5 +357,14 @@ def h071(d, p):
     inside = (h1 < h2) & (l1 > l2)
     return ev(inside & side(p, c > h1, c < l1), np.zeros(len(c)), p["H"])
 
+def h060(d, p):
+    """perpetual funding extremes, contrarian: short after high funding, long after negative/low funding"""
+    f = d.get("fund")
+    if f is None:
+        return ev(np.zeros(len(d["c"])), np.zeros(len(d["c"])), 1)
+    fa = pd.Series(f).rolling(p["d"], min_periods=p["d"]).mean().values
+    pr = pd.Series(fa).rolling(180, min_periods=180).rank(pct=True).values
+    return ev(side(p, pr < 1 - p["p"] / 100.0, pr > p["p"] / 100.0), np.zeros(len(f)), p["H"])
+
 
 SIG = {k.upper(): v for k, v in globals().items() if len(k) == 4 and k[0] == "h" and k[1:].isdigit()}
