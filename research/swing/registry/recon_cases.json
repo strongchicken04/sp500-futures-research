@@ -1,0 +1,126 @@
+[
+ {
+  "label": "REC1",
+  "desc": "H007 RSI2 event exit",
+  "cfg": {
+   "h": "H007",
+   "u": "ETF",
+   "dir": 1,
+   "p": 2,
+   "t": 10,
+   "H": 5
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC2",
+  "desc": "H001 TSMOM signal-driven",
+  "cfg": {
+   "h": "H001",
+   "u": "ETF",
+   "dir": 1,
+   "k": 120
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC3",
+  "desc": "H040 code = reg H041 weekly+RSI2",
+  "cfg": {
+   "h": "H040",
+   "u": "ETF",
+   "dir": 1,
+   "n": 20,
+   "t": 10,
+   "H": 10
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC4",
+  "desc": "H016 NR7 stop entry",
+  "cfg": {
+   "h": "H016",
+   "u": "ETF",
+   "dir": 1,
+   "n": 7,
+   "H": 3
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC5",
+  "desc": "H061[H007] protective ATR stop",
+  "cfg": {
+   "h": "H061",
+   "u": "ETF",
+   "dir": 1,
+   "base": "H007",
+   "p": 2,
+   "t": 10,
+   "H": 5,
+   "st": 2
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC6",
+  "desc": "H024 crypto momentum",
+  "cfg": {
+   "h": "H024",
+   "u": "CRY",
+   "dir": 1,
+   "k": 21,
+   "H": 14
+  },
+  "kind": "crypto",
+  "ticker": "BTCUSD",
+  "start": "2016-06-01",
+  "end": "2020-12-31"
+ },
+ {
+  "label": "REC7",
+  "desc": "H001 TSMOM on ES futures (rolls)",
+  "cfg": {
+   "h": "H001",
+   "u": "FUT",
+   "dir": 1,
+   "k": 120
+  },
+  "kind": "future",
+  "ticker": "SP_500_E_MINI",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ },
+ {
+  "label": "REC8",
+  "desc": "H007 RSI2 short side",
+  "cfg": {
+   "h": "H007",
+   "u": "ETF",
+   "dir": -1,
+   "p": 2,
+   "t": 10,
+   "H": 5
+  },
+  "kind": "equity",
+  "ticker": "SPY",
+  "start": "2008-01-01",
+  "end": "2017-12-31"
+ }
+]

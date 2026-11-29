@@ -1,0 +1,18 @@
+COUNTERS (recomputed by tools/counters.py)
+
+A. EMPIRICAL RESEARCH EXPERIMENTS: QuantConnect cloud, real market data
+   configurations COMPLETED (discovery screen): 12837; status {'COMPLETED': 12837}
+   frozen candidates evaluated on VAL: 93; finalists evaluated on the holdout: 6
+   QC runs: screen 55, validation 3, effective-trial (NEFF) 5, finalist selection 1, holdout 2
+
+B. EXECUTION RECONCILIATION TESTS: QuantConnect / LEAN, real data, real LEAN orders; NOT strategy evidence
+   QC runs: 1 (cases in registry/recon_cases.json; results in results/reconciliation.txt)
+
+C. QC INFRASTRUCTURE TESTS: no strategy evidence
+   QC runs: 3 (data audits, PARITY synthetic-input parity); invalid / no-metrics runs: 1
+
+D. LOCAL TESTS: synthetic data only; never experiments, never performance evidence
+   test files: test_engine.py, test_hr.py, test_val.py, test_xs.py
+   content: simulator accounting cases, look-ahead perturbation tests for every hypothesis family,
+   synthetic null distributions, validation-statistics checks, hourly module checks. Nothing local is written
+   to registry/experiments.csv.

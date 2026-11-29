@@ -71,3 +71,18 @@ Class 0 invalid · 1 rejected · 2 exploratory · 3 promising · 4 historically 
   evaluating many configurations per run, vectorised inside QC.
 - **E-3:** files ≤ 32k characters; QC caps on runtime statistics and log volume per run (measured in Phase 1);
   ObjectStore unavailable in backtests; at most 50 new projects per day.
+
+## Execution requirement (owner clarification 2026-11-29). Binding
+- **E-4.** All historical market-data experiments, security-level calculations, strategy backtests and performance
+  evaluations run inside QuantConnect / LEAN.
+- The local NumPy / pandas code is used only for synthetic-data, unit, look-ahead, mathematical and infrastructure
+  tests. Local or synthetic results are never counted as experiments or reported as strategy performance.
+- **Separate counters:** `tools/counters.py` → `results/counters.txt`, with category A (empirical QC experiments), B
+  (LEAN reconciliation), C (QC infrastructure tests) and D (local tests).
+- **Parity:** identical deterministic inputs must give identical outputs locally and in QC (`tools/parity_check.py`).
+- **Semantics:** differences between the vectorised in-QC engine and LEAN order-level execution are documented in
+  `EXECUTION_SEMANTICS.md`.
+- **Promotion rule:** a candidate proposed for class ≥ 4 or for prospective tracking needs a LEAN order-level backtest
+  (`qc/sw_recon_main.py` / `sw_recon_multi.py`), and that result is the number of record.
+- **Scope:** the original research scope is not reduced for implementation convenience. The open scope gaps
+  (single-stock universe, 15-minute bars, FX carry) stay on the plan.

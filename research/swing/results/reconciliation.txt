@@ -1,0 +1,59 @@
+LEAN-NATIVE RECONCILIATION (execution-semantics tests; real QC data, real LEAN orders; NOT strategy evidence)
+cases: registry/recon_cases.json; raw: results/qc_tests_raw.txt
+
+### SWING REC1 | project 40156751 backtest c986ddf587437ce8f7dc2aad1f63f668 | VALID | collected 2026-11-29 01:41 UTC
+R label = REC1 SPY {"h": "H007", "u": "ETF", "dir": 1, "p": 2, "t": 10, "H": 5}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN 0.73 engine 0.74 | ann LEAN 0.055 engine 0.057 | days 2517
+R stream = corr 1.000 | mean abs diff bp 0.20 | sum LEAN 0.551 engine 0.566 | max abs diff bp 35.8
+R trades = LEAN orders 224 | engine entries 112 | fees LEAN/base 0.0398 engine cost sum 0.0396
+
+### SWING REC2 | project 40156751 backtest afa3958b29d005422ae1a296bec9ae4e | VALID | collected 2026-11-29 01:42 UTC
+R label = REC2 SPY {"h": "H001", "u": "ETF", "dir": 1, "k": 120}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN 0.96 engine 0.99 | ann LEAN 0.130 engine 0.109 | days 2517
+R stream = corr 0.984 | mean abs diff bp 10.18 | sum LEAN 1.299 engine 1.089 | max abs diff bp 171.3
+R trades = LEAN orders 63 | engine entries 32 | fees LEAN/base 0.0093 engine cost sum 0.0092
+
+### SWING REC3 | project 40156751 backtest 8f6d2728302c7710d5960f540a663f8e | VALID | collected 2026-11-29 01:43 UTC
+R label = REC3 SPY {"h": "H040", "u": "ETF", "dir": 1, "n": 20, "t": 10, "H": 10}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN 0.60 engine 0.60 | ann LEAN 0.050 engine 0.050 | days 2517
+R stream = corr 0.999 | mean abs diff bp 0.25 | sum LEAN 0.499 engine 0.502 | max abs diff bp 59.9
+R trades = LEAN orders 156 | engine entries 78 | fees LEAN/base 0.0326 engine cost sum 0.0325
+
+### SWING REC4 | project 40156751 backtest d85056d95f579070c7e5de44eb7efbec | VALID | collected 2026-11-29 01:44 UTC
+R label = REC4 SPY {"h": "H016", "u": "ETF", "dir": 1, "n": 7, "H": 3}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN -0.33 engine -0.34 | ann LEAN -0.023 engine -0.024 | days 2517
+R stream = corr 1.000 | mean abs diff bp 0.11 | sum LEAN -0.234 engine -0.237 | max abs diff bp 12.6
+R trades = LEAN orders 470 | engine entries 184 | fees LEAN/base 0.0690 engine cost sum 0.0689
+
+### SWING REC5 | project 40156751 backtest caa7fcdedd64213dfab147fa4ae5e72c | VALID | collected 2026-11-29 01:44 UTC
+R label = REC5 SPY {"h": "H061", "u": "ETF", "dir": 1, "base": "H007", "p": 2, "t": 10, "H": 5, "st": 2}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN 0.69 engine 0.70 | ann LEAN 0.049 engine 0.052 | days 2517
+R stream = corr 0.954 | mean abs diff bp 0.80 | sum LEAN 0.492 engine 0.516 | max abs diff bp 449.1
+R trades = LEAN orders 237 | engine entries 131 | fees LEAN/base 0.0439 engine cost sum 0.0450
+
+### SWING REC6 | project 40156751 backtest 649f614590259cd626433df87be39241 | VALID | collected 2026-11-29 01:45 UTC
+R label = REC6 BTCUSD {"h": "H024", "u": "CRY", "dir": 1, "k": 21, "H": 14}
+R online = online-vs-offline target mismatches 0 of 1676 decision days
+R sharpe = LEAN 2.12 engine 2.12 | ann LEAN 0.465 engine 0.428 | days 1675
+R stream = corr 0.991 | mean abs diff bp 4.95 | sum LEAN 2.133 engine 1.965 | max abs diff bp 334.6
+R trades = LEAN orders 229 | engine entries 114 | fees LEAN/base 0.1433 engine cost sum 0.1388
+
+### SWING REC7 | project 40156751 backtest 591229760d46cf19ffc397132525d32e | VALID | collected 2026-11-29 01:51 UTC
+R label = REC7 SP_500_E_MINI {"h": "H001", "u": "FUT", "dir": 1, "k": 120}
+R online = online-vs-offline target mismatches 0 of 2572 decision days
+R sharpe = LEAN 0.82 engine 0.95 | ann LEAN 0.083 engine 0.104 | days 2571
+R stream = corr 0.982 | mean abs diff bp 4.94 | sum LEAN 0.845 engine 1.062 | max abs diff bp 171.1
+R trades = LEAN orders 141 | engine entries 27 | fees LEAN/base 0.0028 engine cost sum 0.0113
+
+### SWING REC8 | project 40156751 backtest ec24a6a2f8a3463b54654136ebf12f96 | VALID | collected 2026-11-29 01:52 UTC
+R label = REC8 SPY {"h": "H007", "u": "ETF", "dir": -1, "p": 2, "t": 10, "H": 5}
+R online = online-vs-offline target mismatches 0 of 2518 decision days
+R sharpe = LEAN -0.36 engine -0.38 | ann LEAN -0.023 engine -0.025 | days 2517
+R stream = corr 1.000 | mean abs diff bp 0.15 | sum LEAN -0.231 engine -0.246 | max abs diff bp 5.9
+R trades = LEAN orders 356 | engine entries 178 | fees LEAN/base 0.0690 engine cost sum 0.0843
+

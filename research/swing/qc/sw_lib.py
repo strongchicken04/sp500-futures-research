@@ -105,7 +105,7 @@ def b(x):
 # Timing: a decision at the close of bar t takes effect at the OPEN of bar t+1 (or intraday on t+1 for stop entries).
 # Daily accounting on bar t: overnight gap with yesterday's holding, cost of the change at the open, intraday return.
 def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=None, stop_out=None, reset=None, direction=1,
-             limit_in=None, stop_close=None, wdaily=None, carry=None, trail=None):
+             limit_in=None, stop_close=None, wdaily=None, carry=None, trail=None, path=None):
     """Returns (gross[T], costs[T], entries[T], expo[T]).
     w[t]: notional weight set at decision time t (vol scaling), held fixed for the trade.
     Mode 'pos': S[t] in {-1,0,1} target decided at close t.
@@ -116,6 +116,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                    at min(open, level) for longs / max(open, level) for shorts.
       stop_out[t] (optional) protective stop level fixed at entry decision; intraday exit at min(open, level) (long).
       stop_close[t] (optional) level fixed at entry decision; exit at the next open once a close is beyond it.
+    path (optional list): receives (tgt, pend) after each close decision - the target notional for the next open and
+                 any pending stop/limit entry level - so that an external executor (LEAN) can follow the engine.
     trail[t] (optional): trailing-stop distance; at each close while holding, the protective stop ratchets to
                  max(stop, close - trail[t]) for longs (min(stop, close + trail[t]) for shorts).
     carry[t] (optional): holding cost per unit of LONG notional on bar t (e.g. perpetual funding; shorts receive it).
@@ -148,6 +150,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     sl = None        # active protective stop
     scl = None       # active close-stop level
     for t in range(T):
+        if path is not None and t > 0:  # state after the close decision of bar t-1
+            path.append((tgt, pend, sl))
         if t == 0:                     # no accounting on the first bar; only the close decision
             ct1 = ot = ct = c_[0]
         else:
@@ -241,6 +245,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                         sl = so[t] if so[t] == so[t] else None
                     if sc is not None:
                         scl = sc[t] if sc[t] == sc[t] else None
+    if path is not None:
+        path.append((tgt, pend, sl))
     return g, k, en, ex
 
 
