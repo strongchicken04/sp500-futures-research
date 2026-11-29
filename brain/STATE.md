@@ -1,7 +1,7 @@
 # Brain state
 
 heartbeat: 2026-11-04 (night shifts PAUSED by the owner 2026-11-04: trigger trig_01B4r87kDhBbXX4qsUwAEPse disabled; resume when the owner answers)
-last shift: 2026-11-29 (SWING addendum: owner QC-execution clarification implemented - E-4 rule, counters A-D, QC/local parity 150/150, LEAN order-level reconciliation 8 cases + 6 finalists (engine ~= LEAN, futures optimistic); scope gaps closed in QC: single-stock PIT universe (H033 EQ VAL 1.48 but HOLD appraisal 0.02) and 15-minute bars (0 passes); 12,985 configs, 96 validated, 0 pass gate V; trigger still paused)
+last shift: 2026-11-29 (SWING addendum complete: all 12,985 experiments in QC, counters A-D, parity 150/150, LEAN order-level reconciliation incl. 6 finalists + EQ candidate; EQ price-gap defect found by LEAN confirmation and corrected (H033 EQ VAL 1.48 -> 0.70, holdout appraisal -0.34); 100 validated, 0 pass gate V; trigger still paused)
 
 ## Queue (top = next). Move finished items to registry.md.
 Night 2026-10-28/29 (report brain/reports/2026-10-29.md):
