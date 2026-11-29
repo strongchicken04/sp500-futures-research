@@ -1,0 +1,10 @@
+Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
+VALIDATION F005: 3 frozen candidates; N_eff (program, NEFF run) 3427, N_raw 13048; var(SR per period, DISC) 0.001043
+runs: F005V_p1: OK | F005V_p1 SWE-1.1 VALIDATE cand 3 grid 24 sha 8248bc22867b expect 8248bc22867b vchunks 2 gchunks 1 | total 2.3s load 1.2 | n_inst 2 K 24 cand 3 | VAL 2022-01-01..2023-12-31 days 730 ann 365.8 BH_S 0.07
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 0; class 2: 3
+
+reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p  PSR0   DSR   PBO  mxsh   exb cls failed
+H081        PERP +1 ver=H081;n=20;c=6;H=5         2.15   0.53   0.32   0.11   1/2   221  0.70  0.2864  0.78  0.03  0.51  0.68  0.33 2   DSR>=0.95;PBO<=0.30;years>=2/2;maxshare<=0.5
+H081        PERP +1 ver=H081;n=20;c=6;H=10        2.52   0.30   0.12  -0.07   1/2   155  0.41  0.3858  0.67  0.01  0.51  0.72  0.16 2   SV>=0.40;DSR>=0.95;PBO<=0.30;years>=2/2;maxshare<=0.5
+H081        PERP +1 ver=H081;k=10;H=5             1.73  -0.09  -0.26  -0.43   1/2   147 -0.17  0.5157  0.45  0.00  0.47   nan -0.16 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30;years>=2/2;maxshare<=0.5;ex-best>0

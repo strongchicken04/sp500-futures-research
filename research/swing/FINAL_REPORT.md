@@ -263,3 +263,20 @@ Nothing is trading-ready, and no class authorises live trading.
 3. **H052 FX carry** needs a rates dataset.
 4. **Order-level confirmation of H033 EQ:** done (RECEQ1b–4b). The rule does not qualify for prospective tracking
    anyway (no out-of-sample alpha).
+
+## A5. Continued research after the progress audit (2026-11-29)
+**Market-neutral / combined long-short constructions (H076–H080)**
+- New constructions of existing mechanisms: 130 configurations on ETF / futures / FX / single stocks.
+- **0 gate-S passes.**
+  - Best: cross-sectional momentum, futures 0.53 / FX 0.54; ETF residual momentum 0.43.
+  - On single stocks: market-neutral momentum 0.15, residual momentum 0.07, 52-week-high ranking −0.09.
+  - The classic combined long/short TSMOM on 15 futures earns only 0.21 net in 1999–2017.
+- This supports the main conclusion: the long-only survivors' performance was largely market exposure.
+
+**Perpetual trend family (H081, both directions, actual funding)**
+- 98 configurations. Shorts are all negative in DISC (2020–21).
+- 3 long gate-S passes (F005), all failing validation in 2022–23 (VAL Sharpe −0.09 … 0.53, 1/2 years).
+
+**Totals**
+- 13,213 configurations; 76 registered hypotheses with executed configurations (H052 blocked).
+- 103 validated candidates; **0 pass gate V**.

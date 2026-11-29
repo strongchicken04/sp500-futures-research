@@ -195,3 +195,13 @@ W00 = H009EQ+:0.761,3000,0.30,4,9;H033EQ+:0.206,3000,0.80,1,4
 err 
 --- LOG ---
 Algorithm Id:(41c241211e0b9e42a41092d9cfce1fc0) completed in 1054.85 seconds at 46k data points per second. Processing total of 48,398,976 data points.
+### SWING F005V_p1 | project 40156751 backtest d2a88e58f732bab62d6306f727b74db6 | VALID | collected 2026-11-29 10:31 UTC
+M batch = F005V_p1 SWE-1.1 VALIDATE cand 3 grid 24 sha 8248bc22867b expect 8248bc22867b vchunks 2 gchunks 1
+M time = total 2.3s load 1.2
+M u PERP = n_inst 2 K 24 cand 3 | VAL 2022-01-01..2023-12-31 days 730 ann 365.8 BH_S 0.07
+V00 = 0:0.30,0.21,0.12,-0.07,1/2,155,0.41,2.52,0.75,10.1,0.3858,0.72,0.16;1:0.53,0.42,0.32,0.11,1/2,221,0.70,2.15,1.37,13.7,0.2864,0.68,0.33
+V01 = 2:-0.09,-0.17,-0.26,-0.43,1/2,147,-0.17,1.73,-0.26,25.9,0.5157,NA,-0.16
+W00 = H006PERP+:0.509,3000,0.50,5,15;H025PERP+:0.471,3000,0.60,2,9
+err 
+--- LOG ---
+Algorithm Id:(d2a88e58f732bab62d6306f727b74db6) completed in 2.45 seconds at 13k data points per second. Processing total of 32,143 data points.

@@ -170,5 +170,11 @@
 | H073 | 15-minute opening-range breakout in the direction of the com | 12 | 0.12 | 0 |  | screen | 1 |
 | H074 | session-VWAP reclaim within the completed daily trend | 12 | 0.58 | 0 |  | screen | 1 |
 | H075 | late-day intraday momentum carried overnight: sign of the re | 8 | 0.26 | 0 |  | screen | 1 |
+| H076 | market-neutral cross-sectional momentum: long the top q and  | 64 | 0.54 | 0 |  | screen | 1 |
+| H077 | market-neutral cross-sectional short-term reversal: long the | 36 | 0.41 | 0 |  | screen | 1 |
+| H078 | market-neutral residual momentum: rank by return t-k..t-s ne | 16 | 0.43 | 0 |  | screen | 1 |
+| H079 | market-neutral cross-sectional 52-week-high nearness: long t | 2 | -0.09 | 0 |  | screen | 1 |
+| H080 | combined long/short time-series momentum portfolio (classic  | 12 | 0.44 | 0 |  | screen | 1 |
+| H081 | crypto trend family on perpetual futures with actual funding | 98 | 2.52 | 3 | 0.53 | validation | 2 |
 
 Not implemented: H042 daily trend + 4h breakout (hourly data); H043 4h structure + 1h confirmation (hourly data); H052 FX carry: BLOCKED (no rate data); H058 cross-timeframe volatility transition (hourly data)
