@@ -36,7 +36,7 @@ for r in exp:
     last[r[0]] = r
 status = collections.Counter(r[22] for r in last.values())
 cat = collections.Counter()
-runs = {"empirical_screen": 0, "empirical_validation": 0, "empirical_neff": 0, "empirical_portfolio_select": 0,
+runs = {"empirical_screen": 0, "empirical_validation": 0, "empirical_neff": 0, "empirical_reeval_ap1c": 0, "empirical_portfolio_select": 0,
         "empirical_holdout": 0, "reconciliation": 0, "infrastructure": 0, "invalid_or_no_metrics": 0}
 for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt", "qc_portfolio_raw.txt", "qc_tests_raw.txt"):
     for h in blocks(fn):
@@ -53,6 +53,8 @@ for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt",
             runs["empirical_screen"] += valid
         elif re.match(r"F\d{3}(R\d?)?V", lab):
             runs["empirical_validation"] += valid
+        elif lab.startswith("PYA"):
+            runs["empirical_reeval_ap1c"] += valid         # AP-1c re-evaluation of existing configs (no new configs)
         elif lab.startswith("NEFF"):
             runs["empirical_neff"] += valid
         elif lab == "POOL_SELECT":
@@ -74,7 +76,7 @@ L = ["COUNTERS (recomputed by tools/counters.py)", "",
      f"   registered configurations: {len(last)}; latest status {dict(status)} (only COMPLETED count)",
      f"   frozen candidates evaluated on VAL: {val}; finalists evaluated on the holdout: {len(fin)}",
      f"   QC runs: screen {runs['empirical_screen']}, validation {runs['empirical_validation']}, effective-trial (NEFF) {runs['empirical_neff']}, "
-     f"finalist selection {runs['empirical_portfolio_select']}, holdout {runs['empirical_holdout']}",
+     f"finalist selection {runs['empirical_portfolio_select']}, holdout {runs['empirical_holdout']}, AP-1c re-evaluation {runs['empirical_reeval_ap1c']}",
      "",
      "B. EXECUTION RECONCILIATION TESTS: QuantConnect / LEAN, real data, real LEAN orders; NOT strategy evidence",
      f"   QC runs: {runs['reconciliation']} (cases in registry/recon_cases.json; results in results/reconciliation.txt)",
