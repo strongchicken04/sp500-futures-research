@@ -1,7 +1,7 @@
 # Brain state
 
 heartbeat: 2026-11-04 (night shifts PAUSED by the owner 2026-11-04: trigger trig_01B4r87kDhBbXX4qsUwAEPse disabled; resume when the owner answers)
-last shift: 2026-11-28/29 (P47 portfolio-allocation experiment ABANDONED by the owner; NEW: SWING multi-asset swing research program (Master Research Directive v2.0) in research/swing/: Phase 1 audit done, 60 hypotheses pre-registered, engine SWE-1.0 built, batch B001 running in QC project 40156751; trigger still paused)
+last shift: 2026-11-29 (SWING session 1 COMPLETE: 72 hypotheses, 12,837 configs, 93 validated -> 0 pass gate V (DSR); PP-1 portfolio of 6 class-3 finalists: holdout 2024-01..2026-08 P1 Sharpe 1.13 (2x 0.87) but appraisal vs buy-and-hold mix 0.06 = mostly beta; report research/swing/FINAL_REPORT.md; trigger still paused)
 
 ## Queue (top = next). Move finished items to registry.md.
 Night 2026-10-28/29 (report brain/reports/2026-10-29.md):
