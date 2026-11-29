@@ -124,3 +124,34 @@ R trades = LEAN orders 356 | engine entries 178 | fees LEAN/base 0.0690 engine c
 err 
 --- LOG ---
 Algorithm Id:(ec24a6a2f8a3463b54654136ebf12f96) completed in 15.51 seconds at 2k data points per second. Processing total of 23,613 data points.
+### SWING RECF0 | project 40156751 backtest db75cac3b39308f431cfb8082f140f2b | VALID | collected 2026-11-29 01:55 UTC
+R DISC = Sharpe LEAN 2.13 engine 2.28 | sum LEAN 3.465 engine 3.488 | corr 0.978 | days 1826
+R HOLD = Sharpe LEAN 0.75 engine 0.68 | sum LEAN 0.785 engine 0.663 | corr 0.996 | days 971
+R VAL = Sharpe LEAN 1.06 engine 0.96 | sum LEAN 1.242 engine 1.043 | corr 0.990 | days 1095
+R label = RECF0 CRY n 3 {"h": "H024", "u": "CRY", "dir": 1, "k": 21, "H": 14}
+R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 8927 instrument-days | orders 1243 | fees/base 0.653
+err 
+--- LOG ---
+Algorithm Id:(db75cac3b39308f431cfb8082f140f2b) completed in 39.40 seconds at 1k data points per second. Processing total of 57,959 data points.
+### SWING RECF3 | project 40156751 backtest e96b68ebfc67bcf417cf18c6867207f6 | VALID | collected 2026-11-29 02:04 UTC
+R DISC = Sharpe LEAN 0.87 engine 0.89 | sum LEAN 11.561 engine 12.131 | corr 0.994 | days 3775
+R HOLD = Sharpe LEAN 1.66 engine 1.67 | sum LEAN 3.152 engine 3.209 | corr 1.000 | days 666
+R VAL = Sharpe LEAN 0.11 engine 0.13 | sum LEAN 0.644 engine 0.806 | corr 1.000 | days 1509
+R label = RECF3 ETF n 25 {"h": "H040", "u": "ETF", "dir": 1, "n": 20, "t": 10, "H": 10}
+R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 141126 instrument-days | orders 8384 | fees/base 2.892
+err 
+--- LOG ---
+Algorithm Initialization: Warning: when performing history requests, the start date will be adjusted if there are numerical precision errors in the factor files.
+Algorithm Initialization: Warning: when performing history requests, the start date will be adjusted if it is before the first known date for the symbol.
+Algorithm Id:(e96b68ebfc67bcf417cf18c6867207f6) completed in 544.66 seconds at 1k data points per second. Processing total of 359,495 data points.
+Due to numerical precision issues in the factor file, data for the following symbols was adjust to a later starting date: [HYG, 4/10/2007], [GLD, 11/17/2004], [UNG, 4/17/2007], [USO, 4/9/2006], [EEM, 4/10/2003], [SLV, 4/27/2006], [FXI, 10/7/2004]
+The starting dates for the following symbols have been adjusted to match their map files first date: [HYG, 2007-04-11], [GLD, 2004-11-18], [UNG, 2007-04-18], [USO, 2006-04-10], [EEM, 2003-04-11], [SLV, 2006-04-28], [FXI, 2004-10-08]
+### SWING RECF1 | project 40156751 backtest 6555a57671ed4168c7254b0e57f362c5 | VALID | collected 2026-11-29 02:06 UTC
+R DISC = Sharpe LEAN 1.75 engine 1.85 | sum LEAN 1.656 engine 1.695 | corr 0.931 | days 1826
+R HOLD = Sharpe LEAN 0.60 engine 0.57 | sum LEAN 0.334 engine 0.312 | corr 0.998 | days 971
+R VAL = Sharpe LEAN 0.91 engine 0.93 | sum LEAN 0.603 engine 0.611 | corr 0.998 | days 1095
+R label = RECF1 CRY n 3 {"h": "H064", "u": "CRY", "dir": 1, "k": 3, "q": 0.75, "H": 5}
+R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 8927 instrument-days | orders 785 | fees/base 0.401
+err 
+--- LOG ---
+Algorithm Id:(6555a57671ed4168c7254b0e57f362c5) completed in 41.88 seconds at 1k data points per second. Processing total of 57,959 data points.

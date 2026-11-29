@@ -201,6 +201,18 @@ def configs(hyps=None):
             for vals in itertools.product(*[grid[k] for k in keys]):
                 for dr in dirs:
                     out.append({"h": h, "u": u, "dir": dr, **dict(zip(keys, vals))})
+    # Single-stock universe U-EQ (registered asset class of these hypotheses; deferred in session 1, built 2026-11-29)
+    # code labels: H009 Lehmann reversal, H017 52-week high, H031-H034 volume family (registry H032-H035), H056
+    EQG = ["H009", "H017", "H031", "H032", "H033", "H034", "H056"]
+    if not hyps or any(h in hyps for h in EQG):
+        for h in EQG:
+            if hyps and h not in hyps:
+                continue
+            grid = G[h][0]; keys = list(grid)
+            dirs = [1] if h in LONG_ONLY_HYP else [1, -1]
+            for vals in itertools.product(*[grid[k] for k in keys]):
+                for dr in dirs:
+                    out.append({"h": h, "u": "EQ", "dir": dr, **dict(zip(keys, vals))})
     return out
 
 

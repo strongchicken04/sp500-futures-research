@@ -16,7 +16,9 @@ def cfg_hash(c, mode):
     return hashlib.sha1(json.dumps({"cfg": c, "engine": HASH_ENGINE, "mode": mode, "cost": COST}, sort_keys=True).encode()).hexdigest()[:16]
 
 def build_main(B, part, lo, hi, mode, sha):
-    src = (ROOT / "qc" / "sw_main.py").read_text()
+    allc = configs()[lo:hi]
+    tmpl = "sw_eq_main.py" if all(c["u"] == "EQ" for c in allc) else "sw_main.py"
+    src = (ROOT / "qc" / tmpl).read_text()
     lab = f"{B}_p{part}"
     src = src.replace('BATCH = "__BATCH__"', f'BATCH = "{lab}"').replace("LO, HI = 0, 0", f"LO, HI = {lo}, {hi}")
     src = src.replace('CFG_SHA = "__SHA__"', f'CFG_SHA = "{sha}"').replace('MODE = "SCREEN"', f'MODE = "{mode}"')

@@ -1,0 +1,1108 @@
+{
+ "batch": "B012",
+ "engine": "SWE-1.1",
+ "mode": "SCREEN",
+ "slice": [
+  12837,
+  12953
+ ],
+ "sha": "7c2fe837b5d2",
+ "created": "2026-11-29T02:07:02Z",
+ "windows": "DISC: FUT/ETF/FX data start..2017-12-31, CRY 2015-01-01..2020-12-31 (history loaded only to these dates)",
+ "cost_model": "C1 (qc/sw_run.py cost_of; costs.md)",
+ "impl_notes": "\nH006: n=10 with c=12 is infeasible and skipped. Swing low/high for the exit uses confirmed fractals with k=3.\nH013: shock normalised by the prior day's ATR(20).\nH015: compression = 250-day percentile of Bollinger width(20, 2 sd) on the prior bar; the 'ATR stop' is 2 x ATR(14)\n      intraday from the signal close.\nH017: short mirror = close within (1/p) of the 252-day closing low.\nH019/H020: the primary registered direction is short for H019 (failed high) and long for H020; the mirror direction is\n      tested as registered. H019 stop = the failed bar's extreme (intraday); H020 exit = close beyond the sweep bar's\n      extreme (close-based, as registered).\nH021: 'new 20-day low at least k bars after the prior 20-day low', close back above the prior low.\nH033: 'volume trend(10) < 0' = 5-day mean volume below the preceding 5-day mean.\nH038: limit entry at the gap edge, valid while the close is beyond it; close-stop at the far edge of the gap.\nH040: weekly bars = weeks completed BEFORE the current week (strictly no partial-week information).\nH044: hold exactly one daily bar starting on weekday d (UTC calendar).\nH045: entry at the open after the close with k1 business days left in the month; exit at the open after the k2-th\n      trading day of the new month (registry said close of day k2: one-bar difference, applied identically).\nH009: 'deciles' = max(1, round(0.1 x N)) names; position held H days, re-ranked every H bars.\nH023: weekly rebalance on the first trading day of each ISO week; s = skip of the most recent s bars.\nH026: sectors XLK..XLB ranked by k-day return minus SPY's; weekly rebalance.\nH027: underlying A1 rule with k from the H001 grid; weight = target vol / realised vol (lookback lb), capped at 3x,\n      rebalanced daily with costs. Sharpe is nearly invariant to tv (only the cap binds), registered grid kept.\nH029/H030: traded instruments SPY QQQ IWM DIA (H029) and SPY QQQ (H030); VXX short leg not testable in DISC (VXX data\n      from 2018).\nH046: market-on-close entry and market-on-open exit assumed (cost charged twice per night).\nH047: pairs GLD/SLV XLE/USO TLT/IEF SPY/QQQ EEM/FXI HYG/LQD; dir +1 = long-spread entries only, -1 = short-spread only.\nH048: signal TLT -> SPY QQQ IWM DIA (ETF), ZN -> ES NQ YM RTY (FUT); dir +1 = long equity after a positive bond\n      k-day return, dir -1 = short equity after a negative one.\nH049: SPY QQQ IWM DIA long while HYG/LQD > SMA(n) (dir +1) / short while below (dir -1).\nH050: CL -> USDCAD (inverse), GC -> AUDUSD; thr in units of the commodity's 250-day sd of k-day returns.\nH052: components fixed at H003(n=50, m=20) and H008(n=20, z=2, H=10); ER(n) > e selects trend; holding cap 40.\nH053: H023 with s=5, top=3, weekly; active only if the market (SPY / ES) 60-day return > 0 or 20-day vol percentile\n      (250) < p.\nH054: breadth = share of the ETF universe above SMA200; traded SPY QQQ IWM DIA. FUT version not run (needs the ETF\n      panel inside the FUT universe).\nAll: trades start only after 252 bars of history per instrument (warm-up); fills at the next open (stop/limit entries\n      intraday on the next bar); weights = 1 % / 20-day volatility, capped at 2x, fixed for the life of the trade.\n",
+ "configs": [
+  {
+   "id": "E-B012-0000",
+   "hash": "16b97aa4be55f215",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0001",
+   "hash": "8384d71c8eccf05f",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0002",
+   "hash": "9399ebd39c025870",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0003",
+   "hash": "3b34a6f328ca2fd5",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0004",
+   "hash": "9e9dbc6a183884fb",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0005",
+   "hash": "06188b0138cface0",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0006",
+   "hash": "341d6930ce6590c7",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0007",
+   "hash": "86f0f5270be00030",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0008",
+   "hash": "87275c35957d470a",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0009",
+   "hash": "d201c7e43ac898cb",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0010",
+   "hash": "6cb1a04c3f80545d",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0011",
+   "hash": "b3a0f0e132bc8318",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0012",
+   "hash": "01bf8e8c92792d8c",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 5,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0013",
+   "hash": "08146a3605159520",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 5,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0014",
+   "hash": "77437fd02ec960cf",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0015",
+   "hash": "b677809aa3c01af4",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 5,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0016",
+   "hash": "3e8b1ee430c8ce8c",
+   "h": "H009",
+   "u": "EQ",
+   "dir": 1,
+   "k": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0017",
+   "hash": "a8a46e44e4d33caf",
+   "h": "H009",
+   "u": "EQ",
+   "dir": -1,
+   "k": 5,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0018",
+   "hash": "9fe5b03dd38844dd",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0019",
+   "hash": "8822b9c5d813bd1c",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.95,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0020",
+   "hash": "72cd20f517346b24",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0021",
+   "hash": "c41975884bd03f6b",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.95,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0022",
+   "hash": "8f285923e8db992d",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0023",
+   "hash": "7a72eaeb739eb1cc",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.95,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0024",
+   "hash": "10ee6ea92bb46d97",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0025",
+   "hash": "83e98f1e94d2e1fe",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.98,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0026",
+   "hash": "456663ed987989da",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0027",
+   "hash": "438a412d7ec0cf0e",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.98,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0028",
+   "hash": "05568a968d41066e",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0029",
+   "hash": "3ff413fc5390006e",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 0.98,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0030",
+   "hash": "93f781c4b8e11403",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0031",
+   "hash": "396d0cacc0737b5d",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 1.0,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0032",
+   "hash": "4d4e60a7fb1bdfc2",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0033",
+   "hash": "3a5536d1bc110b4e",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 1.0,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0034",
+   "hash": "bc6ef4beb13a65fd",
+   "h": "H017",
+   "u": "EQ",
+   "dir": 1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0035",
+   "hash": "eb89a281e4763fb8",
+   "h": "H017",
+   "u": "EQ",
+   "dir": -1,
+   "p": 1.0,
+   "H": 40
+  },
+  {
+   "id": "E-B012-0036",
+   "hash": "e66076bbc6cb0a49",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0037",
+   "hash": "6ed9492ba534424b",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0038",
+   "hash": "411f058fc2f5cbd5",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0039",
+   "hash": "416164bd3e6e4998",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0040",
+   "hash": "3209ea7bbc54575c",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0041",
+   "hash": "1e4c9d75471d6aae",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0042",
+   "hash": "9719d53e3237226e",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0043",
+   "hash": "cafcfcd1f0cd11bb",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0044",
+   "hash": "6b1fcceba8162008",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0045",
+   "hash": "c615b6e56e113a0d",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 3,
+   "H": 1
+  },
+  {
+   "id": "E-B012-0046",
+   "hash": "ebcf1f7e5d43aeaa",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0047",
+   "hash": "4f281fa88a0b261a",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 3,
+   "H": 3
+  },
+  {
+   "id": "E-B012-0048",
+   "hash": "c6b13b353da95623",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0049",
+   "hash": "35471eff0c927f2d",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 3,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0050",
+   "hash": "c3f3620ffa7c403e",
+   "h": "H031",
+   "u": "EQ",
+   "dir": 1,
+   "v": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0051",
+   "hash": "60eff613658b739a",
+   "h": "H031",
+   "u": "EQ",
+   "dir": -1,
+   "v": 3,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0052",
+   "hash": "dfcb5b9ef3d3c160",
+   "h": "H032",
+   "u": "EQ",
+   "dir": 1,
+   "v": 0.6,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0053",
+   "hash": "82b0c6e5f39952ce",
+   "h": "H032",
+   "u": "EQ",
+   "dir": -1,
+   "v": 0.6,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0054",
+   "hash": "ced0c105ccd0f7f3",
+   "h": "H032",
+   "u": "EQ",
+   "dir": 1,
+   "v": 0.6,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0055",
+   "hash": "9ffed55955505491",
+   "h": "H032",
+   "u": "EQ",
+   "dir": -1,
+   "v": 0.6,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0056",
+   "hash": "6741c9548c7e60b0",
+   "h": "H032",
+   "u": "EQ",
+   "dir": 1,
+   "v": 0.8,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0057",
+   "hash": "361282dbcca53127",
+   "h": "H032",
+   "u": "EQ",
+   "dir": -1,
+   "v": 0.8,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0058",
+   "hash": "c2422323c45a534b",
+   "h": "H032",
+   "u": "EQ",
+   "dir": 1,
+   "v": 0.8,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0059",
+   "hash": "ea73a3322dc30b34",
+   "h": "H032",
+   "u": "EQ",
+   "dir": -1,
+   "v": 0.8,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0060",
+   "hash": "9d0eb9983f4778c1",
+   "h": "H033",
+   "u": "EQ",
+   "dir": 1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0061",
+   "hash": "1f92f29f052a10e6",
+   "h": "H033",
+   "u": "EQ",
+   "dir": -1,
+   "n": 20,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0062",
+   "hash": "8dfb2c0b4c642d06",
+   "h": "H033",
+   "u": "EQ",
+   "dir": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0063",
+   "hash": "550c7ba42c44f3d4",
+   "h": "H033",
+   "u": "EQ",
+   "dir": -1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0064",
+   "hash": "2f471b4b3830b593",
+   "h": "H033",
+   "u": "EQ",
+   "dir": 1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0065",
+   "hash": "5ea6227d116096a5",
+   "h": "H033",
+   "u": "EQ",
+   "dir": -1,
+   "n": 55,
+   "H": 5
+  },
+  {
+   "id": "E-B012-0066",
+   "hash": "e754dfbf79cb7420",
+   "h": "H033",
+   "u": "EQ",
+   "dir": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0067",
+   "hash": "320ec8d4c62e3bb8",
+   "h": "H033",
+   "u": "EQ",
+   "dir": -1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0068",
+   "hash": "61c5ca53ffcc9eeb",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0069",
+   "hash": "e3a4c04b09caa7ae",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0070",
+   "hash": "8dbc2f78fc6a1982",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0071",
+   "hash": "3e2ef7d79c55d5fd",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0072",
+   "hash": "8335ec9b0ef676b0",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0073",
+   "hash": "3a3a54001a7eed26",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0074",
+   "hash": "61b7ca8d7fc31c2c",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0075",
+   "hash": "f2ecb079b618e28b",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0076",
+   "hash": "7d5c8032902c0d3f",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1.5,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0077",
+   "hash": "021a5f68532b772a",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1.5,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0078",
+   "hash": "32dbba5c5a62bde0",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1.5,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0079",
+   "hash": "185095dee7dfdc5d",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1.5,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0080",
+   "hash": "861152e056151840",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1.5,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0081",
+   "hash": "8f9ffe332112b3b9",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1.5,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0082",
+   "hash": "31ec3acee9aa7806",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 1.5,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0083",
+   "hash": "06d8382fc2be9b30",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 1.5,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0084",
+   "hash": "30ac25c3ec6ab365",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0085",
+   "hash": "ac355dd814a7b8b9",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "n": 20,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0086",
+   "hash": "3fdd29c562131570",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0087",
+   "hash": "a8de223219ea4100",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "n": 20,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0088",
+   "hash": "10cd69aa4ee2a2ee",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0089",
+   "hash": "9d390f13ffb59fad",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "n": 55,
+   "H": 10
+  },
+  {
+   "id": "E-B012-0090",
+   "hash": "6ca9409a24b6932a",
+   "h": "H034",
+   "u": "EQ",
+   "dir": 1,
+   "v": 2,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0091",
+   "hash": "3432be066bff2783",
+   "h": "H034",
+   "u": "EQ",
+   "dir": -1,
+   "v": 2,
+   "n": 55,
+   "H": 20
+  },
+  {
+   "id": "E-B012-0092",
+   "hash": "dea08fc579aa9bfa",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0093",
+   "hash": "ab7bb6909e7c10d3",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0094",
+   "hash": "3661facafc59a359",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0095",
+   "hash": "b00cf2c6d31bd173",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0096",
+   "hash": "15c6dd2aab67fb3c",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0097",
+   "hash": "e007951a4f45f40a",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "lo",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0098",
+   "hash": "4e89545669c83152",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0099",
+   "hash": "14746d95d4990190",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0100",
+   "hash": "afff4961ee2b4879",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0101",
+   "hash": "d20dbe120a69ee32",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0102",
+   "hash": "47f91a4ec16ea3ec",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0103",
+   "hash": "f43e6c719a66f876",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 1.5,
+   "split": "hi",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0104",
+   "hash": "c4c6f0471e1877bb",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "lo",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0105",
+   "hash": "cb8ef01144f8bc1e",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "lo",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0106",
+   "hash": "ac71d3f3beeae16e",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "lo",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0107",
+   "hash": "7d6b63641d44fc7e",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "lo",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0108",
+   "hash": "7ef965edf09c87ce",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "lo",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0109",
+   "hash": "95d84f5ebf976d91",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "lo",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0110",
+   "hash": "090ccb472a4e3824",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "hi",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0111",
+   "hash": "cd60286f1e57146e",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "hi",
+   "H": 1
+  },
+  {
+   "id": "E-B012-0112",
+   "hash": "c086a2d0541152a3",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "hi",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0113",
+   "hash": "47dc409cbf75863b",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "hi",
+   "H": 3
+  },
+  {
+   "id": "E-B012-0114",
+   "hash": "0fa4fc98b8456bdb",
+   "h": "H056",
+   "u": "EQ",
+   "dir": 1,
+   "k": 2,
+   "split": "hi",
+   "H": 5
+  },
+  {
+   "id": "E-B012-0115",
+   "hash": "cf6abd964df1cac0",
+   "h": "H056",
+   "u": "EQ",
+   "dir": -1,
+   "k": 2,
+   "split": "hi",
+   "H": 5
+  }
+ ]
+}

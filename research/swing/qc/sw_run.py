@@ -33,6 +33,8 @@ def cost_of(cls, t, direction):
         return c, 0.005 / 252.0                                       # financing/swap 0.5 %/yr (assumption)
     if cls == "CRY":
         return 15e-4, 0.0
+    if cls == "EQ":
+        return 5e-4, (0.01 / 252.0 if direction < 0 else 0.0)        # single stocks: 5 bp/side, short borrow 1 %/yr (assumption)
     if cls == "PERP":
         return 5e-4, 0.0                                              # funding enters via the 'fund' carry array
     return 5e-4, 0.0
