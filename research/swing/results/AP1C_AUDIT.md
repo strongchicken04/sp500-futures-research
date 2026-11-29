@@ -249,7 +249,9 @@ Exact binomial probabilities of meeting ≥ 55 % positive years (`results/ap1c_s
    - H076 FUT and H083 FUT E-B018-0020 fail other criteria after the leg-size fix.
    - The candidates go to an unchanged gate V on VAL 2018–2023, which includes the 2022 bond sell-off.
    - The VAL report states the AP-1d tag next to every result.
-4. **Open item: H030 ETF 2012.** In 2012 all three H030 configurations report +300 bp with exactly 1 exposed day
-   (identical across holding periods). This does not affect the AP-1c conclusion, because H030 fails under ELIG with
-   or without 2012. It is noted as an engine-accounting question to check: a year-boundary or exposure-count
-   artefact.
+4. **H030 ETF 2012: resolved, no defect** (QC diagnostic run YRSD1, `results/qc_tests_raw.txt`).
+   - The whole 2012 return of the three configurations falls on **2012-12-31**: portfolio +300 bp, all 4 index ETFs
+     exposed, largest close-to-close move in the universe that day +293 bp (the fiscal-cliff rally).
+   - The entry came from a VIX-regime signal at the 2012-12-28 close, so 2012 shows exactly one exposed day.
+   - The +3.00 % equals the vol-scaled position (leverage up to 2× in low volatility) times the move. This is a real
+     market event, not an accounting artefact.
