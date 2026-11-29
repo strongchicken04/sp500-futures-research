@@ -3,7 +3,7 @@
 # Every value at union date t uses data with date <= t only (verified by xs_lookahead_test).
 import numpy as np
 import pandas as pd
-from sw_lib import sma, rstd, lag, ret, pctrank, b
+from sw_lib import sma, rstd, lag, ret, pctrank, b, rmax
 from sw_sig import h003, h008
 
 INF = 10 ** 9
@@ -308,7 +308,73 @@ def r027(P, p):          # registry H027: currency cross-sectional momentum (ran
     return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
-XS = {"R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+# ------------------------------------------------------------------ market-neutral / combined long-short (H076-H080)
+def _nq(P, q):
+    return max(1, int(round(q * len(P["names"]))))
+
+
+def xs_ls(R, n, valid):
+    """+1 for the n highest and -1 for the n lowest values per row (one market-neutral portfolio)"""
+    return xs_rank_sig(R, n, 1, valid) + xs_rank_sig(R, n, -1, valid)
+
+
+def ls_specs(P, S):
+    return {t: {"S": to_inst(P, t, S[:, P["names"].index(t)]), "ls": True} for t in P["names"]}
+
+
+def x076(P, p):          # market-neutral cross-sectional momentum (return t-k .. t-s), weekly
+    R = colret(P["C"], p["k"])
+    if p["s"]:
+        R = (1 + R) / (1 + colret(P["C"], p["s"])) - 1
+    S = xs_ls(R, _nq(P, p["q"]), avail(P))
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+def x077(P, p):          # market-neutral short-term reversal: long losers / short winners, re-ranked every H bars
+    R = colret(P["C"], p["k"])
+    S = xs_ls(-R, _nq(P, p["q"]), avail(P))
+    reb = np.zeros(len(P["alld"]), dtype=bool); reb[::p["H"]] = True
+    return ls_specs(P, hold_last(S, reb))
+
+
+def x078(P, p):          # market-neutral residual momentum vs the universe-average daily return (beta over 250 days)
+    A = avail(P)
+    r1 = colret(P["C"], 1)
+    mkt = np.nanmean(np.where(A, r1, np.nan), axis=1)
+    mkt = np.nan_to_num(mkt)
+    res = np.full(r1.shape, np.nan)
+    mm = pd.Series(mkt)
+    vm = mm.rolling(250, min_periods=120).var().values
+    for j in range(r1.shape[1]):
+        rj = pd.Series(r1[:, j])
+        cov = rj.rolling(250, min_periods=120).cov(mm).values
+        beta = np.where(vm > 0, cov / vm, np.nan)
+        res[:, j] = r1[:, j] - lag(beta) * mkt            # beta estimated on data up to t-1
+    cs = pd.DataFrame(np.nan_to_num(res)).cumsum().values.copy()
+    cs[~np.isfinite(res)] = np.nan
+    R = (pd.DataFrame(cs).shift(p["s"]) - pd.DataFrame(cs).shift(p["k"])).values
+    S = xs_ls(R, _nq(P, p["q"]), A)
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+def x079(P, p):          # market-neutral 52-week-high nearness ranking (George-Hwang), weekly
+    near = np.full(P["C"].shape, np.nan)
+    for j, t in enumerate(P["names"]):
+        x = P["insts"][t]
+        near[P["idx"][j], j] = x["c"] / rmax(x["c"], 252)
+    S = xs_ls(near, _nq(P, p["q"]), avail(P))
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+def x080(P, p):          # combined long/short time-series momentum (both sides in one portfolio)
+    out = {}
+    for t, x in P["insts"].items():
+        r = ret(x["c"], p["k"])
+        out[t] = {"S": np.where(b(r > 0), 1.0, np.where(b(r < 0), -1.0, 0.0)), "ls": True}
+    return out
+
+
+XS = {"H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

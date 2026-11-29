@@ -29,17 +29,23 @@ for r in rows:
 EXTRA_G = {"H060": {"p": [90, 95], "d": [1, 3], "H": [1, 3, 5, 10]}, "R027": {"k": [20, 60, 120], "top": [2, 3]},
            "R042": {"n": [10, 20], "H": [2, 5, 10]}, "R043": {"H": [1, 3, 5]},
            "R058": {"r": [1.5, 2], "H": [1, 3, 5], "mode": ["cont", "fade"]},
+           "H080": {"k": [20, 60, 120, 250]}, "H079": {"q": [0.1, 0.2]},
            "H073": {"m": [30, 60], "H": [1, 3, 5]}, "H074": {"m": [2, 4], "H": [1, 3, 5]}, "H075": {"thr": [0, 0.5], "H": [1, 2]}}
 
-def grid_of(gkey):
+MNQ = {"H076": {"k": [20, 60, 120, 250], "s": [0, 5]}, "H077": {"k": [1, 3, 5], "H": [1, 3, 5]}, "H078": {"k": [120, 250], "s": [5, 20]}}
+
+def grid_of(gkey, u=None):
     h, _, base = gkey.partition("/")
+    if h in MNQ:
+        g = dict(MNQ[h]); g["q"] = [0.1, 0.2] if u == "EQ" else [0.2, 0.33]
+        return g
     if base:
         g = dict(G[base][0]); g["st"] = [2, 3]
         return g
     return G[h][0] if h in G else EXTRA_G[h]
 
-def gidx(h, k, v):
-    vals = grid_of(h)[k]
+def gidx(h, k, v, u=None):
+    vals = grid_of(h, u)[k]
     for i, x in enumerate(vals):
         if str(x) == str(v) or (isinstance(x, (int, float)) and not isinstance(x, bool) and _f(v) == float(x)):
             return i
@@ -53,8 +59,8 @@ def _f(v):
 
 out = []
 for (h, u, dr), rs in groups.items():
-    keys = list(grid_of(h))
-    pos = [tuple(gidx(h, k, r["p_" + k]) for k in keys) for r in rs]
+    keys = list(grid_of(h, u))
+    pos = [tuple(gidx(h, k, r["p_" + k], u) for k in keys) for r in rs]
     for r, p in zip(rs, pos):
         nb = [q["s"] for q, pp in zip(rs, pos) if pp != p and all(abs(a - b) <= 1 for a, b in zip(p, pp))]
         r["plateau"] = float(np.nanmedian(nb)) if nb else np.nan

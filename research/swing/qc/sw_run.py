@@ -112,6 +112,12 @@ def run_xs(P, cf, reset_of):
             yield t, simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=sp["S"], wdaily=wd, reset=reset_of[t], direction=dr)
             continue
         S = sp.get("S")
+        if sp.get("ls"):                   # combined long/short: legs simulated separately with their own costs
+            cl, rl = cost_of(d["cls"], t, 1); cs_, rs_ = cost_of(d["cls"], t, -1)
+            gL = simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cl, rl, S=np.maximum(S, 0), reset=reset_of[t], direction=1, dates=d.get("dates"))
+            gS = simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cs_, rs_, S=np.minimum(S, 0), reset=reset_of[t], direction=-1, dates=d.get("dates"))
+            yield t, tuple(a_ + b2 for a_, b2 in zip(gL, gS))
+            continue
         if S is not None and sp.get("sign", 1) < 0:
             S = -S
         yield t, simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=S, E=sp.get("E"), X=sp.get("X"),

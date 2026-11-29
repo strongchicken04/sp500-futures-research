@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -222,6 +222,29 @@ def configs(hyps=None):
         for vals in itertools.product(*[grid[k] for k in keys]):
             for dr in (1, -1):
                 out.append({"h": h, "u": "M15", "dir": dr, **dict(zip(keys, vals))})
+    # market-neutral / combined long-short constructions (registry H076-H080); dir = +1 means "the combined portfolio"
+    QQ = {"EQ": [0.1, 0.2]}
+    MNG = [("H076", {"k": [20, 60, 120, 250], "s": [0, 5]}, "ETF FUT FX"), ("H077", {"k": [1, 3, 5], "H": [1, 3, 5]}, "ETF"),
+           ("H078", {"k": [120, 250], "s": [5, 20]}, "ETF"), ("H080", {"k": [20, 60, 120, 250]}, "FUT ETF FX")]
+    for h, grid, unis in MNG:
+        if hyps and h not in hyps:
+            continue
+        for u in unis.split():
+            g2 = dict(grid)
+            if h != "H080":
+                g2["q"] = QQ.get(u, [0.2, 0.33])
+            keys = list(g2)
+            for vals in itertools.product(*[g2[k] for k in keys]):
+                out.append({"h": h, "u": u, "dir": 1, **dict(zip(keys, vals))})
+    # EQ part kept as a separate block (own batch template)
+    MNE = [("H076", {"k": [20, 60, 120, 250], "s": [0, 5], "q": [0.1, 0.2]}), ("H077", {"k": [1, 3, 5], "H": [1, 3, 5], "q": [0.1, 0.2]}),
+           ("H078", {"k": [120, 250], "s": [5, 20], "q": [0.1, 0.2]}), ("H079", {"q": [0.1, 0.2]})]
+    for h, grid in MNE:
+        if hyps and h not in hyps:
+            continue
+        keys = list(grid)
+        for vals in itertools.product(*[grid[k] for k in keys]):
+            out.append({"h": h, "u": "EQ", "dir": 1, **dict(zip(keys, vals))})
     return out
 
 
