@@ -1,9 +1,9 @@
 COUNTERS (recomputed by tools/counters.py)
 
 A. EMPIRICAL RESEARCH EXPERIMENTS: QuantConnect cloud, real market data
-   registered configurations: 13263; latest status {'COMPLETED': 13221, 'QUEUED': 42} (only COMPLETED count)
+   registered configurations: 13263; latest status {'COMPLETED': 13249, 'QUEUED': 14} (only COMPLETED count)
    frozen candidates evaluated on VAL: 103; finalists evaluated on the holdout: 6
-   QC runs: screen 63, validation 8, effective-trial (NEFF) 5, finalist selection 1, holdout 5
+   QC runs: screen 64, validation 8, effective-trial (NEFF) 5, finalist selection 1, holdout 5, AP-1c re-evaluation 0
 
 B. EXECUTION RECONCILIATION TESTS: QuantConnect / LEAN, real data, real LEAN orders; NOT strategy evidence
    QC runs: 27 (cases in registry/recon_cases.json; results in results/reconciliation.txt)
