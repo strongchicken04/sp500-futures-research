@@ -539,7 +539,28 @@ def x089(P, p):          # variance-risk-premium timing on equity index instrume
     return out
 
 
-XS = {"H089": x089, "H085": x085, "H086": x086, "H087": x087, "H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def x091(P, p):          # index-hedged time-series momentum (equal-risk hedge per open position)
+    hedge = "SPY" if "SPY" in P["names"] else ("ES" if "ES" in P["names"] else None)
+    if hedge is None:
+        return {}
+    out = {}
+    cnt = np.zeros(len(P["alld"]))
+    for t in P["names"]:
+        if t == hedge:
+            continue
+        x = P["insts"][t]
+        r = ret(x["c"], p["k"])
+        s = np.where(b(r > 0) if p["dir"] > 0 else b(r < 0), float(p["dir"]), 0.0)
+        s = np.where(np.isfinite(x["w"]), s, 0.0)
+        out[t] = {"S": s}
+        cnt[P["idx"][P["names"].index(t)]] += np.abs(s)
+    hx = P["insts"][hedge]
+    n_h = to_inst(P, hedge, cnt)
+    out["HEDGE:" + hedge] = {"leg": hedge, "S": np.full(len(hx["c"]), -float(p["dir"])), "sign": -1, "scale": n_h * np.nan_to_num(hx["w"])}
+    return out
+
+
+XS = {"H091": x091, "H089": x089, "H085": x085, "H086": x086, "H087": x087, "H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 
