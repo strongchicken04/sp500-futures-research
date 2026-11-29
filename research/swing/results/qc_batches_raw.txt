@@ -2550,3 +2550,12 @@ Z05 = -2,-5,25890,38,-3,435,0;-26,-28,10151,54,-26,396,-22;-37,-39,17550,46,-42,
 err 
 --- LOG ---
 Algorithm Id:(3eea4cdf09e700ca3ee30362eadbc1a2) completed in 1324.81 seconds at 23k data points per second. Processing total of 30,723,040 data points.
+### SWING B019E3_p1 | project 40156751 backtest 1146e690211b7cd2e68d19c968a4a2fd | VALID | collected 2026-11-29 11:33 UTC
+M batch = B019E3_p1 SWE-1.2 EQSCREEN cfg 13249:13263 n 14 sha 3466bf3bbf63 expect 3466bf3bbf63 chunks 2 recs 14
+M time = total 723.8s collect 281.7s engine 184.4s prefill 2114 completed 1918
+M u EQ = stocks seen 2114 usable 2088 topN 500 fund 0 fcov NA | DISC 2005-01-03..2017-12-29 days 3272 ann 252.0 BH_S 0.56
+Z00 = -16,-18,9191,69,-9,208,-14;15,12,14858,77,10,196,16;47,46,5211,100,19,22,47;27,25,8853,85,15,134,29;28,13,11663,62,3,33,30;43,34,18845,69,13,50,44;35,32,5951,69,14,20,35;39,35,10054,62,16,37,39
+Z01 = -19,-40,11124,23,-1,30,-19;-48,-80,20595,23,-4,78,-48;-79,-105,8798,8,-3,47,-79;-92,-126,16319,8,-6,87,-92;-51,-72,3550,8,-1,20,-51;-52,-78,6579,8,-2,35,-52
+err 
+--- LOG ---
+Algorithm Id:(1146e690211b7cd2e68d19c968a4a2fd) completed in 723.72 seconds at 42k data points per second. Processing total of 30,723,040 data points.
