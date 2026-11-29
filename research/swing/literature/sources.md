@@ -32,6 +32,9 @@
 | L22 | Gatev, Goetzmann, Rouwenhorst (2006). Pairs trading: performance of a relative-value arbitrage rule. *Review of Financial Studies* 19(3), 797–827 | yes | yes |
 | L23 | Corwin, Schultz (2012). A simple way to estimate bid-ask spreads from daily high and low prices. *J. Finance* 67(2), 719–760. doi:10.1111/j.1540-6261.2012.01729.x | yes | yes |
 | L24 | Abdi, Ranaldo (2017). A simple estimation of bid-ask spreads from daily close, high, and low prices. *Review of Financial Studies* | yes | partially |
+| L25 | Frazzini, Pedersen (2014). Betting against beta. *J. Financial Economics* 111(1), 1–25. doi:10.1016/j.jfineco.2013.10.005 | yes | yes |
+| L26 | Ang, Hodrick, Xing, Zhang (2006). The cross-section of volatility and expected returns. *J. Finance* 61(1), 259–299. doi:10.1111/j.1540-6261.2006.00836.x | yes | yes |
+| L27 | Heston, Sadka (2008). Seasonality in the cross-section of stock returns. *J. Financial Economics* 87(2), 418–445. doi:10.1016/j.jfineco.2007.02.003 | yes | yes |
 
 ## Abstract-level content and relevance
 - **L01.** 58 liquid futures (equity, FX, commodity, bonds), 1985–2009.
@@ -93,3 +96,13 @@
   - *Relevance:* family K relative value.
 - **L23 / L24.** Spread estimators from daily OHLC.
   - *Relevance:* the cost model where quotes are missing (§16.1). Used only as labelled estimates, with sensitivity.
+- **L25.** Leverage-constrained investors bid up high-beta assets; a market-neutral long-levered-low-beta / short-high-beta
+  factor earns positive risk-adjusted returns in US and international equities, bonds and futures (verified 2026-11-29).
+  - *Limits:* Novy-Marx & Velikov (JFE 2022) attribute part of the result to the beta-estimation procedure.
+  - *Relevance:* H083.
+- **L26.** High idiosyncratic volatility stocks earn very low average returns (1963–2000 US).
+  - *Relevance:* H083 (volatility ranking).
+- **L27.** Stocks with high returns in a calendar month tend to have high returns in the same month in later years
+  (NYSE/AMEX 1963–2002); not explained by size, industry, earnings announcements or dividends.
+  - *Limits:* later work attributes much of it to common factors.
+  - *Relevance:* H084.

@@ -2467,3 +2467,11 @@ Z13 = -87,-88,4,0,-8,15,-78
 err 
 --- LOG ---
 Algorithm Id:(ab305d9ff718235fdd746aabe06dd240) completed in 1.15 seconds at 17k data points per second. Processing total of 18,954 data points.
+### SWING B017_p1 | project 40156751 backtest dc8a609981ec9dcb6a8b13299cbbde5b | VALID | collected 2026-11-29 10:36 UTC
+M batch = B017_p1 SWE-1.1 SCREEN cfg 13213:13221 n 8 sha c3b8a8eeff79 expect c3b8a8eeff79 chunks 1 recs 8
+M time = total 49.4s load 47.6 conv end wkend(end)=0 wkend(start)=0 carry_n: 15
+M u FUT = n_inst 15 K 8 1.4s | DISC 1999-01-04..2017-12-29 days 4837 ann 254.8 BH_S 0.0 | lookahead tests 2 violations 0 untestable 0
+Z00 = 15,9,1421,58,7,246,17;-6,-9,1455,47,-7,689,-10;22,17,769,37,6,87,23;46,41,1029,37,16,104,47;3,2,233,53,2,182,4;-6,-7,239,53,-7,758,-9;35,31,438,42,10,83,36;47,43,649,47,17,101,48
+err 
+--- LOG ---
+Algorithm Id:(dc8a609981ec9dcb6a8b13299cbbde5b) completed in 49.31 seconds at 5k data points per second. Processing total of 266,694 data points.
