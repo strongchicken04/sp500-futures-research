@@ -1,10 +1,10 @@
 Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
-VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.001000
+VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
 runs: F003V_p1: OK | F003V_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231 | total 455.4s prefill 2733 | stocks seen 2733 usable 2451 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 1.1
 NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
 gate V pass: 0; class 4: 0; class 3: 2; class 2: 1
 
 reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p  PSR0   DSR   PBO  mxsh   exb cls failed
-H033        EQ   +1 v=0.6;H=10                    1.49   1.48   1.35   1.22   6/6  6511  1.06  0.0005  1.00  0.18  0.21  0.09  1.47 3   DSR>=0.95
+H033        EQ   +1 v=0.6;H=10                    1.49   1.48   1.35   1.22   6/6  6511  1.06  0.0005  1.00  0.19  0.21  0.09  1.47 3   DSR>=0.95
 H034        EQ   +1 n=55;H=10                     0.91   0.46   0.40   0.35   5/6  5789 -0.60  0.0685  0.86  0.00  0.61  0.07  0.42 3   DSR>=0.95;PBO<=0.30
 H034        EQ   +1 n=55;H=5                      0.94   0.19   0.11   0.03   4/6  6725 -0.77  0.2804  0.67  0.00  0.61  0.24  0.14 2   SV>=0.40;DSR>=0.95;PBO<=0.30

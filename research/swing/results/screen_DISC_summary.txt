@@ -1,4 +1,4 @@
-configs 12985  valid 12925  median S -0.060  share S>=0.5 0.112  gate-S pass 714
+configs 12985  valid 12925  median S -0.060  share S>=0.5 0.112  gate-S pass 713
 by hypothesis/universe/dir: n, best S, median S, pass
   H001 CRY +1: n   5 best  1.96 med  1.90 pass 1
   H001 ETF -1: n   5 best -0.21 med -0.41 pass 0
@@ -54,8 +54,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H008 FUT +1: n  12 best  0.40 med  0.30 pass 0
   H008 FX  -1: n  12 best -0.26 med -0.58 pass 0
   H008 FX  +1: n  12 best -0.11 med -0.30 pass 0
-  H009 EQ  -1: n   9 best -0.74 med -1.02 pass 0
-  H009 EQ  +1: n   9 best  0.69 med  0.60 pass 7
+  H009 EQ  -1: n   9 best -0.74 med -1.01 pass 0
+  H009 EQ  +1: n   9 best  0.69 med  0.59 pass 7
   H009 ETF -1: n   9 best  0.03 med -0.29 pass 0
   H009 ETF +1: n   9 best  0.49 med  0.30 pass 0
   H010 CRY +1: n  18 best  1.03 med  0.48 pass 0
@@ -99,7 +99,7 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H016 FUT -1: n   8 best  0.04 med -0.46 pass 0
   H016 FUT +1: n   8 best -0.07 med -0.36 pass 0
   H017 EQ  -1: n   9 best -0.32 med -0.35 pass 0
-  H017 EQ  +1: n   9 best  0.75 med  0.55 pass 8
+  H017 EQ  +1: n   9 best  0.75 med  0.55 pass 7
   H017 ETF -1: n   9 best -0.18 med -0.24 pass 0
   H017 ETF +1: n   9 best  0.74 med  0.57 pass 5
   H017 FUT -1: n   9 best  0.25 med  0.07 pass 0
@@ -171,14 +171,14 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H031 FUT -1: n   8 best  0.15 med  0.12 pass 0
   H031 FUT +1: n   8 best  0.31 med  0.12 pass 0
   H032 CRY +1: n   4 best  0.73 med  0.52 pass 0
-  H032 EQ  -1: n   4 best -0.30 med -0.34 pass 0
-  H032 EQ  +1: n   4 best  0.78 med  0.75 pass 4
+  H032 EQ  -1: n   4 best -0.30 med -0.33 pass 0
+  H032 EQ  +1: n   4 best  0.77 med  0.74 pass 4
   H032 ETF -1: n   4 best -0.04 med -0.10 pass 0
   H032 ETF +1: n   4 best  0.62 med  0.54 pass 2
   H032 FUT -1: n   4 best -0.07 med -0.17 pass 0
   H032 FUT +1: n   4 best  0.33 med  0.28 pass 0
   H033 EQ  -1: n   4 best -0.44 med -0.62 pass 0
-  H033 EQ  +1: n   4 best  0.56 med  0.47 pass 2
+  H033 EQ  +1: n   4 best  0.55 med  0.47 pass 2
   H033 ETF -1: n   4 best -0.27 med -0.48 pass 0
   H033 ETF +1: n   4 best  0.39 med  0.29 pass 0
   H033 FUT -1: n   4 best  0.06 med  0.01 pass 0
@@ -263,8 +263,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H054 ETF -1: n   6 best -0.06 med -0.17 pass 0
   H054 ETF +1: n   6 best  0.52 med  0.48 pass 0
   H056 CRY +1: n  12 best  0.92 med  0.35 pass 0
-  H056 EQ  -1: n  12 best  0.16 med -0.22 pass 0
-  H056 EQ  +1: n  12 best  0.36 med  0.02 pass 0
+  H056 EQ  -1: n  12 best  0.20 med -0.21 pass 0
+  H056 EQ  +1: n  12 best  0.36 med  0.01 pass 0
   H056 ETF -1: n  12 best  0.17 med -0.05 pass 0
   H056 ETF +1: n  12 best  0.37 med  0.07 pass 0
   H056 FUT -1: n  12 best  0.15 med  0.01 pass 0

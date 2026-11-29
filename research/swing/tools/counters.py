@@ -18,15 +18,16 @@ def blocks(fn):
     p = ROOT / "results" / fn
     if not p.exists():
         return []
-    out = []
+    out = {}
     for b in re.split(r"(?m)^### SWING ", p.read_text())[1:]:
         h = b.splitlines()[0]
         if "exceeded maximum number of orders" in b and "| VALID |" in h:
             h = h.replace("| VALID |", "| PARTIAL (order cap) |")
         if "| stocks 0" in b and "| VALID |" in h:          # RECEQ1: comparison never recorded (code defect)
             h = h.replace("| VALID |", "| INVALID (no comparison) |")
-        out.append(h)
-    return out
+        m = re.search(r"backtest ([0-9a-f]+)", h)
+        out[m.group(1) if m else h] = h          # one entry per QC backtest: a later re-collection supersedes
+    return list(out.values())
 
 
 exp = list(csv.reader(open(ROOT / "registry" / "experiments.csv")))[1:]
@@ -50,7 +51,7 @@ for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt",
             runs["invalid_or_no_metrics"] += 1          # statistics rejected by QC (encoded values), collected as VALID
         elif re.match(r"B\d{3}", lab):
             runs["empirical_screen"] += valid
-        elif re.match(r"F\d{3}V", lab):
+        elif re.match(r"F\d{3}(R\d?)?V", lab):
             runs["empirical_validation"] += valid
         elif lab.startswith("NEFF"):
             runs["empirical_neff"] += valid

@@ -175,3 +175,23 @@ W00 = H032EQ+:0.379,3000,0.60,1,4;H033EQ+:0.200,3000,0.80,1,4
 err 
 --- LOG ---
 Algorithm Id:(10e0fb0f7c7e3c2210f2c448ab055dac) completed in 950.25 seconds at 51k data points per second. Processing total of 48,404,052 data points.
+### SWING F003R2V_p1 | project 40156751 backtest e24dae7259151ce6fdf1f8eee625dd0d | VALID | collected 2026-11-29 09:25 UTC
+M batch = F003R2V_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231
+M time = total 1123.9s prefill 2733 completed 2568
+M u EQ = stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+V00 = 0:0.70,0.61,0.52,0.35,5/6,7683,0.45,0.77,-0.32,13.6,0.0340,0.04,0.67;1:-0.07,-0.11,-0.15,-0.23,4/6,7932,-0.60,0.41,-7.82,212.1,0.6062,NA,-0.08
+V01 = 2:0.16,0.14,0.11,0.06,4/6,6853,-0.41,0.43,-3.94,95.5,0.3128,0.04,0.16
+W00 = H032EQ+:0.387,3000,0.60,1,4;H033EQ+:0.206,3000,0.80,1,4
+err 
+--- LOG ---
+Algorithm Id:(e24dae7259151ce6fdf1f8eee625dd0d) completed in 1123.79 seconds at 43k data points per second. Processing total of 48,398,976 data points.
+### SWING F004V_p1 | project 40156751 backtest 41c241211e0b9e42a41092d9cfce1fc0 | VALID | collected 2026-11-29 09:43 UTC
+M batch = F004V_p1 SWE-1.1 VALIDATE cand 4 grid 13 sha 557a31342fcc expect 557a31342fcc
+M time = total 1055.0s prefill 2733 completed 2568
+M u EQ = stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+V00 = 0:-0.00,-0.04,-0.08,-0.16,2/6,2988,-0.07,0.40,0.02,65.7,0.5002,NA,-0.01;1:0.09,0.05,0.02,-0.06,3/6,2990,0.02,0.47,0.37,68.3,0.3918,0.10,0.08
+V01 = 2:0.10,0.05,0.00,-0.09,5/6,5433,-0.01,0.24,-0.48,57.1,0.3938,0.07,0.09;3:0.29,0.25,0.21,0.13,4/6,13419,-0.29,0.55,-1.62,35.0,0.1914,0.03,0.28
+W00 = H009EQ+:0.761,3000,0.30,4,9;H033EQ+:0.206,3000,0.80,1,4
+err 
+--- LOG ---
+Algorithm Id:(41c241211e0b9e42a41092d9cfce1fc0) completed in 1054.85 seconds at 46k data points per second. Processing total of 48,398,976 data points.

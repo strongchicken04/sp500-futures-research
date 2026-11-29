@@ -1,11 +1,11 @@
 SWING PROGRAM SUMMARY (registry IDs)
 
 Experiment registry: 12985 unique experiment ids; latest status: COMPLETED 12985
-Screened configurations with metrics: 12985; gate-S pass 701
+Screened configurations with metrics: 12985; gate-S pass 713
 
-By family (configs / gate-S pass): A trend 462/60; A-M overlay 9736/472; B mean reversion 450/17; C breakout 234/18; D failed breakout 177/6; E momentum 157/23; F volatility 185/31; G volume 192/8; H price action 245/9; I multi-timeframe 129/22; J session 105/8; K cross-asset 82/2; L regime 56/2; M novel 775/23
-By universe: CRY 1874/398; EQ 116/8; ETF 4279/213; FUT 4236/20; FX 2386/55; M15 32/0; PERP 62/7
-By direction: long 7488/675; short 5497/26
+By family (configs / gate-S pass): A trend 462/60; A-M overlay 9736/472; B mean reversion 450/24; C breakout 234/23; D failed breakout 177/6; E momentum 157/23; F volatility 185/31; G volume 192/8; H price action 245/9; I multi-timeframe 129/22; J session 105/8; K cross-asset 82/2; L regime 56/2; M novel 775/23
+By universe: CRY 1874/398; EQ 116/20; ETF 4279/213; FUT 4236/20; FX 2386/55; M15 32/0; PERP 62/7
+By direction: long 7488/687; short 5497/26
 By timeframe: 15m->daily 32; daily 12767; hourly->daily 105; weekly+daily 81
 Registry hypotheses with executed configurations: 74 of 75 registered
 
@@ -31,9 +31,23 @@ gate V pass: 0; class 4: 0; class 3: 11; class 2: 10
 
 
 validation_F003.txt:
-VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.001000
+VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
 runs: F003V_p1: OK | F003V_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231 | total 455.4s prefill 2733 | stocks seen 2733 usable 2451 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 1.1
 NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
 gate V pass: 0; class 4: 0; class 3: 2; class 2: 1
+
+
+validation_F003R2.txt:
+VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
+runs: F003R2V_p1: OK | F003R2V_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231 | total 1123.9s prefill 2733 completed 2568 | stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 2; class 2: 1
+
+
+validation_F004.txt:
+VALIDATION F004: 4 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
+runs: F004V_p1: OK | F004V_p1 SWE-1.1 VALIDATE cand 4 grid 13 sha 557a31342fcc expect 557a31342fcc | total 1055.0s prefill 2733 completed 2568 | stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 1; class 2: 3
 
 

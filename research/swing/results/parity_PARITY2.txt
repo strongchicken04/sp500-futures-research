@@ -1,0 +1,9 @@
+PARITY PARITY2: QC header PARITY2 | project 40156751 backtest 8995269346f4d9b0f7299e3bcb93a1dc | VALID | collected 2026-11-29 08:44 UTC
+QC  PARITY n 150 cfgsha 0e4bd7d5c1ec datasha bed83bde8a91 chunks 27 | python 3.11.14 numpy 1.26.4 pandas 2.3.3
+LOC PARITY n 150 cfgsha 0e4bd7d5c1ec datasha bed83bde8a91 | python 3.11.18 numpy 2.4.6 pandas 3.1.1
+records compared 150 (local 150, QC 150): identical 150, different 0
+stream checksum cfg 0 (H001): QC ['1.504041644725e-01', '7.610056476082e-03', '7.856998102919e-02'] | local ['1.504041644725e-01', '7.610056476082e-03', '7.856998102919e-02'] | max rel diff 0.00e+00
+stream checksum cfg 30 (H011): QC ['2.750414212078e-02', '1.750598911701e-03', '1.024460503492e-01'] | local ['2.750414212078e-02', '1.750598911701e-03', '1.024460503492e-01'] | max rel diff 0.00e+00
+stream checksum cfg 60 (H021): QC ['4.773731325228e-02', '1.071385910781e-03', '3.077164577674e-02'] | local ['4.773731325228e-02', '1.071385910781e-03', '3.077164577674e-02'] | max rel diff 0.00e+00
+stream checksum cfg 90 (H032): QC ['4.109855892460e-02', '1.710807985174e-03', '3.542389770290e-02'] | local ['4.109855892460e-02', '1.710807985174e-03', '3.542389770290e-02'] | max rel diff 0.00e+00
+stream checksum cfg 120 (H045): QC ['-2.284436605012e-03', '1.973487859199e-03', '7.165446712309e-02'] | local ['-2.284436605012e-03', '1.973487859199e-03', '7.165446712309e-02'] | max rel diff 0.00e+00

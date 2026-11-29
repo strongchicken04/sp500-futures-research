@@ -14,7 +14,7 @@
 | H006 | trend persistence via higher-highs/higher-lows count | 105 | 2.10 | 7 | 1.31 | validation | 3 |
 | H007 | short-horizon overreaction reversal: RSI(2) extremes | 90 | 0.70 | 4 | -0.28 | validation | 2 |
 | H008 | Bollinger z-score reversion | 84 | 0.64 | 1 | -0.06 | validation | 2 |
-| H009 | cross-sectional short-term reversal (Lehmann) | 36 | 0.96 | 0 |  | screen | 1 |
+| H009 | cross-sectional short-term reversal (Lehmann) | 36 | 0.69 | 7 | 0.10 | validation | 2 |
 | H010 | stretch from moving average with trend filter | 90 | 1.03 | 12 | 0.11 | validation | 3 |
 | H011 | consecutive down (up) closes exhaustion | 30 | 0.47 | 0 |  | screen | 1 |
 | H012 | internal bar strength (IBS) reversion | 36 | 0.48 | 0 |  | screen | 1 |
@@ -22,7 +22,7 @@
 | H014 | Donchian channel breakout | 42 | 1.99 | 1 | 0.33 | validation | 3 |
 | H015 | volatility compression then expansion | 56 | 1.38 | 0 |  | screen | 1 |
 | H016 | narrow-range (NR7/inside) day breakout | 40 | 1.80 | 8 | 0.53 | validation | 2 |
-| H017 | 52-week-high proximity / new-high continuation | 54 | 0.97 | 7 | 0.19 | validation | 2 |
+| H017 | 52-week-high proximity / new-high continuation | 54 | 0.75 | 12 | 0.19 | validation | 2 |
 | H018 | Keltner (ATR) channel breakout | 42 | 2.05 | 2 | 0.52 | validation | 3 |
 | H019 | failed n-day high: new high then close back inside -> revers | 63 | 0.50 | 0 |  | screen | 1 |
 | H020 | liquidity-sweep proxy below prior low and reclaim | 56 | 2.35 | 6 | 0.55 | validation | 2 |
@@ -37,9 +37,9 @@
 | H029 | range-expansion day continuation | 84 | 1.55 | 13 | 0.85 | validation | 3 |
 | H030 | high-VIX regime equity reversion | 12 | 0.58 | 0 |  | screen | 1 |
 | H031 | volatility mean reversion: VIX spike fade via equity long | 9 | 0.43 | 0 |  | screen | 1 |
-| H032 | abnormal volume with directional close -> continuation | 56 | 0.60 | 0 |  | screen | 1 |
-| H033 | volume dry-up pullback in uptrend | 28 | 1.49 | 6 | 1.48 | validation | 3 |
-| H034 | price-volume divergence (new high on falling volume) -> fade | 24 | 0.94 | 2 | 0.46 | validation | 3 |
+| H032 | abnormal volume with directional close -> continuation | 56 | 0.54 | 0 |  | screen | 1 |
+| H033 | volume dry-up pullback in uptrend | 28 | 0.77 | 6 | 1.48 | validation | 3 |
+| H034 | price-volume divergence (new high on falling volume) -> fade | 24 | 0.55 | 2 | 0.46 | validation | 3 |
 | H035 | volume-confirmed breakout vs unconfirmed | 84 | 1.80 | 0 |  | screen | 1 |
 | H036 | bullish/bearish engulfing at n-day extreme | 56 | 0.58 | 0 |  | screen | 1 |
 | H037 | inside/outside bar sequence breakout | 21 | 0.74 | 0 |  | screen | 1 |

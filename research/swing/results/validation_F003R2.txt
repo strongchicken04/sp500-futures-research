@@ -1,0 +1,10 @@
+Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
+VALIDATION F003: 3 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
+runs: F003R2V_p1: OK | F003R2V_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231 | total 1123.9s prefill 2733 completed 2568 | stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 2; class 2: 1
+
+reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p  PSR0   DSR   PBO  mxsh   exb cls failed
+H033        EQ   +1 v=0.6;H=10                    1.49   0.70   0.52   0.35   5/6  7683  0.45  0.0340  0.96  0.00  0.39  0.04  0.67 3   DSR>=0.95;PBO<=0.30
+H034        EQ   +1 n=55;H=10                     0.91   0.16   0.11   0.06   4/6  6853 -0.41  0.3128  0.65  0.00  0.21  0.04  0.16 3   SV>=0.40;DSR>=0.95
+H034        EQ   +1 n=55;H=5                      0.94  -0.07  -0.15  -0.23   4/6  7932 -0.60  0.6062  0.43  0.00  0.21   nan -0.08 2   SV>=0.40;SV2x>0;DSR>=0.95;maxshare<=0.5;ex-best>0

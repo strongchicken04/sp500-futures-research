@@ -56,3 +56,27 @@ M time = total 574.8s prefill 2968 stocks 2968 usable 2668
 err 
 --- LOG ---
 Algorithm Id:(02809c642fccdd956cbbacafa7d332c9) completed in 574.72 seconds at 81k data points per second. Processing total of 46,626,963 data points.
+### SWING HOLDEQ2 | project 40156751 backtest 69770721941f8c25831fc6fc84710eb5 | VALID | collected 2026-11-29 08:43 UTC
+H DISC = rec 77,59,21089,69,9,30,78 (s,s2,n,py,ar,dd,a) | 2005-01-03..2017-12-29 days 3272 BH_S 0.56
+H HOLD = rec 51,33,3219,100,4,8,-32 (s,s2,n,py,ar,dd,a) | 2024-01-02..2026-08-27 days 666 BH_S 1.18
+H VAL = rec 70,53,7686,83,6,17,46 (s,s2,n,py,ar,dd,a) | 2018-01-02..2023-12-29 days 1509 BH_S 0.59
+M batch = HOLDEQ2 SWE-1.1 HOLDEQ cand 1 sha d25642439f9a expect d25642439f9a
+M time = total 1035.3s prefill 2968 completed 2810 stocks 2968 usable 2939
+err 
+--- LOG ---
+Algorithm Id:(69770721941f8c25831fc6fc84710eb5) completed in 1035.24 seconds at 55k data points per second. Processing total of 57,254,595 data points.
+### SWING HOLDEQ3 | project 40156751 backtest aa542af5c9342f3f2d01a3a23cd53998 | INVALID: no custom statistics (died or template) | collected 2026-11-29 09:55 UTC
+err 
+--- LOG ---
+### SWING HOLDEQ3 | project 40156751 backtest aa542af5c9342f3f2d01a3a23cd53998 | INVALID: no custom statistics (died or template) | collected 2026-11-29 09:55 UTC
+err 
+--- LOG ---
+### SWING HOLDEQ3 | project 40156751 backtest aa542af5c9342f3f2d01a3a23cd53998 | VALID | collected 2026-11-29 10:03 UTC
+H DISC = rec 77,59,21084,69,9,30,78 (s,s2,n,py,ar,dd,a) | 2005-01-03..2017-12-29 days 3272 BH_S 0.56
+H HOLD = rec 50,32,3218,100,4,8,-34 (s,s2,n,py,ar,dd,a) | 2024-01-02..2026-08-27 days 666 BH_S 1.18
+H VAL = rec 70,52,7685,83,6,17,46 (s,s2,n,py,ar,dd,a) | 2018-01-02..2023-12-29 days 1509 BH_S 0.59
+M batch = HOLDEQ3 SWE-1.1 HOLDEQ cand 1 sha d25642439f9a expect d25642439f9a
+M time = total 1108.4s prefill 2968 completed 2810 stocks 2968 usable 2939
+err 
+--- LOG ---
+Algorithm Id:(aa542af5c9342f3f2d01a3a23cd53998) completed in 1108.28 seconds at 52k data points per second. Processing total of 57,254,595 data points.

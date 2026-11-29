@@ -1,0 +1,11 @@
+Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
+VALIDATION F004: 4 frozen candidates; N_eff (program, NEFF run) 3199, N_raw 12820; var(SR per period, DISC) 0.000989
+runs: F004V_p1: OK | F004V_p1 SWE-1.1 VALIDATE cand 4 grid 13 sha 557a31342fcc expect 557a31342fcc | total 1055.0s prefill 2733 completed 2568 | stocks seen 2733 usable 2717 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 1; class 2: 3
+
+reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p  PSR0   DSR   PBO  mxsh   exb cls failed
+H034        EQ   +1 n=20;H=10                     0.56   0.29   0.21   0.13   4/6 13419 -0.29  0.1914  0.76  0.00  0.21  0.03  0.28 3   SV>=0.40;DSR>=0.95
+H009        EQ   +1 k=1;H=3                       0.66   0.10   0.00  -0.09   5/6  5433 -0.01  0.3938  0.60  0.00  0.76  0.07  0.09 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30
+H009        EQ   +1 k=1;H=5                       0.68   0.09   0.02  -0.06   3/6  2990  0.02  0.3918  0.59  0.00  0.76  0.10  0.08 2   SV>=0.40;DSR>=0.95;PBO<=0.30;years>=4/6
+H009        EQ   +1 k=5;H=5                       0.69  -0.00  -0.08  -0.16   2/6  2988 -0.07  0.5002  0.50  0.00  0.76   nan -0.01 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30;years>=4/6;maxshare<=0.5;ex-best>0

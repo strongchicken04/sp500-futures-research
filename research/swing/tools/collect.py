@@ -7,7 +7,8 @@ from deploy_long import call
 label, pid, bid = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 for _ in range(400):
     bt = call("backtests/read", {"projectId": pid, "backtestId": bid}).get("backtest", {})
-    if bt.get("completed"):
+    # QC can flag 'completed' before the status and runtime statistics are final: wait for the status as well
+    if bt.get("completed") and str(bt.get("status", "")).startswith(("Completed", "Runtime Error", "Error")):
         break
     time.sleep(30)
 time.sleep(5)
