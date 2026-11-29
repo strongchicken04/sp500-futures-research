@@ -137,7 +137,8 @@ class SwingReconEq(QCAlgorithm):
                 member = k in self.members
                 if len(a["c"]) < 300 or (not member and held == 0):
                     continue
-                tgt, px = self._decide(k, a)             # membership gates entries; exits follow the engine                self.online[(k, dt)] = tgt
+                tgt, px = self._decide(k, a)             # membership gates entries; exits follow the engine
+                self.online[(k, dt)] = tgt
                 if tgt == 0 and held != 0:
                     self.market_on_open_order(sym, -held); self.orders += 1
                 elif tgt != 0 and held == 0:

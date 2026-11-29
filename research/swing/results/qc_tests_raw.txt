@@ -294,3 +294,11 @@ R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 16650 ins
 err 
 --- LOG ---
 Algorithm Id:(31ad6471116c70738bcd30fae3d956d0) completed in 106.13 seconds at 1k data points per second. Processing total of 89,836 data points.
+### SWING RECEQ1 | project 40156751 backtest 2a4f712653365398868a8c7c741e008e | VALID | collected 2026-11-29 06:48 UTC
+Q seg = 0,0.0000000000e+00,0.0000000000e+00,0.0000000000e+00,0.0000000000e+00,0.0000000000e+00
+R label = RECEQ1 EQ {"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10} 2018-01-01..2019-12-31
+R online = online(trailing 600)-vs-offline mismatches 0 of 0 stock-days | orders 4913 | fees/base 1.689 | stocks 0
+R seg = Sharpe LEAN NA engine NA | sum LEAN 0.000 engine 0.000 | corr NA | days 0
+err 
+--- LOG ---
+Algorithm Id:(2a4f712653365398868a8c7c741e008e) completed in 806.61 seconds at 6k data points per second. Processing total of 4,706,099 data points.
