@@ -2581,3 +2581,12 @@ Z04 = -35,-36,108,11,-38,990,-37;42,40,437,53,34,283,43;-37,-40,378,21,-16,458,-
 err 
 --- LOG ---
 Algorithm Id:(1defa2ddd3b8a929d8fb3cf2ad7de621) completed in 25.52 seconds at 8k data points per second. Processing total of 212,791 data points.
+### SWING B022_p1 | project 40156751 backtest be6f48c43f1a34f1496862098773c6c9 | VALID | collected 2026-11-29 12:47 UTC
+M batch = B022_p1 SWE-1.2 SCREEN cfg 13311:13317 n 6 sha a78d6612553c expect a78d6612553c chunks 1 recs 6
+M time = total 17.9s load 13.3 conv end wkend(end)=0 wkend(start)=0 hb_n: 449127
+M u FX = n_inst 9 K 6 4.5s | DISC 2010-01-03..2017-12-31 days 2499 ann 312.7 BH_S -0.07 | lookahead tests 2 violations 0 untestable 0
+Z00 = -384,-664,29146,0,-223,1793,-386;-181,-460,29146,0,-105,848,-181;-305,-530,14571,0,-109,887,-356;-151,-378,14571,0,-54,441,-170;-318,-547,14575,0,-114,918,-339;-142,-369,14575,0,-51,411,-156
+err 
+--- LOG ---
+QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
+Algorithm Id:(be6f48c43f1a34f1496862098773c6c9) completed in 17.67 seconds at 28k data points per second. Processing total of 498,586 data points.

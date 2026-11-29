@@ -1,13 +1,13 @@
 SWING PROGRAM SUMMARY (registry IDs)
 
-Experiment registry: 13311 unique experiment ids; latest status: COMPLETED 13311
-Screened configurations with metrics: 13311; gate-S pass 720
+Experiment registry: 13317 unique experiment ids; latest status: COMPLETED 13317
+Screened configurations with metrics: 13317; gate-S pass 720
 
-By family (configs / gate-S pass): A trend 572/63; A-M overlay 9736/472; B mean reversion 486/24; C breakout 236/23; D failed breakout 177/6; E momentum 237/23; F volatility 221/35; G volume 192/8; H price action 245/9; I multi-timeframe 129/22; J session 105/8; K cross-asset 90/2; L regime 56/2; M novel 775/23; N low risk 24/0; N seasonality 18/0; O value 8/0; P quality 4/0
-By universe: CRY 1874/398; EQ 186/20; ETF 4357/215; FUT 4296/22; FX 2406/55; M15 32/0; PERP 160/10
-By direction: long 7745/694; short 5566/26
-By timeframe: 15m->daily 32; daily 13093; hourly->daily 105; weekly+daily 81
-Registry hypotheses with executed configurations: 87 of 89 registered
+By family (configs / gate-S pass): A trend 572/63; A-M overlay 9736/472; B mean reversion 486/24; C breakout 236/23; D failed breakout 177/6; E momentum 237/23; F volatility 221/35; G volume 192/8; H price action 245/9; I multi-timeframe 129/22; J session 111/8; K cross-asset 90/2; L regime 56/2; M novel 775/23; N low risk 24/0; N seasonality 18/0; O value 8/0; P quality 4/0
+By universe: CRY 1874/398; EQ 186/20; ETF 4357/215; FUT 4296/22; FX 2412/55; M15 32/0; PERP 160/10
+By direction: long 7748/694; short 5569/26
+By timeframe: 15m->daily 32; daily 13093; hourly->daily 111; weekly+daily 81
+Registry hypotheses with executed configurations: 88 of 90 registered
 
 validation_F001.txt:
 VALIDATION F001: 72 frozen candidates; N_eff (program, NEFF run) 935, N_raw 2493; var(SR per period, DISC) 0.000987

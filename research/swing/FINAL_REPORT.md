@@ -348,3 +348,16 @@ All runs in QC project 40156751. Detailed files:
 **Totals**
 - 13,311 configurations; 89 registered hypotheses (H052 and H088 blocked); 31 mechanisms.
 - 110 validated candidates; **0 pass gate V**.
+
+## Addendum A8 (2026-11-29): FX trading-session seasonality (H090, hourly)
+- **Mechanism.** M32, after Breedon–Ranaldo 2013: short a pair while its base currency's home session is open, long
+  while the quote currency's is open.
+- **Setup.** Fixed UTC windows; OANDA hourly bars 2010–2017; B022, 6 configurations.
+- **Result: 0/6.**
+  - Hypothesised sign: DISC net Sharpe −3.05 … −3.84.
+  - Mirror control: −1.42 … −1.81.
+  - With equal costs, the gross effect of the hypothesised sign is negative: (net₊ − net₋)/2 < 0. The published
+    pattern did not hold in 2010–2017 on these data.
+  - 2–4 transactions per day make every variant strongly negative after costs.
+- **Totals.** 13,317 configurations; 90 registered hypotheses (2 blocked); 32 mechanisms; 110 validated; **0 pass
+  gate V**.
