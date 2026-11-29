@@ -317,3 +317,15 @@ Y21 = #
 err 
 --- LOG ---
 Algorithm Id:(b77646b02676d5b9e9ab581661c730d5) completed in 5.94 seconds at 12k data points per second. Processing total of 70,871 data points.
+### SWING YRS3 | project 40156751 backtest 7d4aca0b0e1343e2d365a0e4722b6f2a | VALID | collected 2026-11-29 11:52 UTC
+M batch = YRS3 SWE-1.2 YRS n 30 detail 0 sha 957853a95b7c expect 957853a95b7c chunks 6
+Y00 = 0:215,100|6,6|6,6|6,6|5,5|5,5;1:-30,25|8,2|8,2|8,2|8,2|8,2;2:20,62|8,5|8,5|8,5|8,5|8,5;3:24,62|8,5|8,5|8,5|8,5|8,5;4:-41,38|8,3|8,3|1,0|8,3|8,3;5:-58,25|8,2|8,2|8,2|8,2|8,2
+Y01 = 6:-28,25|8,2|7,2|1,0|8,2|8,2;7:224,100|6,6|6,6|6,6|5,5|5,5;8:-27,50|8,4|8,4|8,4|8,4|8,4;9:-52,50|8,4|8,4|8,4|8,4|8,4;10:5,62|8,5|8,5|0,0|8,5|8,5;11:-63,25|8,2|8,2|8,2|8,2|8,2
+Y02 = 12:-106,12|8,1|8,1|8,1|8,1|8,1;13:-69,25|8,2|8,2|8,2|8,2|8,2;14:-63,38|8,3|8,3|8,3|8,3|8,3;15:24,75|8,6|8,6|8,6|8,6|8,6;16:1,38|8,3|8,3|8,3|8,3|8,3;17:13,75|8,6|8,6|7,5|8,6|8,6
+Y03 = 18:-18,38|8,3|8,3|6,2|8,3|8,3;19:42,75|8,6|7,6|2,2|8,6|8,6;20:-46,38|8,3|8,3|8,3|8,3|8,3;21:61,83|6,5|6,5|3,3|5,4|5,4;22:218,83|6,5|6,5|6,5|5,4|5,4;23:17,50|8,4|8,4|8,4|8,4|8,4
+Y04 = 24:34,75|8,6|8,6|8,6|8,6|8,6;25:-77,12|8,1|8,1|8,1|8,1|8,1;26:-2,50|8,4|8,4|6,3|8,4|8,4;27:28,38|8,3|8,3|8,3|8,3|8,3;28:-58,38|8,3|8,3|8,3|8,3|8,3;29:76,100|6,6|6,6|1,1|5,5|5,5
+Y05 = #
+err 
+--- LOG ---
+QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
+Algorithm Id:(7d4aca0b0e1343e2d365a0e4722b6f2a) completed in 57.41 seconds at 21k data points per second. Processing total of 1,226,762 data points.
