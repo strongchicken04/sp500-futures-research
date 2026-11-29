@@ -361,3 +361,15 @@ All runs in QC project 40156751. Detailed files:
   - 2–4 transactions per day make every variant strongly negative after costs.
 - **Totals.** 13,317 configurations; 90 registered hypotheses (2 blocked); 32 mechanisms; 110 validated; **0 pass
   gate V**.
+
+## Addendum A9 (2026-11-29): index-hedged time-series momentum (H091, hedged short side)
+- **Construction.** C01 on M01. Each instrument trades its own k-day trend sign. Every open position is hedged by an
+  equal-risk opposite position in the index instrument (SPY / ES). B023, 16 configurations.
+- **Result: 0/16 pass gate S.**
+  - Best: FUT short-hedged (short trend, long ES), DISC net Sharpe 0.29 / 0.40 / 0.43 / 0.45 (k 20 / 60 / 120 / 250),
+    appraisal up to 0.45. Below the 0.50 threshold.
+  - The equal-risk hedge is not beta-neutral, so part of this is long-ES drift.
+  - FUT long-hedged: −0.25 … −0.44. ETF both sides: −0.04 … −0.26.
+- **Conclusion.** Hedging the market drift does not reveal a usable short-side trend edge in these universes.
+- **Totals.** 13,333 configurations; 91 registered hypotheses (2 blocked); 32 mechanisms plus constructions; 110
+  validated; **0 pass gate V**.

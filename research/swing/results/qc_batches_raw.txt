@@ -2590,3 +2590,14 @@ err
 --- LOG ---
 QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
 Algorithm Id:(be6f48c43f1a34f1496862098773c6c9) completed in 17.67 seconds at 28k data points per second. Processing total of 498,586 data points.
+### SWING B023_p1 | project 40156751 backtest 4920e0a19805e5ccc4737bced9ade87e | VALID | collected 2026-11-29 12:53 UTC
+M batch = B023_p1 SWE-1.2 SCREEN cfg 13317:13333 n 16 sha ac2bd6f8f3f6 expect ac2bd6f8f3f6 chunks 3 recs 16
+M time = total 20.2s load 17.0 conv end wkend(end)=0 wkend(start)=0 
+M u ETF = n_inst 25 K 8 2.0s | DISC 1999-01-04..2017-12-29 days 4780 ann 251.8 BH_S 0.6 | lookahead tests 2 violations 0 untestable 0
+M u FUT = n_inst 15 K 8 0.7s | DISC 1999-01-04..2017-12-29 days 4837 ann 254.8 BH_S 0.0 | lookahead tests 2 violations 0 untestable 0
+Z00 = -17,-41,4563,47,-10,521,11;-21,-49,4575,26,-9,326,-21;-26,-41,2513,53,-16,530,2;-20,-37,2518,42,-9,373,-12;-13,-27,1719,47,-8,520,15;-8,-21,1724,63,-4,316,5;-11,-22,947,53,-8,535,15
+Z01 = -4,-12,959,53,-2,269,11;-44,-52,1804,26,-29,733,-44;29,20,1787,47,17,187,29;-36,-41,967,32,-24,643,-36;40,35,967,58,26,176,41;-29,-33,691,37,-19,569,-29;43,38,683,58,28,194,44
+Z02 = -25,-29,389,37,-18,563,-25;45,41,380,63,28,199,45
+err 
+--- LOG ---
+Algorithm Id:(4920e0a19805e5ccc4737bced9ade87e) completed in 20.72 seconds at 10k data points per second. Processing total of 212,791 data points.
