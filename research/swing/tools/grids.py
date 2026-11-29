@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -255,6 +255,13 @@ def configs(hyps=None):
                     continue
                 for dr in (1, -1):
                     out.append({"h": h, "u": "PERP", "dir": dr, "ver": "H081", **pp})
+    # H082 futures carry: TS (dir +-1, q = 0) and market-neutral XS (dir +1, q in {0.2, 0.33})
+    if not hyps or "H082" in hyps:
+        for sm in (1, 20):
+            for dr in (1, -1):
+                out.append({"h": "H082", "u": "FUT", "dir": dr, "mode": "TS", "sm": sm, "q": 0})
+            for q in (0.2, 0.33):
+                out.append({"h": "H082", "u": "FUT", "dir": 1, "mode": "XS", "sm": sm, "q": q})
     return out
 
 

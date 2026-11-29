@@ -176,6 +176,8 @@ class SwingBatch(QCAlgorithm):
             self.data[u] = insts
             for x in insts:
                 self.aux[x["t"]] = (x["dates"], x["c"])
+        if any(c["h"] == "H082" for c in self.cfgs):
+            self._carry(ends["FUT"])
         if self.vix is not None:
             vf = self._frame(self.vix, ends["ETF"])
             if vf is not None:
@@ -185,6 +187,32 @@ class SwingBatch(QCAlgorithm):
                 self.aux["VIX"] = (vd[ok], vc[ok])
         self.meta["load_s"] = round(time.time() - self.t0, 1)
         self.loaded = True
+
+    def _carry(self, end):
+        """annualised log(front / second) from RAW continuous contracts (depth 0 and 1) -> aux 'CARRY:<t>' (H082)"""
+        months = {"ES": 3, "NQ": 3, "YM": 3, "RTY": 3, "ZN": 3, "ZB": 3, "6E": 3, "6J": 3, "GC": 2, "SI": 2, "HG": 2,
+                  "CL": 1, "NG": 1, "ZC": 2.4, "ZS": 1.7, "ZW": 2.4}
+        n_ok = 0
+        for t, s in self.syms["FUT"]:
+            try:
+                ser = []
+                for depth in (0, 1):
+                    df = self.history(s, datetime(1998, 1, 1), end, Resolution.DAILY, data_mapping_mode=DataMappingMode.OPEN_INTEREST,
+                                      data_normalization_mode=DataNormalizationMode.RAW, contract_depth_offset=depth)
+                    df = df.reset_index()
+                    tcol = "time" if "time" in df.columns else df.columns[1]
+                    df = df.sort_values(tcol).drop_duplicates(tcol, keep="last")
+                    ser.append(pd.Series(df["close"].values.astype(float), index=self._dates(df[tcol], self.shift)))
+                j = pd.concat(ser, axis=1, join="inner").dropna()
+                j = j[(j.iloc[:, 0] > 0) & (j.iloc[:, 1] > 0)]
+                if len(j) < 300:
+                    continue
+                car = np.log(j.iloc[:, 0].values / j.iloc[:, 1].values) * 12.0 / months.get(t, 3)
+                self.aux["CARRY:" + t] = (j.index.values.astype("datetime64[D]"), car)
+                n_ok += 1
+            except Exception as e:
+                self.err.append(f"carry {t} {type(e).__name__}:{str(e)[:40]}")
+        self.meta["carry_n"] = n_ok
 
     def _m15(self, s, start, end):
         """15-minute regular-session bars from QC minute history, loaded quarter by quarter (aggregates only leave QC)"""
@@ -438,7 +466,7 @@ class SwingBatch(QCAlgorithm):
             S(f"Z{i:02d}", ch)
         S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)} recs {len(recs)}")
         S("M time", (f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')} " +
-                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("fund", "hb_n", "m15_n"))))[:200])
+                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("fund", "hb_n", "m15_n", "carry_n"))))[:200])
         for k, v in self.meta.items():
             if k.startswith("u "):
                 S("M " + k, v[:200])

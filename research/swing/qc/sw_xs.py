@@ -374,7 +374,24 @@ def x080(P, p):          # combined long/short time-series momentum (both sides 
     return out
 
 
-XS = {"H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def x082(P, p):          # futures carry (roll yield) from RAW front / second contracts, aux "CARRY:<t>"
+    car = np.full(P["C"].shape, np.nan)
+    for j, t in enumerate(P["names"]):
+        a = P["aux"].get("CARRY:" + t)
+        if a is None:
+            continue
+        v = pd.Series(a[1]).rolling(p["sm"], min_periods=p["sm"]).mean().values if p["sm"] > 1 else a[1]
+        car[:, j] = on_union(P, a[0], v)
+    A = avail(P)
+    car[~A] = np.nan
+    if p["mode"] == "TS":
+        S = np.where(np.isfinite(car) & ((car > 0) if p["dir"] > 0 else (car < 0)), float(p["dir"]), 0.0)
+        return {t: {"S": to_inst(P, t, S[:, j])} for j, t in enumerate(P["names"]) if ("CARRY:" + t) in P["aux"]}
+    S = xs_ls(car, _nq(P, p["q"]), A & np.isfinite(car))
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+XS = {"H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 
