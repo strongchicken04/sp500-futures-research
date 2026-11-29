@@ -106,7 +106,7 @@ class SwingBatch(QCAlgorithm):
         if "PERP" in self.load_set:
             for t in PERP:
                 self.syms["PERP"].append((t, self.add_crypto_future(t, Resolution.DAILY, Market.BINANCE).symbol))
-        self.vix = self.add_index("VIX", Resolution.DAILY).symbol if "ETF" in self.need else None
+        self.vix = self.add_index("VIX", Resolution.DAILY).symbol if ("ETF" in self.need or any(c["h"] == "H089" for c in self.cfgs)) else None
         self.data = {}
         self.aux = {}
         self.queue = list(self.need) if MODE not in ("SELECT", "PORTFOLIO") else []

@@ -520,7 +520,26 @@ def x087(P, p):          # market-neutral value + 12-1 momentum (mean percentile
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "M")))
 
 
-XS = {"H085": x085, "H086": x086, "H087": x087, "H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def x089(P, p):          # variance-risk-premium timing on equity index instruments (VIX^2 minus 21-day realised variance)
+    vx = _vix(P)
+    idx = "SPY" if "SPY" in P["names"] else ("ES" if "ES" in P["names"] else None)
+    if vx is None or idx is None:
+        return {}
+    x = P["insts"][idx]
+    r = ret(x["c"])
+    rv = 252.0 * pd.Series(r * r).rolling(21, min_periods=21).mean().values
+    d, v = vx
+    vrp = on_union(P, d, (np.asarray(v, dtype=float) / 100.0) ** 2) - on_union(P, x["dates"], rv)
+    rk = pctrank(vrp, 750)
+    cond = (rk > p["p"]) if p["dir"] > 0 else (rk < 1.0 - p["p"])
+    cond = np.where(np.isfinite(rk), cond, False)
+    out = {}
+    for t in [t for t in IDX_ETF + ["ES", "NQ", "YM", "RTY"] if t in P["names"]]:
+        out[t] = {"E": b(to_inst(P, t, cond.astype(float)) > 0.5), "X": np.zeros(len(P["insts"][t]["c"]), dtype=bool), "H": p["H"]}
+    return out
+
+
+XS = {"H089": x089, "H085": x085, "H086": x086, "H087": x087, "H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

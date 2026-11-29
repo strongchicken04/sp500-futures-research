@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"H085", "H086", "H087", "H083", "H084", "H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"H089", "H085", "H086", "H087", "H083", "H084", "H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -285,6 +285,13 @@ def configs(hyps=None):
                 if me:
                     c["measure"] = me
                 out.append(c)
+    # H089 variance-risk-premium timing (index ETFs / equity index futures), long and short separately
+    if not hyps or "H089" in hyps:
+        for u in ("ETF", "FUT"):
+            for pp in (0.5, 0.7, 0.8):
+                for H in (5, 20, 60):
+                    for dr in (1, -1):
+                        out.append({"h": "H089", "u": u, "dir": dr, "p": pp, "H": H})
     return out
 
 
