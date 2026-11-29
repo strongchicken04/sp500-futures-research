@@ -61,7 +61,7 @@ PYA = {}                                   # AP-1c: active-year ratio from QC re
 for fn in sorted((ROOT / "results").glob("pya_*.csv")):
     for q in csv.DictReader(open(fn)):
         if q["reproduced"] == "1":
-            PYA[q["id"]] = float(q["pya"])
+            PYA[q["id"]] = (float(q["pya"]), float(q["s"]), float(q["py"]))   # valid only for the engine state it reproduced
 out = []
 for (h, u, dr), rs in groups.items():
     keys = list(grid_of(h, u))
@@ -70,7 +70,9 @@ for (h, u, dr), rs in groups.items():
         nb = [q["s"] for q, pp in zip(rs, pos) if pp != p and all(abs(a - b) <= 1 for a, b in zip(p, pp))]
         r["plateau"] = float(np.nanmedian(nb)) if nb else np.nan
         r["n_nb"] = len(nb)
-        r["ap1c"] = int(not r["py"] >= 0.55 and PYA.get(r["id"], 0) >= 0.55)      # AP-1c tag (audit pending)
+        pq = PYA.get(r["id"])
+        same = pq is not None and abs(pq[1] - r["s"]) < 1e-9 and abs(pq[2] - r["py"]) < 1e-9
+        r["ap1c"] = int(not r["py"] >= 0.55 and same and pq[0] >= 0.55)      # AP-1c tag (audit pending; same engine state only)
         crit = {"S>=0.5": r["s"] >= 0.5, "trades>=100": r["n"] >= 100, "years>=55%": r["py"] >= 0.55,
                 "S2x>0": r["s2"] > 0, "plateau>=0.3": (r["plateau"] >= 0.3) if nb else False,
                 "appraisal>=0.3": r["a"] >= 0.3}
