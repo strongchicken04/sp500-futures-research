@@ -1,7 +1,7 @@
 # Brain state
 
 heartbeat: 2026-11-04 (night shifts PAUSED by the owner 2026-11-04: trigger trig_01B4r87kDhBbXX4qsUwAEPse disabled; resume when the owner answers)
-last shift: 2026-11-28 (extreme-upside Stage 4.6 COMPLETE: decision B - H-next intraday confirmation NOT supported (net neutral -3.13% [-4.21,-2.12], adverse first 60%); long-side extreme-upside line recommended closed; report research/extreme_upside/stage46/results.md; trigger still paused)
+last shift: 2026-11-28/29 (P47 portfolio-allocation experiment ABANDONED by the owner; NEW: SWING multi-asset swing research program (Master Research Directive v2.0) in research/swing/: Phase 1 audit done, 60 hypotheses pre-registered, engine SWE-1.0 built, batch B001 running in QC project 40156751; trigger still paused)
 
 ## Queue (top = next). Move finished items to registry.md.
 Night 2026-10-28/29 (report brain/reports/2026-10-29.md):
