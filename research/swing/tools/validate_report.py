@@ -94,6 +94,8 @@ def main():
             for rec in st1[k].split(";"):
                 key, v = rec.rsplit(":", 1); a, b_ = v.split("/"); neff[key] = (int(a), int(b_))
     N_eff = sum(v[0] for v in neff.values()); N_raw = sum(v[1] for v in neff.values())
+    extra = int(sys.argv[3]) if len(sys.argv) > 3 else 0      # configurations screened after the NEFF run, added at raw count
+    N_eff += extra; N_raw += extra
     uni_all = " | ".join(v for k, v in st.items() if k.startswith("M u"))
     # variance of per-period DISC Sharpe across all screened configurations
     scr = [r for r in csv.DictReader(open(ROOT / "results" / "screen_DISC.csv")) if r["s"] not in ("", "nan")]

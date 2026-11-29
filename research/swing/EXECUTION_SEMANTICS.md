@@ -63,3 +63,32 @@
 - **Promotion rule from now on.** Any candidate proposed for class ≥ 4 or for prospective tracking gets a
   per-candidate LEAN order-level backtest (`qc/sw_recon_main.py`) on its universe. The order-level result, not the
   vectorised one, is the number of record.
+
+## 6. Order-level LEAN backtests of the 6 PP-1 finalists (`results/reconciliation_finalists.txt`)
+**Method**
+- Each finalist was traded on its full universe with real LEAN orders, 2003–2026 for ETFs and 2016–2026 for crypto.
+- Signals were recomputed online each day from the trailing 900 bars.
+- Runs over the free-tier cap of 10,000 orders per backtest were split into segments and combined exactly from
+  sufficient statistics.
+- Holdout was already used by PP-1, so this is execution confirmation, not a new test.
+
+| Finalist | DISC Sharpe LEAN / engine | VAL LEAN / engine | HOLD LEAN / engine | Correlation (min over windows) | Online-vs-offline mismatches |
+|---|---|---|---|---|---|
+| H024 CRY momentum | 2.13 / 2.28 | 1.06 / 0.96 | 0.75 / 0.68 | 0.978 | 0 / 8,927 |
+| H064 CRY close-location persistence | 1.75 / 1.85 | 0.91 / 0.93 | 0.60 / 0.57 | 0.931 | 0 / 8,927 |
+| H029 CRY range-expansion continuation | 1.29 / 1.32 | 0.74 / 0.72 | −0.08 / −0.07 | 0.973 | 0 / 8,927 |
+| H041 ETF weekly trend + RSI2 pullback | 0.87 / 0.89 | 0.11 / 0.13 | 1.66 / 1.67 | 0.994 | 0 / 141,126 |
+| H028 ETF volatility-managed TSMOM (8 segments; 5 % rebalance band in LEAN) | 0.98 / 0.99 | 0.49 / 0.49 | 1.36 / 1.32 | 0.997 | 0 / 141,126 |
+| H046 ETF turn-of-month (3 segments) | 0.42 / 0.44 | 0.49 / 0.48 | 0.09 / 0.07 | 0.997 | 0 / 141,126 |
+
+**Conclusion.** For the finalists, the vectorised in-QC engine and LEAN order-level execution agree within about 0.1
+Sharpe in every window. The PP-1 conclusions (class 3; holdout mostly beta) do not change.
+
+## 7. Operational incidents (disclosed)
+- **Module upload lists** were hard-coded. When the engine gained a new module (`sw_m15`), two runs (RECF4 and B012
+  attempt 1) failed at import. They are INVALID, produced no metrics and were re-run. All runners now upload every
+  `qc/sw_*.py` module (glob).
+- **QC free-tier cap of 10,000 orders per backtest.** RECF5 (whole period) hit it and LEAN stopped it in 2021. The
+  collector had marked the run VALID, so it now flags order-cap stops. The case was re-run in 3 segments.
+- **Interpretation of `history()`:** it returns nothing after the algorithm's current time (see the holdout re-run
+  note in `registry/portfolio_protocol.md`).

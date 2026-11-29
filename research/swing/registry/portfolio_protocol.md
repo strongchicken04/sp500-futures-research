@@ -57,3 +57,15 @@ The finalist list and its hash are written to `registry/frozen/FINAL.json` and c
   - a TAIL window (2026-07-02 .. 2026-08-27) that the first run never saw.
 - **Reporting.** Both runs are reported. The gate-H decision uses the full intended window (FINAL_PORT2 HOLD). No
   specification, finalist or weight changes.
+
+## PP-1b: one-shot holdout for F003 candidate 0 (written 2026-11-29 before any EQ holdout data was loaded)
+- **Candidate.** Registry H033 (code H032) on U-EQ: `{"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10}`, frozen in
+  F003 (commit 93454f9). Validation: Sharpe 1.48, 6/6 years, appraisal 1.06, PBO 0.21; fails only DSR (0.18).
+- **Status of the data.** No SWING EQ run has ever loaded 2024-01-01 .. 2026-08-27. However, the period was seen for
+  the ETF / crypto finalists (PP-1), and US equities are partially contaminated (D-2). The result is therefore
+  labelled **"historical replication", not a clean holdout**.
+- **Rule (AP-1 gate H).** HOLD net Sharpe > 0 at base costs; also reported at 2× costs, with the appraisal ratio vs the
+  EQ equal-risk buy-and-hold. Because the candidate failed gate V, its class stays 3 whatever the outcome. The result
+  is informational, and **no change is permitted after the run**.
+- **Engine.** `qc/sw_eq_main.py`, MODE "HOLDEQ": the universe is collected 2005-01-01 .. 2026-08-27; metrics are
+  reported per window (DISC, VAL, HOLD).

@@ -28,10 +28,17 @@ class SwingEq(QCAlgorithm):
 
     def initialize(self):
         self.set_start_date(2005, 1, 1)
-        self.set_end_date(2017, 12, 31) if MODE == "SCREEN" else self.set_end_date(2023, 12, 31)   # holdout never loaded
+        if MODE == "HOLDEQ":
+            self.set_end_date(2026, 8, 27)            # PP-1b one-shot holdout (pre-registered)
+        elif MODE == "SCREEN":
+            self.set_end_date(2017, 12, 31)
+        else:
+            self.set_end_date(2023, 12, 31)           # holdout never loaded
         self.set_cash(100000)
         self.t0 = time.time()
-        if MODE == "VALIDATE":
+        if MODE == "HOLDEQ":
+            self.cfgs = list(FROZEN)
+        elif MODE == "VALIDATE":
             keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
             self.cfgs = [c for c in configs() if (c["h"], c["u"], c["dir"]) in keys]
             self.cand = [self.cfgs.index(c) for c in FROZEN]
@@ -91,6 +98,22 @@ class SwingEq(QCAlgorithm):
             if k in self.data:
                 self._add(k, pd.Timestamp(bar.end_time), bar.open, bar.high, bar.low, bar.close, bar.volume)
 
+    def _holdeq(self, S, insts):
+        win = {"DISC": (np.datetime64("2005-01-01"), np.datetime64("2017-12-31")), "VAL": (np.datetime64("2018-01-01"), np.datetime64("2023-12-31")),
+               "HOLD": (np.datetime64("2024-01-01"), np.datetime64("2026-08-31"))}
+        res, info, _ = run_universe(insts, self.cfgs, win)
+        for wn in ("DISC", "VAL", "HOLD"):
+            m = res.get(wn)
+            if m is None:
+                continue
+            w = info[wn]
+            S(f"H {wn}", f"rec {encode_txt(m, 0)} (s,s2,n,py,ar,dd,a) | {w[0]}..{w[1]} days {w[2]} BH_S {w[5]}")
+        sha = hashlib.sha1(json.dumps(FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        S("M batch", f"{BATCH} {ENGINE} HOLDEQ cand {len(FROZEN)} sha {sha} expect {CFG_SHA}")
+        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n} stocks {len(self.data)} usable {len(insts)}")
+        if self.err:
+            S("ERR", " ; ".join(self.err)[:200])
+
     def _validate(self, S, insts):
         from sw_run import run_validate
         groups = {}
@@ -124,7 +147,7 @@ class SwingEq(QCAlgorithm):
         try:
             t_load = round(time.time() - self.t0, 1)
             insts = []
-            end = np.datetime64("2017-12-31") if MODE == "SCREEN" else np.datetime64("2023-12-31")
+            end = np.datetime64("2017-12-31") if MODE == "SCREEN" else np.datetime64("2026-08-31") if MODE == "HOLDEQ" else np.datetime64("2023-12-31")
             for k, a in self.data.items():
                 if len(a["dates"]) < 300:
                     continue
@@ -141,6 +164,8 @@ class SwingEq(QCAlgorithm):
                 insts.append(d)
             if MODE == "VALIDATE":
                 return self._validate(S, insts)
+            if MODE == "HOLDEQ":
+                return self._holdeq(S, insts)
             res, info, _ = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)})
             recs = []
             for i in range(len(self.cfgs)):
