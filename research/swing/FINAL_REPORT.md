@@ -280,3 +280,51 @@ Nothing is trading-ready, and no class authorises live trading.
 **Totals**
 - 13,213 configurations; 80 of 81 registered hypotheses have executed configurations (H052 blocked).
 - 103 validated candidates; **0 pass gate V**.
+
+## Addendum A6 (2026-11-29): carry, low-risk, seasonality, fundamentals, a sizing defect and the AP-1c audit
+
+All runs in QC project 40156751. Detailed files:
+- `results/REPORT_H082_H084_AP1c.md` (interim report);
+- `results/AP1C_AUDIT.md` (audit);
+- `results/validation_F006.txt`;
+- `EXECUTION_SEMANTICS.md` §9 (sizing defect).
+
+**New hypotheses (pre-registered before any run).** Gate-S passes as registered (AP-1):
+
+| Hypothesis | Mechanism | Universe | Configs | Best DISC net Sharpe | Gate S (AP-1) |
+|---|---|---|---|---|---|
+| H082 futures carry (TS / XS) | M25 | FUT | 8 | XS 0.54 | 0 |
+| H083 market-neutral low risk (vol / beta) | M26 | FUT / ETF / EQ | 24 | FUT 0.66, EQ 0.47, ETF 0.40 | 0 |
+| H084 calendar-month seasonality | M27 | FUT / ETF / EQ | 18 | FUT 0.17; EQ −0.19 … −0.92 | 0 |
+| H085 value (EY / BP / combo) | M28 | EQ | 6 | −0.07 | 0 |
+| H086 profitability (GP/A, ROE) | M29 | EQ | 4 | ROE q 0.1: 0.52 (plateau 0.29) | 0 |
+| H087 value + momentum | C01 | EQ | 2 | 0.25 | 0 |
+
+**Defect found and fixed (engine SWE-1.2).**
+- Market-neutral legs were sized on the full panel count instead of the instruments that could be ranked that day.
+  As a result, 29 EQ configurations never traded.
+- B014, B015, B017, B018 and B019 were re-evaluated with the same hashes (E3).
+- No conclusion changed: no affected configuration passes gate S.
+
+**AP-1c audit.**
+- AP-1c (years criterion over exposed years) is **rejected**: it rewards strategies that are flat by choice.
+- It is replaced by **AP-1d**: signal-independent data eligibility, at least 8 eligible years, a post-result
+  amendment labelled as such.
+- AP-1d admits 5 configurations. 4 were frozen (F006, max-3 rule): H083 FUT ×3 and H023 FUT ×1.
+
+**Validation F006** (VAL 2018–2023, unchanged gate V, N_eff 3,129 including H076–H087):
+
+| Candidate | VAL Sharpe | 2× costs | Years + | Appraisal | Class |
+|---|---|---|---|---|---|
+| H023 FUT top 5, k 120 | 0.19 | 0.14 | 3/6 | −0.06 | 2 |
+| H083 FUT vol 60, q 0.33 | −0.29 | −0.33 | 3/6 | −0.14 | 2 |
+| H083 FUT vol 250, q 0.33 | −0.23 | −0.26 | 3/6 | −0.10 | 2 |
+| H083 FUT beta 60, q 0.33 | −0.40 | −0.44 | 2/6 | −0.25 | 2 |
+
+- Descriptive VAL years for H083 FUT (QC YRSV1): 2021 −6 to −8 %, **2022 −9.5 to −11.1 %**.
+- The DISC edge (best year 2008) was the long-bond / short-commodity regime. It reversed in the 2021–22 bond
+  sell-off.
+
+**Totals**
+- 13,275 configurations; 87 registered hypotheses (H052 blocked); 29 mechanisms plus constructions C01 and X01.
+- 107 validated candidates; **0 pass gate V**. Nothing is tradable.

@@ -170,11 +170,17 @@
 | H073 | 15-minute opening-range breakout in the direction of the com | 12 | 0.12 | 0 |  | screen | 1 |
 | H074 | session-VWAP reclaim within the completed daily trend | 12 | 0.58 | 0 |  | screen | 1 |
 | H075 | late-day intraday momentum carried overnight: sign of the re | 8 | 0.26 | 0 |  | screen | 1 |
-| H076 | market-neutral cross-sectional momentum: long the top q and  | 64 | 0.54 | 0 |  | screen | 1 |
-| H077 | market-neutral cross-sectional short-term reversal: long the | 36 | 0.41 | 0 |  | screen | 1 |
-| H078 | market-neutral residual momentum: rank by return t-k..t-s ne | 16 | 0.43 | 0 |  | screen | 1 |
-| H079 | market-neutral cross-sectional 52-week-high nearness: long t | 2 | -0.09 | 0 |  | screen | 1 |
+| H076 | market-neutral cross-sectional momentum: long the top q and  | 64 | 0.49 | 0 |  | screen | 1 |
+| H077 | market-neutral cross-sectional short-term reversal: long the | 36 | 0.40 | 0 |  | screen | 1 |
+| H078 | market-neutral residual momentum: rank by return t-k..t-s ne | 16 | 0.45 | 0 |  | screen | 1 |
+| H079 | market-neutral cross-sectional 52-week-high nearness: long t | 2 | 0.30 | 0 |  | screen | 1 |
 | H080 | combined long/short time-series momentum portfolio (classic  | 12 | 0.44 | 0 |  | screen | 1 |
 | H081 | crypto trend family on perpetual futures with actual funding | 98 | 2.52 | 3 | 0.53 | validation | 2 |
+| H082 | futures carry (roll yield from the term structure): annualis | 8 | 0.54 | 0 |  | screen | 1 |
+| H083 | market-neutral low-risk anomaly (betting against volatility  | 24 | 0.66 | 0 | -0.23 | screen | 1 |
+| H084 | market-neutral cross-sectional return seasonality: long the  | 18 | 0.17 | 0 |  | screen | 1 |
+| H085 | market-neutral value: long the q cheapest and short the q mo | 6 | -0.07 | 0 |  | screen | 1 |
+| H086 | market-neutral profitability: long the q most profitable and | 4 | 0.52 | 0 |  | screen | 1 |
+| H087 | market-neutral value + momentum combination: rank by the mea | 2 | 0.25 | 0 |  | screen | 1 |
 
 Not implemented: H042 daily trend + 4h breakout (hourly data); H043 4h structure + 1h confirmation (hourly data); H052 FX carry: BLOCKED (no rate data); H058 cross-timeframe volatility transition (hourly data)
