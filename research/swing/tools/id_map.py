@@ -14,6 +14,8 @@ CODE2REG.update({"R027": "H027", "R042": "H042", "R043": "H043", "R058": "H058"}
 NOT_IMPLEMENTED = {"H042": "daily trend + 4h breakout (hourly data)", "H043": "4h structure + 1h confirmation (hourly data)",
                    "H052": "FX carry: BLOCKED (no rate data)", "H058": "cross-timeframe volatility transition (hourly data)"}
 
-def reg(code, base=None):
+def reg(code, base=None, ver=None):
+    if ver:                                   # universe-extension versions registered under their own id (e.g. H081)
+        return ver
     r = CODE2REG[code]
     return f"{r}[{CODE2REG[base]}]" if (code in ("H061", "H072") and base) else r

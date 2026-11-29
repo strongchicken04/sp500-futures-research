@@ -1,5 +1,5 @@
 mechanism_id,mechanism,registry_hypotheses
-M01,absolute trend (price vs own past price / moving average / ADX / swing structure),H001;H002;H003;H004;H006;H024;H025;H038;H066
+M01,absolute trend (price vs own past price / moving average / ADX / swing structure),H001;H002;H003;H004;H006;H024;H025;H038;H066;H081
 M02,volatility-scaled trend exposure,H028
 M03,range / channel / compression breakout,H014;H015;H016;H018;H037;H062;H071
 M04,anchoring to the 52-week high,H017

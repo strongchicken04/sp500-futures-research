@@ -21,7 +21,7 @@ L = ["SWING PROGRAM SUMMARY (registry IDs)", "",
 fam = collections.Counter(); famp = collections.Counter(); ac = collections.Counter(); acp = collections.Counter()
 dr = collections.Counter(); drp = collections.Counter(); tf = collections.Counter()
 for r in scr:
-    rid = reg(r["h"], r.get("p_base") or None).split("[")[0]
+    rid = reg(r["h"], r.get("p_base") or None, r.get("p_ver") or None).split("[")[0]
     fm = H[rid][2] if rid in H else "?"
     fam[fm] += 1; famp[fm] += r["pass"] == "1"
     ac[r["u"]] += 1; acp[r["u"]] += r["pass"] == "1"
@@ -31,7 +31,7 @@ L.append("By family (configs / gate-S pass): " + "; ".join(f"{k} {v}/{famp[k]}" 
 L.append("By universe: " + "; ".join(f"{k} {v}/{acp[k]}" for k, v in sorted(ac.items())))
 L.append("By direction: " + "; ".join(f"{k} {v}/{drp[k]}" for k, v in sorted(dr.items())))
 L.append("By timeframe: " + "; ".join(f"{k} {v}" for k, v in sorted(tf.items())))
-hyps_tested = sorted({reg(r["h"], r.get("p_base") or None).split("[")[0] for r in scr})
+hyps_tested = sorted({reg(r["h"], r.get("p_base") or None, r.get("p_ver") or None).split("[")[0] for r in scr})
 L.append(f"Registry hypotheses with executed configurations: {len(hyps_tested)} of {len(H)} registered")
 L.append("")
 for fn in sorted(glob.glob(str(ROOT / "results" / "validation_F*.txt"))):

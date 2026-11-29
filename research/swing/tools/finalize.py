@@ -39,7 +39,7 @@ def pool():
             if r.get("class") in ("3", "4"):
                 c = js["candidates"][int(r["i"])]
                 cand[c["hash"]] = {"cfg": c["cfg"], "hash": c["hash"], "sD": float(c["disc"]["s"]), "class": int(r["class"]), "F": F,
-                                   "reg": reg(c["cfg"]["h"], c["cfg"].get("base"))}
+                                   "reg": reg(c["cfg"]["h"], c["cfg"].get("base"), c["cfg"].get("ver"))}
     best = {}
     for c in cand.values():
         base = CODE2REG[c["cfg"].get("base") or c["cfg"]["h"]]

@@ -107,7 +107,7 @@ def main():
         cf = c["cfg"]; v = vrec.get(i)
         key = f"{cf['h']}{'/' + cf['base'] if cf.get('base') else ''}{cf['u']}{'+' if cf['dir'] > 0 else '-'}"
         g = grec.get(key, ["nan"] * 5)
-        row = {"i": i, "hash": c["hash"], "reg": reg(cf["h"], cf.get("base")), "h": cf["h"], "u": cf["u"], "dir": cf["dir"],
+        row = {"i": i, "hash": c["hash"], "reg": reg(cf["h"], cf.get("base"), cf.get("ver")), "h": cf["h"], "u": cf["u"], "dir": cf["dir"],
                "params": ";".join(f"{k}={x}" for k, x in cf.items() if k not in ("h", "u", "dir")),
                "sD": c["disc"]["s"], "pbo": float(g[0]), "neff_group": g[3] if len(g) > 3 else "", "K_group": g[4] if len(g) > 4 else ""}
         if v is None or v[0] == "NA":

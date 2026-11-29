@@ -1,4 +1,4 @@
-configs 12985  valid 12925  median S -0.060  share S>=0.5 0.112  gate-S pass 713
+configs 13071  valid 13011  median S -0.060  share S>=0.5 0.111  gate-S pass 713
 by hypothesis/universe/dir: n, best S, median S, pass
   H001 CRY +1: n   5 best  1.96 med  1.90 pass 1
   H001 ETF -1: n   5 best -0.21 med -0.41 pass 0
@@ -862,6 +862,14 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H074 M15 +1: n   6 best  0.58 med  0.18 pass 0
   H075 M15 -1: n   4 best -0.71 med -0.94 pass 0
   H075 M15 +1: n   4 best  0.26 med -0.15 pass 0
+  H076 ETF +1: n  16 best  0.45 med  0.20 pass 0
+  H076 FUT +1: n  16 best  0.53 med  0.29 pass 0
+  H076 FX  +1: n  16 best  0.54 med  0.10 pass 0
+  H077 ETF +1: n  18 best  0.33 med -0.14 pass 0
+  H078 ETF +1: n   8 best  0.43 med  0.28 pass 0
+  H080 ETF +1: n   4 best  0.44 med  0.19 pass 0
+  H080 FUT +1: n   4 best  0.21 med  0.19 pass 0
+  H080 FX  +1: n   4 best  0.39 med  0.07 pass 0
   R027 FX  -1: n   6 best -0.05 med -0.29 pass 0
   R027 FX  +1: n   6 best  0.18 med  0.11 pass 0
   R042 CRY +1: n   6 best  2.31 med  2.21 pass 6

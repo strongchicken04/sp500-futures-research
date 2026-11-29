@@ -245,6 +245,16 @@ def configs(hyps=None):
         keys = list(grid)
         for vals in itertools.product(*[grid[k] for k in keys]):
             out.append({"h": h, "u": "EQ", "dir": 1, **dict(zip(keys, vals))})
+    # H081: trend family on perpetuals (code labels of the base hypotheses with u = "PERP", both directions)
+    if not hyps or "H081" in hyps:
+        for h in ("H001", "H003", "H004", "H006", "H025", "H066"):
+            grid = G[h][0]; keys = list(grid)
+            for vals in itertools.product(*[grid[k] for k in keys]):
+                pp = dict(zip(keys, vals))
+                if h == "H006" and pp["c"] > pp["n"]:
+                    continue
+                for dr in (1, -1):
+                    out.append({"h": h, "u": "PERP", "dir": dr, "ver": "H081", **pp})
     return out
 
 
