@@ -2475,3 +2475,15 @@ Z00 = 15,9,1421,58,7,246,17;-6,-9,1455,47,-7,689,-10;22,17,769,37,6,87,23;46,41,
 err 
 --- LOG ---
 Algorithm Id:(dc8a609981ec9dcb6a8b13299cbbde5b) completed in 49.31 seconds at 5k data points per second. Processing total of 266,694 data points.
+### SWING B018_p1 | project 40156751 backtest ab042f4f623ce144f484ab32d5f87fc4 | VALID | collected 2026-11-29 10:38 UTC
+M batch = B018_p1 SWE-1.1 SCREEN cfg 13221:13249 n 28 sha 2bc5a04ff9de expect 2bc5a04ff9de chunks 4 recs 28
+M time = total 29.3s load 19.1 conv end wkend(end)=0 wkend(start)=0 
+M u ETF = n_inst 25 K 14 5.7s | DISC 1999-01-04..2017-12-29 days 4780 ann 251.8 BH_S 0.6 | lookahead tests 2 violations 0 untestable 0
+M u FUT = n_inst 15 K 14 3.0s | DISC 1999-01-04..2017-12-29 days 4837 ann 254.8 BH_S 0.0 | lookahead tests 2 violations 0 untestable 0
+Z00 = 9,5,484,53,3,205,28;18,13,512,47,6,157,42;16,13,149,53,6,148,41;48,44,170,63,14,96,75;-14,-18,589,32,-6,190,23;-13,-17,632,26,-7,199,27;7,4,180,42,3,133,54;2,0,172,37,1,137,45
+Z01 = -5,-15,1321,42,-1,127,-11;-4,-14,1414,37,-1,177,-12;-54,-65,1162,21,-13,337,-66;-42,-51,1178,21,-13,358,-56;-24,-35,747,16,-4,98,-28;-3,-12,653,16,-1,88,-3;45,42,284,37,12,74,46
+Z02 = 74,71,451,53,29,84,76;48,45,172,42,14,49,49;66,63,379,53,27,111,68;49,46,365,37,15,87,50;67,63,558,47,27,94,69;50,48,191,42,16,70,51;45,42,404,32,18,83,46;-17,-21,415,11,-4,164,-17
+Z03 = 21,17,546,26,7,113,21;-18,-22,310,16,-3,169,-18;-18,-22,416,11,-5,229,-18;-2,-4,49,0,0,23,-2;5,3,61,5,0,31,5
+err 
+--- LOG ---
+Algorithm Id:(ab042f4f623ce144f484ab32d5f87fc4) completed in 29.25 seconds at 7k data points per second. Processing total of 212,791 data points.

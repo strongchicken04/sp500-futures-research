@@ -22,6 +22,9 @@ def uni(names, cls, n=3000):
 U = {"ETF": uni(ETF, "ETF"), "FUT": uni(FUT, "FUT"), "FX": uni(FX, "FX")}
 vix = synth("VIX", 3000, start="2004-01-02")
 aux = {"VIX": (vix["dates"], vix["c"]), "CL": (U["FUT"][7]["dates"], U["FUT"][7]["c"]), "GC": (U["FUT"][4]["dates"], U["FUT"][4]["c"])}
+_rng = np.random.default_rng(7)
+for x in U["FUT"]:                       # synthetic carry series for H082 (aux "CARRY:<t>")
+    aux["CARRY:" + x["t"]] = (x["dates"], np.cumsum(_rng.normal(0, 0.01, len(x["dates"]))) * 0.1)
 win = {"DISC": (np.datetime64("1998-01-01"), np.datetime64("2017-12-31"))}
 allbad = {}
 for u in ("ETF", "FUT", "FX"):
