@@ -71,9 +71,9 @@ def final(raw):
         print(f"  {c['reg']:12s} {c['cfg']['u']:4s} {c['cfg']['dir']:+d} sD {c['sD']:.2f} class {c['class']}")
 
 
-def report(raw):
+def report(raw, label="FINAL_PORT"):
     FN = json.loads((ROOT / "registry" / "frozen" / "FINAL.json").read_text())
-    head, st = stats_of(raw, "FINAL_PORT")
+    head, st = stats_of(raw, label)
     ok = "VALID" in head and f"sha {FN['sha']} expect {FN['sha']}" in st.get("M batch", "")
     L = [f"PORTFOLIO HOLDOUT (PP-1) - run {'VALID' if ok else 'INVALID'}: {head}", st.get("M batch", ""), st.get("M time", ""),
          st.get("ERR", ""), "", "Finalists (index: registry id, universe, direction, params, class):"]
@@ -83,9 +83,13 @@ def report(raw):
     L.append("")
     for k in sorted(k for k in st if k.startswith("P ")):
         L.append(f"{k}: {st[k]}")
-    (ROOT / "results" / "portfolio_FINAL.txt").write_text("\n".join(L) + "\n")
+    (ROOT / "results" / f"portfolio_{label}.txt").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    {"pool": lambda: pool(), "final": lambda: final(sys.argv[2]), "report": lambda: report(sys.argv[2])}[sys.argv[1]]()
+    if sys.argv[1] == "rebuild":           # same frozen finalists, rebuilt main (technical re-run), label argv[2]
+        FN = json.loads((ROOT / "registry" / "frozen" / "FINAL.json").read_text())
+        print(build(sys.argv[2], "PORTFOLIO", [c["cfg"] for c in FN["finalists"]]), FN["sha"]); sys.exit()
+    {"pool": lambda: pool(), "final": lambda: final(sys.argv[2]),
+     "report": lambda: report(sys.argv[2], *(sys.argv[3:4]))}[sys.argv[1]]()

@@ -44,3 +44,16 @@ The finalist list and its hash are written to `registry/frozen/FINAL.json` and c
   - ETFs, FX and crypto: "clean holdout" (with the caveat on record).
 - **No live use.** Classes 5–6 need prospective data after 2026-08-27, which QC does not yet have. No class
   authorises live trading.
+
+## Execution note (2026-11-29, written before the re-run)
+- **Defect in the first holdout run (FINAL_PORT, `results/portfolio_FINAL_PORT.txt`).** It loaded history at the
+  algorithm's first data step (2026-07-01). QC `history()` returns nothing after the algorithm's current time, so
+  HOLD ended at **2026-07-01** instead of the data end (2026-08-27).
+- **Re-run.** FINAL_PORT2 re-runs the SAME frozen finalists and weights rule (FINAL.json sha unchanged) with history
+  loaded at the end of the run. It adds diagnostics only:
+  - buy-and-hold Sharpe per universe;
+  - finalists' appraisal ratios;
+  - the P1 appraisal vs its benchmark mix;
+  - a TAIL window (2026-07-02 .. 2026-08-27) that the first run never saw.
+- **Reporting.** Both runs are reported. The gate-H decision uses the full intended window (FINAL_PORT2 HOLD). No
+  specification, finalist or weight changes.

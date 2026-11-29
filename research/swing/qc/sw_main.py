@@ -51,7 +51,10 @@ ENDS = {"PORTFOLIO": ENDS_P, "SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": date
 class SwingBatch(QCAlgorithm):
 
     def initialize(self):
-        self.set_start_date(2026, 7, 1)
+        if MODE == "PORTFOLIO":
+            self.set_start_date(2026, 8, 24)        # history() cannot return data after the algorithm's current time
+        else:
+            self.set_start_date(2026, 7, 1)
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
         _pool = FROZEN if MODE in ("VALIDATE", "SELECT", "PORTFOLIO") else configs(HYPS)[LO:HI]
@@ -212,6 +215,8 @@ class SwingBatch(QCAlgorithm):
 
     # ---------------------------------------------------------------- processing, one universe per data step
     def on_data(self, slice):
+        if MODE == "PORTFOLIO":                     # load at the end of the run so history reaches the data end
+            return
         try:
             if not self.loaded:
                 self._load()
@@ -291,9 +296,15 @@ class SwingBatch(QCAlgorithm):
             else:
                 wins = {"DISC": alld <= D("2017-12-31"), "VAL": (alld >= D("2018-01-01")) & (alld <= D("2023-12-31")),
                         "HOLD": (alld >= D("2024-01-01")) & (alld <= HOLD_END)}
+                wins["TAIL"] = (alld >= D("2026-07-02")) & (alld <= HOLD_END)
                 rep = portfolio_report(alld, NET, COST, LIVE, wins)
+                from sw_port import bench_report
+                br = bench_report(alld, NET, LIVE, [c["u"] for c in self.cfgs], wins, rep["w1"])
+                for wn, r in br.items():
+                    S(f"P {wn} bench", "BH " + " ".join(f"{u}={f(v)}" for u, v in sorted(r["bh"].items())) +
+                      f" | bmix S {f(r['bmix_s'])} | P1 appraisal {f(r['ap_p1'])} | each appraisal " + ",".join(f(x) for x in r["ap"]))
                 S("P w", "w1 " + ",".join(f(x, 3) for x in rep["w1"]) + " | w2 " + ",".join(f(x, 3) for x in rep["w2"]))
-                for wn in ("DISC", "VAL", "HOLD"):
+                for wn in ("DISC", "VAL", "HOLD", "TAIL"):
                     r = rep.get(wn)
                     if not r:
                         continue

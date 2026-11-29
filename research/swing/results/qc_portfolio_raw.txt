@@ -6,3 +6,22 @@ err
 --- LOG ---
 QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
 Algorithm Id:(2180c2483a3ec00a9d716001d2f7959d) completed in 17.28 seconds at 29k data points per second. Processing total of 499,820 data points.
+### SWING FINAL_PORT | project 40156751 backtest 6515823917e9524f3bc8c14194c1dd0d | VALID | collected 2026-11-29 01:28 UTC
+M batch = FINAL_PORT SWE-1.1 PORTFOLIO finalists 6 sha c07523621a76 expect c07523621a76 days 8472 last 2026-07-01
+M time = total 8.6s load 7.2
+P DISC P1 = S 1.31 S2x 1.17 cagr 0.041 vol 0.032 maxdd 0.042 worstM -0.026 | abl 0.14,0.09,0.07,0.06,-0.06,-0.06
+P DISC P2 = S 1.38 S2x 1.26 cagr 0.046 vol 0.034 maxdd 0.058 worstM -0.020 | abl 0.11,-0.06,-0.09,0.10,0.06,0.05
+P DISC div = corr avg 0.21 max 0.67 ddoverlap 0.46 divratio 1.63
+P DISC each = S 3.02,2.31,2.00,0.93,0.81,0.61 | 2x 2.86,2.10,1.83,0.82,0.76,0.49
+P HOLD P1 = S 0.88 S2x 0.63 cagr 0.031 vol 0.035 maxdd 0.046 worstM -0.019 | abl -0.05,-0.00,-0.18,0.32,0.31,-0.21
+P HOLD P2 = S 0.35 S2x 0.05 cagr 0.016 vol 0.045 maxdd 0.054 worstM -0.019 | abl 0.00,0.06,-0.34,0.14,0.14,-0.01
+P HOLD div = corr avg 0.26 max 0.62 ddoverlap 0.75 divratio 1.57
+P HOLD each = S 0.25,0.38,-0.40,1.95,1.54,-0.01 | 2x 0.03,0.16,-0.64,1.72,1.48,-0.18
+P VAL P1 = S 1.00 S2x 0.78 cagr 0.037 vol 0.037 maxdd 0.061 worstM -0.032 | abl 0.24,0.13,0.08,-0.17,-0.05,-0.06
+P VAL P2 = S 1.26 S2x 1.02 cagr 0.065 vol 0.052 maxdd 0.072 worstM -0.021 | abl 0.20,0.07,-0.02,-0.01,0.01,0.01
+P VAL div = corr avg 0.23 max 0.60 ddoverlap 0.80 divratio 1.64
+P VAL each = S 1.19,0.96,0.73,0.15,0.57,0.49 | 2x 1.03,0.80,0.51,0.02,0.50,0.34
+P w = w1 0.070,0.094,0.121,0.288,0.220,0.208 | w2 0.167,0.206,0.292,0.140,0.092,0.103
+err 
+--- LOG ---
+Algorithm Id:(6515823917e9524f3bc8c14194c1dd0d) completed in 8.50 seconds at 22k data points per second. Processing total of 190,951 data points.

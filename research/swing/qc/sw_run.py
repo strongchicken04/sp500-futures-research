@@ -9,6 +9,7 @@ from sw_xs import XS, panel, xs_lookahead_test
 from sw_hr import HR, run_hr, hr_lookahead_test
 
 WARMUP = 252
+LAST_BENCH = {}            # universe class -> (dates, equal-risk buy-and-hold net stream) of the last run_universe call
 # cost per side (fraction of notional) and holding cost per year (roll / financing / borrow), base scenario.
 # Sources and reasoning: costs.md. Multipliers 0.5 / 1 / 1.5 / 2 / 3 are applied to the whole cost stream.
 FUT_COST = {"ES": 1.0, "NQ": 1.0, "YM": 1.0, "RTY": 1.5, "ZN": 1.0, "ZB": 1.0, "6E": 1.0, "6J": 1.0, "GC": 2.0,
@@ -169,6 +170,7 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
         g, kc, en, ex = simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=np.ones(len(d["c"])), reset=reset_of[d["t"]])
         BG[idx_of[d["t"]]] += g - kc; BA[idx_of[d["t"]]] += act_of[d["t"]]
     BEN = BG / np.maximum(BA, 1.0)
+    LAST_BENCH[insts[0]["cls"]] = (alld, BEN, BA > 0)
     years = pd.DatetimeIndex(alld).year.values
     ACT1 = ACT.max(axis=0)
     out = {}
