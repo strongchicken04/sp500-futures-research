@@ -845,17 +845,17 @@ by hypothesis/universe/dir: n, best S, median S, pass
   R027 FX  -1: n   6 best -0.05 med -0.29 pass 0
   R027 FX  +1: n   6 best  0.18 med  0.11 pass 0
   R042 CRY +1: n   6 best  2.31 med  2.21 pass 6
-  R042 FUT -1: n   6 best  0.27 med  0.14 pass 0
-  R042 FUT +1: n   6 best  0.20 med  0.11 pass 0
-  R042 FX  -1: n   6 best -0.34 med -0.37 pass 0
-  R042 FX  +1: n   6 best -0.35 med -0.45 pass 0
+  R042 FUT -1: n   6 best  0.42 med  0.22 pass 0
+  R042 FUT +1: n   6 best  0.31 med  0.18 pass 0
+  R042 FX  -1: n   6 best -0.46 med -0.51 pass 0
+  R042 FX  +1: n   6 best -0.48 med -0.60 pass 0
   R043 CRY +1: n   3 best  2.22 med  2.18 pass 3
-  R043 FUT -1: n   3 best -0.23 med -0.28 pass 0
-  R043 FUT +1: n   3 best  0.09 med -0.12 pass 0
-  R043 FX  -1: n   3 best -0.47 med -0.64 pass 0
-  R043 FX  +1: n   3 best -0.58 med -0.78 pass 0
+  R043 FUT -1: n   3 best -0.36 med -0.43 pass 0
+  R043 FUT +1: n   3 best  0.14 med -0.19 pass 0
+  R043 FX  -1: n   3 best -0.65 med -0.87 pass 0
+  R043 FX  +1: n   3 best -0.79 med -1.06 pass 0
   R058 CRY +1: n  12 best  1.12 med  0.49 pass 0
-  R058 FUT -1: n  12 best -0.29 med -0.40 pass 0
-  R058 FUT +1: n  12 best  0.43 med  0.20 pass 0
-  R058 FX  -1: n  12 best -0.01 med -0.21 pass 0
-  R058 FX  +1: n  12 best  0.31 med  0.11 pass 0
+  R058 FUT -1: n  12 best -0.44 med -0.61 pass 0
+  R058 FUT +1: n  12 best  0.66 med  0.31 pass 0
+  R058 FX  -1: n  12 best -0.01 med -0.29 pass 0
+  R058 FX  +1: n  12 best  0.42 med  0.15 pass 0

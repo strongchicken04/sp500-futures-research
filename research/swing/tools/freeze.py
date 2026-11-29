@@ -14,14 +14,16 @@ def main():
     out = ROOT / "registry" / "frozen" / f"{F}.json"
     assert not out.exists(), "frozen files are immutable"
     rows = [r for r in csv.DictReader(open(ROOT / "results" / "screen_DISC.csv")) if r["pass"] == "1"]
-    prev = set()
-    for f in (ROOT / "registry" / "frozen").glob("F*.json"):
-        prev |= {c["hash"] for c in json.loads(f.read_text())["candidates"]}
+    prev = set(); used = {}
+    for f in [x for x in (ROOT / "registry" / "frozen").glob("F*.json") if "_" not in x.stem]:
+        for c in json.loads(f.read_text())["candidates"]:
+            prev.add(c["hash"]); used[c["cfg"]["h"]] = used.get(c["cfg"]["h"], 0) + 1
     rows = [r for r in rows if r["hash"] not in prev]
     byh = {}
-    for r in sorted(rows, key=lambda r: -float(r["s"])):
-        if len(byh.setdefault(r["h"], [])) < 3:
+    for r in sorted(rows, key=lambda r: -float(r["s"])):      # AP-1: at most 3 per hypothesis over ALL frozen sets
+        if len(byh.setdefault(r["h"], [])) + used.get(r["h"], 0) < 3:
             byh[r["h"]].append(r)
+    byh = {h: v for h, v in byh.items() if v}
     hmap = {cfg_hash(c, "SCREEN"): c for c in configs()}
     cands = []
     for h, rs in sorted(byh.items()):
