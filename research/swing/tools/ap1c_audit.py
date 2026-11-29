@@ -13,7 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from grids import configs
 from make_batch import cfg_hash
 f = lambda x: float(x) if x not in ("", "nan", None) else float("nan")
-HR = {"R042", "R043", "R058"}; M15 = {"H073", "H074", "H075"}
+HR = {"R042", "R043", "R058", "H090"}; M15 = {"H073", "H074", "H075"}
 
 
 def py_only(path):

@@ -292,6 +292,11 @@ def configs(hyps=None):
                 for H in (5, 20, 60):
                     for dr in (1, -1):
                         out.append({"h": "H089", "u": u, "dir": dr, "p": pp, "H": H})
+    # H090 FX session seasonality (hourly module, FX only): hypothesised sign and mirror control
+    if not hyps or "H090" in hyps:
+        for mo in ("both", "home", "foreign"):
+            for dr in (1, -1):
+                out.append({"h": "H090", "u": "FX", "dir": dr, "mode": mo})
     return out
 
 

@@ -30,7 +30,7 @@ def synth_h(t, cls, start="2010-01-03", days=2900, vol=0.003, hours=None):
 
 for u, cls, n in (("FUT", "FUT", 4), ("CRY", "CRY", 2), ("FX", "FX", 3)):
     insts = [synth_h(f"{u}{i}", cls) for i in range(n)]
-    cf = [c for c in configs() if c["u"] == u and c["h"] in ("R042", "R043", "R058")]
+    cf = [c for c in configs() if c["u"] == u and c["h"] in ("R042", "R043", "R058", "H090")]
     if not cf:
         print(u, "no hourly configs"); continue
     t0 = time.time()

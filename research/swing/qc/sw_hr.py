@@ -99,7 +99,34 @@ def r058(dd, hb, p):
     return None, {"E": b(E), "X": np.zeros(len(c), dtype=bool), "H": p["H"]}
 
 
-HR = {"R042": r042, "R043": r043, "R058": r058}
+HOME = {"EUR": "EU", "GBP": "EU", "CHF": "EU", "USD": "US", "CAD": "US", "JPY": "AS", "AUD": "AS", "NZD": "AS"}
+SESS = {"AS": (0, 6), "EU": (7, 12), "US": (13, 20)}          # hours (UTC bar START) in [a, b): fixed, no DST adjustment
+
+
+def h090(dd, hb, p):
+    """FX session seasonality (registry H090): position for the NEXT hourly bar from the calendar only. mode both: short
+    while the base currency's home session is open and long while the quote currency's is open; home: short leg only;
+    foreign: long leg only. Pairs whose legs share a home session stay flat."""
+    t = dd["t"]
+    bs, qs = HOME.get(t[:3]), HOME.get(t[3:6])
+    n = len(hb["t"])
+    S = np.zeros(n)
+    b1 = {"t": hb["t"], "o": hb["o"], "h": hb["h"], "l": hb["l"], "c": hb["c"]}
+    if bs is None or qs is None or bs == qs:
+        return b1, {"S": S, "E": np.zeros(n, dtype=bool), "X": np.zeros(n, dtype=bool)}
+    hr = hb["t"].astype("datetime64[h]").astype("int64") % 24
+    nxt = np.r_[hr[1:], -1]                                    # start hour of the next bar (the bar the position is held in)
+    inb = (nxt >= SESS[bs][0]) & (nxt < SESS[bs][1])
+    inq = (nxt >= SESS[qs][0]) & (nxt < SESS[qs][1])
+    if p["mode"] in ("both", "home"):
+        S = np.where(inb, -1.0, S)
+    if p["mode"] in ("both", "foreign"):
+        S = np.where(inq, 1.0, S)
+    S = S * p["dir"]
+    return b1, {"S": S, "E": S != 0, "X": np.zeros(n, dtype=bool)}
+
+
+HR = {"R042": r042, "R043": r043, "R058": r058, "H090": h090}
 
 
 def run_hr(dd, hb, cfg, cost, roll):
@@ -110,8 +137,11 @@ def run_hr(dd, hb, cfg, cost, roll):
         return simulate(dd["o"], dd["h"], dd["l"], dd["c"], dd["w"], cost, roll, E=sp["E"], X=sp["X"], H=sp["H"],
                         direction=cfg["dir"])
     w = daily_on(bars["t"], dd["dates"], dd["w"], CUTOFF[dd["cls"]])
-    g, k, en, ex = simulate(bars["o"], bars["h"], bars["l"], bars["c"], w, cost, roll / 6.0, E=sp["E"], X=sp["X"],
-                            H=sp["H"], direction=cfg["dir"])
+    if sp.get("S") is not None:          # position mode (H090): S is the signed position, direction only for costs
+        g, k, en, ex = simulate(bars["o"], bars["h"], bars["l"], bars["c"], w, cost, roll / 6.0, S=sp["S"], direction=cfg["dir"])
+    else:
+        g, k, en, ex = simulate(bars["o"], bars["h"], bars["l"], bars["c"], w, cost, roll / 6.0, E=sp["E"], X=sp["X"],
+                                H=sp["H"], direction=cfg["dir"])
     day = bars["t"].astype("datetime64[D]")
     idx = np.searchsorted(dd["dates"], day)
     ok = (idx < len(dd["dates"])) & (dd["dates"][np.clip(idx, 0, len(dd["dates"]) - 1)] == day)
@@ -148,7 +178,7 @@ def hr_lookahead_test(cfg, dd, hb, cut_frac=(0.5, 0.8), seed=13):
             keep = dd["dates"].astype("datetime64[h]") + CUTOFF[dd["cls"]] * HOUR <= tcut
         else:
             keep = (bars0["t"] + (bars0["t"][1] - bars0["t"][0]) if len(bars0["t"]) > 1 else bars0["t"]) <= tcut
-        for key in ("E", "X"):
+        for key in ("E", "X") + (("S",) if "S" in sp0 else ()):
             x = np.asarray(sp0[key], dtype=float)[keep]; y = np.asarray(sp1[key], dtype=float)[keep]
             if not np.array_equal(np.nan_to_num(x), np.nan_to_num(y)):
                 bad += 1

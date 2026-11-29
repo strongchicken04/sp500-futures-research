@@ -26,7 +26,7 @@ for r in scr:
     fam[fm] += 1; famp[fm] += r["pass"] == "1"
     ac[r["u"]] += 1; acp[r["u"]] += r["pass"] == "1"
     d = "long" if r["dir"] == "1" else "short"; dr[d] += 1; drp[d] += r["pass"] == "1"
-    tf["15m->daily" if r["h"] in ("H073", "H074", "H075") else "hourly->daily" if r["h"] in ("R042", "R043", "R058") else "weekly+daily" if r["h"] in ("H040", "H071") else "daily"] += 1
+    tf["15m->daily" if r["h"] in ("H073", "H074", "H075") else "hourly->daily" if r["h"] in ("R042", "R043", "R058", "H090") else "weekly+daily" if r["h"] in ("H040", "H071") else "daily"] += 1
 L.append("By family (configs / gate-S pass): " + "; ".join(f"{k} {v}/{famp[k]}" for k, v in sorted(fam.items())))
 L.append("By universe: " + "; ".join(f"{k} {v}/{acp[k]}" for k, v in sorted(ac.items())))
 L.append("By direction: " + "; ".join(f"{k} {v}/{drp[k]}" for k, v in sorted(dr.items())))

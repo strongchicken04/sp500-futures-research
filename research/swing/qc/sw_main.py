@@ -67,7 +67,7 @@ class SwingBatch(QCAlgorithm):
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
         _pool = FROZEN if MODE in ("VALIDATE", "SELECT", "PORTFOLIO", "PYA", "YRS") else configs(HYPS)[LO:HI]
-        self.hourly = any(c["h"] in ("R042", "R043", "R058") for c in _pool)
+        self.hourly = any(c["h"] in ("R042", "R043", "R058", "H090") for c in _pool)
         if self.hourly:
             self.set_time_zone(TimeZones.UTC)          # hourly runs: all timestamps in UTC (sw_hr cut-offs)
         self.add_equity("SPY", Resolution.DAILY)
