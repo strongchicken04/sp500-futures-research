@@ -52,7 +52,7 @@ def main():
     mode = sys.argv[4] if len(sys.argv) > 4 else "SCREEN"
     allc = configs()
     cf = allc[lo:hi]
-    assert 0 < len(cf) <= 1200, "batch size cap (runs are split into parts)"
+    assert 0 < len(cf) <= 2000, "batch size cap (runs are split into parts)"
     sha = hashlib.sha1(json.dumps(cf, sort_keys=True).encode()).hexdigest()[:12]
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     bpath = ROOT / "registry" / "batches" / f"{B}.json"
