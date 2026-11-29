@@ -37,6 +37,13 @@ def dsr(sr_ann, ann, T, skew, kurt, N, var_sr_pp):
     return ncdf((sr - sr0) * math.sqrt(T - 1) / math.sqrt(max(den, 1e-9))), sr0 * math.sqrt(ann)
 
 
+def psr(sr_ann, ann, T, skew, kurt, sr0_ann=0.0):
+    """probabilistic Sharpe ratio P(true SR > sr0) (Bailey & Lopez de Prado)"""
+    sr = sr_ann / math.sqrt(ann); s0 = sr0_ann / math.sqrt(ann)
+    den = 1 - skew * sr + (kurt - 1) / 4.0 * sr * sr
+    return ncdf((sr - s0) * math.sqrt(T - 1) / math.sqrt(max(den, 1e-9)))
+
+
 def bh(pvals, q=0.10):
     idx = [i for i, p in enumerate(pvals) if p == p]
     srt = sorted(idx, key=lambda i: pvals[i])
@@ -114,7 +121,7 @@ def main():
                 f"years>={need_y}/{ny}": py >= need_y, "maxshare<=0.5": (mx <= 0.5) if mx == mx else False, "ex-best>0": sx > 0}
         row.update({"sV": sV, "sV1.5": s15, "sV2": s2, "sV3": s3, "yearsV": f"{py}/{ny}", "nV": nV, "aV": aV, "sD_check": sDchk,
                     "skew": sk, "kurt": ku, "p_boot": p, "maxshare": mx, "s_exbest": sx, "DSR_eff": d_eff, "SR0_eff": sr0_eff,
-                    "DSR_raw": d_raw, "n_crit": sum(crit.values()), "failed": ";".join(k for k, x in crit.items() if not x)})
+                    "DSR_raw": d_raw, "PSR0": psr(sV, ann, T, sk, ku) if sV == sV else float("nan"), "n_crit": sum(crit.values()), "failed": ";".join(k for k, x in crit.items() if not x)})
         row["gateV"] = all(crit.values())
         rows.append(row)
     fdr = bh([r.get("p_boot", float("nan")) for r in rows])
@@ -137,13 +144,13 @@ def main():
              "runs: " + " || ".join(meta), "NEFF: " + uni_all,
              f"gate V pass: {sum(1 for r in rows if r.get('gateV'))}; class 4: {sum(1 for r in rows if r.get('class') == 4)}; "
              f"class 3: {sum(1 for r in rows if r.get('class') == 3)}; class 2: {sum(1 for r in rows if r.get('class') == 2)}", ""]
-    hdr = f"{'reg':11s} {'u':4s} {'d':>2s} {'params':28s} {'sD':>5s} {'sV':>6s} {'sV2':>6s} {'sV3':>6s} {'yrs':>5s} {'nV':>5s} {'aV':>5s} {'p':>7s} {'DSR':>5s} {'PBO':>5s} {'mxsh':>5s} {'exb':>5s} cls failed"
+    hdr = f"{'reg':11s} {'u':4s} {'d':>2s} {'params':28s} {'sD':>5s} {'sV':>6s} {'sV2':>6s} {'sV3':>6s} {'yrs':>5s} {'nV':>5s} {'aV':>5s} {'p':>7s} {'PSR0':>5s} {'DSR':>5s} {'PBO':>5s} {'mxsh':>5s} {'exb':>5s} cls failed"
     lines.append(hdr)
     for r in sorted(rows, key=lambda r: -(r.get("sV") if r.get("sV") == r.get("sV") and "sV" in r else -9)):
         if "sV" not in r:
             lines.append(f"{r['reg']:11s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} NO VAL RESULT"); continue
         lines.append(f"{r['reg']:11s} {r['u']:4s} {r['dir']:+d} {r['params'][:28]:28s} {float(r['sD']):5.2f} {r['sV']:6.2f} {r['sV2']:6.2f} {r['sV3']:6.2f} "
-                     f"{r['yearsV']:>5s} {r['nV']:5d} {r['aV']:5.2f} {r['p_boot']:7.4f} {r['DSR_eff']:5.2f} {r['pbo']:5.2f} {r['maxshare']:5.2f} "
+                     f"{r['yearsV']:>5s} {r['nV']:5d} {r['aV']:5.2f} {r['p_boot']:7.4f} {r['PSR0']:5.2f} {r['DSR_eff']:5.2f} {r['pbo']:5.2f} {r['maxshare']:5.2f} "
                      f"{r['s_exbest']:5.2f} {r['class']}   {r['failed']}")
     (ROOT / "results" / f"validation_{F}.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))

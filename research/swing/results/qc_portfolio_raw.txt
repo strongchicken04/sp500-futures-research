@@ -25,3 +25,25 @@ P w = w1 0.070,0.094,0.121,0.288,0.220,0.208 | w2 0.167,0.206,0.292,0.140,0.092,
 err 
 --- LOG ---
 Algorithm Id:(6515823917e9524f3bc8c14194c1dd0d) completed in 8.50 seconds at 22k data points per second. Processing total of 190,951 data points.
+### SWING FINAL_PORT2 | project 40156751 backtest 712226291a45c49bb5f5bbe015eadd48 | VALID | collected 2026-11-29 01:30 UTC
+M batch = FINAL_PORT2 SWE-1.1 PORTFOLIO finalists 6 sha c07523621a76 expect c07523621a76 days 8530 last 2026-08-28
+M time = total 7.9s load 6.7
+P DISC P1 = S 1.31 S2x 1.17 cagr 0.041 vol 0.032 maxdd 0.042 worstM -0.026 | abl 0.14,0.09,0.07,0.06,-0.06,-0.06
+P DISC P2 = S 1.38 S2x 1.26 cagr 0.046 vol 0.034 maxdd 0.058 worstM -0.020 | abl 0.11,-0.06,-0.09,0.10,0.06,0.05
+P DISC bench = BH CRY=2.66 ETF=0.61 | bmix S 0.98 | P1 appraisal 0.89 | each appraisal 1.66,1.00,0.85,0.74,0.54,0.36
+P DISC div = corr avg 0.21 max 0.67 ddoverlap 0.46 divratio 1.63
+P DISC each = S 3.02,2.31,2.00,0.93,0.81,0.61 | 2x 2.86,2.10,1.83,0.82,0.76,0.49
+P HOLD P1 = S 1.13 S2x 0.87 cagr 0.040 vol 0.035 maxdd 0.046 worstM -0.019 | abl 0.02,0.01,-0.13,0.29,0.23,-0.21
+P HOLD P2 = S 0.72 S2x 0.42 cagr 0.034 vol 0.047 maxdd 0.054 worstM -0.019 | abl 0.09,0.03,-0.28,0.13,0.12,-0.01
+P HOLD bench = BH CRY=0.51 ETF=1.84 | bmix S 1.34 | P1 appraisal 0.06 | each appraisal 0.42,0.38,-0.33,1.08,-0.18,-1.09
+P HOLD div = corr avg 0.27 max 0.62 ddoverlap 0.77 divratio 1.57
+P HOLD each = S 0.65,0.57,-0.07,2.03,1.56,0.11 | 2x 0.43,0.35,-0.30,1.79,1.50,-0.06
+P VAL P1 = S 1.00 S2x 0.78 cagr 0.037 vol 0.037 maxdd 0.061 worstM -0.032 | abl 0.24,0.13,0.08,-0.17,-0.05,-0.06
+P VAL P2 = S 1.26 S2x 1.02 cagr 0.065 vol 0.052 maxdd 0.072 worstM -0.021 | abl 0.20,0.07,-0.02,-0.01,0.01,0.01
+P VAL bench = BH CRY=0.68 ETF=0.68 | bmix S 0.74 | P1 appraisal 0.68 | each appraisal 0.98,0.73,0.52,-0.20,0.15,0.21
+P VAL div = corr avg 0.23 max 0.60 ddoverlap 0.80 divratio 1.64
+P VAL each = S 1.19,0.96,0.73,0.15,0.57,0.49 | 2x 1.03,0.80,0.51,0.02,0.50,0.34
+P w = w1 0.070,0.094,0.121,0.288,0.220,0.208 | w2 0.167,0.206,0.292,0.140,0.092,0.103
+err 
+--- LOG ---
+Algorithm Id:(712226291a45c49bb5f5bbe015eadd48) completed in 7.86 seconds at 24k data points per second. Processing total of 190,861 data points.

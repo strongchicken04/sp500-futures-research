@@ -1,0 +1,178 @@
+# SWING: multi-asset systematic swing research. Final report, session 1 (2026-11-28/29)
+
+**Scope.** Research and simulation only. No live orders, no broker connection, no money moved.
+
+**Data hygiene.** All computation ran inside QuantConnect. Only aggregate statistics left QC; there were no data
+exports.
+
+**Evidence vocabulary (§3.1).** Nothing in this report is "trading-ready". The best evidence level reached is
+*exploratory / promising (class 3) with holdout information*.
+
+## 1. Answer in one paragraph
+- **Search.** 72 pre-registered hypotheses were tested across 13 families and 5 universes (futures, ETFs, spot FX,
+  crypto spot, crypto perpetuals), long and short, from hourly to weekly bars, as **12,837 configurations** (all
+  COMPLETED). The effective number of independent trials is ≈ 3,051.
+- **Screen.** 693 configurations passed the DISC screen (≤ 2017; crypto ≤ 2020).
+- **Validation.** 93 frozen candidates were validated on 2018–2023 (crypto 2021–2023). **None passed the
+  pre-registered validation gate.** The deflated Sharpe ratio is the binding criterion: best 0.22 against a 0.95
+  requirement.
+- **Holdout.** A pre-registered portfolio of 6 decorrelated class-3 finalists was evaluated once on the untouched
+  holdout (2024-01 .. 2026-08). P1 (equal risk) earned a **net Sharpe of 1.13 (0.87 at 2× costs), maximum drawdown
+  4.6 %**, so it passes gate H. But its **appraisal ratio vs an equal-risk buy-and-hold mix of the same universes is
+  only 0.06** (the benchmark mix earned Sharpe 1.34 over the same period). The holdout result is mostly market
+  exposure, not demonstrated skill.
+- **Overall.** No validated, diversified, alpha-generating swing portfolio was found. The evidence is a set of
+  promising but statistically unproven trend-type rules (crypto and ETFs, long side), plus a strong set of negative
+  results.
+
+## 2. What was executed
+| Item | Count |
+|---|---|
+| Hypotheses registered (`registry/hypotheses.csv`) | 72 (60 initial + 12 in Phase 5) |
+| Hypotheses with executed configurations | 71 (H052 FX carry BLOCKED: no rate data) |
+| Configurations COMPLETED | **12,837** (0 failed; 60 with zero trades, Sharpe undefined) |
+| Of which exit-stop overlays (H061 fixed ATR stop, H072 trailing ATR stop on every event hypothesis) | 9,736 (76 %) |
+| Effective trials (correlation > 0.7 clustering of DISC streams, summed over groups) | 3,051 (FUT 390, ETF 332, FX 278, CRY 165, PERP 28 at universe level) |
+| QC backtests | 69, of which 68 usable; B001 run 1 produced no metrics because QC rejected its statistics (audit 2, screen and re-evaluation 56, validation 3, NEFF 5, SELECT 1, holdout 2) |
+| Families (§5 A–M) | all 13 + overlay family |
+| Universes | FUT 16, ETF 25, FX 9, CRY 3, PERP 2 (single-stock universe DEFERRED) |
+| Directions | long 7,414 · short 5,423 |
+| Timeframes | daily 12,651 · weekly + daily 81 · hourly / 4h → daily 105 (15-minute bars not tested) |
+| Holding horizons | 1 – 40 sessions plus signal-driven |
+
+**On the 10,000 target.** It was reached mainly through the two pre-registered exit-overlay hypotheses. They are
+genuine, distinct exit designs (L21: stops help only under conditional persistence), but they are *variants* of
+existing entries. The effective trial count (3,051) is the honest measure of search breadth.
+
+## 3. Discovery screen (DISC, gate S of AP-1 + AP-1a)
+- **Pass rate.** 693 / 12,837 (5.4 %). On synthetic random walks the same engine passes the Sharpe criterion for
+  1.4–1.7 % of configurations.
+- **By universe (configurations / pass):** CRY 1,874 / 398 · ETF 4,279 / 213 · FX 2,386 / 55 · FUT 4,236 / 20 ·
+  PERP 62 / 7.
+- **By direction:** long 667 passes, short 26. Short-side rules almost never survive.
+  - The best shorts were FX range-expansion fades (registry H029, FX, Sharpe 0.75–0.77).
+  - Futures overall: only 20 passes.
+- **Benchmark context (AP-1a, equal-risk buy-and-hold in DISC):** ETF 0.60, FUT 0.00, FX 0.19, CRY 1.76, PERP 2.1.
+  A long-only rule had to beat these through the appraisal criterion.
+
+## 4. Validation (VAL 2018–2023; crypto 2021–2023; perpetuals 2022–2023)
+| Frozen set | Candidates | Gate V pass | Class 4 | Class 3 | Class 2 | Program trials used for DSR |
+|---|---|---|---|---|---|---|
+| F001 (commit 0f06a2d) | 72 | 0 | 0 | 33 | 39 | N_eff 935 |
+| F002 (commit 8ac0d75) | 21 | 0 | 0 | 11 | 10 | N_eff 3,051 |
+
+**Strongest VAL performers** (all long, all class 3; `results/validation_F00*.txt`):
+
+| Registry | Universe | Mechanism | VAL Sharpe (1× / 3× costs) | Years + | Appraisal vs BH | PSR(0) | DSR | PBO |
+|---|---|---|---|---|---|---|---|---|
+| H066 | CRY | multi-horizon trend agreement (10/60/250) | 1.67 / 1.45 | 3/3 | 1.48 | 1.00 | 0.20 | 0.83 |
+| H004 | CRY | ADX-confirmed trend | 1.52 / 1.33 | 2/3 | 1.31 | 1.00 | 0.22 | 0.13 |
+| H024 | CRY | 1–4-week momentum | 1.44 / 1.13 | 2/3 | 1.23 | 0.99 | 0.19 | 0.62 |
+| H042 | CRY | daily trend + 4h breakout | 1.42 / 0.79 | 2/3 | 1.18 | 1.00 | 0.08 | 0.38 |
+| H006 | CRY | higher-high / higher-low persistence | 1.31 / 0.79 | 2/3 | 1.04 | 0.99 | 0.13 | 0.18 |
+| H018 | ETF | Keltner breakout | 0.52 / 0.41 | 4/6 | 0.28 | – | 0.01 | 0.02 |
+| H003 / H023 / H028 | ETF | trend, cross-sectional momentum, volatility-managed TSMOM | 0.48 | 4–5/6 | 0.13–0.20 | – | ≈ 0 | 0.27–0.51 |
+
+- **Single-test vs program-level significance.** PSR(0) ≈ 1 shows that many results would look significant as single
+  tests. The DSR, which accounts for 935–3,051 effective trials, removes that significance.
+- **Sensitivity (non-binding).** DSR stays ≤ 0.21 even with N = 72 (the VAL candidates only) or with
+  universe-specific V[SR].
+
+## 5. Portfolio and holdout (PP-1, `registry/portfolio_protocol.md`, `results/portfolio_FINAL_PORT2.txt`)
+- **Finalists.**
+  - Pool: 25 candidates (class 3, one per hypothesis × universe, chosen by DISC Sharpe).
+  - Correlation pruning (> 0.60 on DISC+VAL) left 6, frozen in commit 433bff6 before the holdout:
+    - crypto: H024 momentum, H064 close-location persistence, H029 range-expansion continuation;
+    - ETF: H041 weekly trend + daily RSI2 pullback, H028 volatility-managed TSMOM, H046 turn-of-month.
+- **Holdout runs.**
+  - Run 1 was truncated at 2026-07-01, because QC `history()` stops at the algorithm time.
+  - The technical re-run used identical finalists and weights; its execution note was committed before the run.
+
+| Window | P1 S (1× / 2×) | P2 S (1× / 2×) | P1 max DD | Benchmark mix S | P1 appraisal | Average pairwise correlation |
+|---|---|---|---|---|---|---|
+| DISC | 1.31 / 1.17 | 1.38 / 1.26 | 4.2 % | 0.98 | 0.89 | 0.21 |
+| VAL (VAL-informed selection) | 1.00 / 0.78 | 1.26 / 1.02 | 6.1 % | 0.74 | 0.68 | 0.23 |
+| **HOLD 2024-01 .. 2026-08** | **1.13 / 0.87** | 0.72 / 0.42 | 4.6 % | 1.34 | **0.06** | 0.27 |
+
+**HOLD per finalist**
+
+| Finalist | Sharpe (1× / 2×) | Appraisal vs own-universe BH |
+|---|---|---|
+| H024 CRY | 0.65 / 0.43 | 0.42 |
+| H064 CRY | 0.57 / 0.35 | 0.38 |
+| H029 CRY | −0.07 / −0.30 | −0.33 |
+| **H041 ETF** | **2.03 / 1.79** | **1.08** |
+| H028 ETF | 1.56 / 1.50 | −0.18 |
+| H046 ETF | 0.11 / −0.06 | −1.09 |
+
+Benchmark buy-and-hold Sharpe in HOLD: ETF 1.84, CRY 0.51.
+
+**Gate H (as pre-registered):** P1 passes (S > 0 at 1× and 2×).
+
+**Skeptical review (§23):**
+1. HOLD was a strong equity bull market. Equal-risk buy-and-hold of the same universes beat P1 (1.34 vs 1.13), and
+   P1's alpha against that mix is ~0.
+2. Only one finalist, H041, shows positive alpha in HOLD (appraisal 1.08). It is one rule out of 12,837
+   configurations, and in VAL it was weak (Sharpe 0.15, appraisal −0.20).
+3. Crypto finalists shrank from VAL (≈ 1.0–1.2) to HOLD (≈ 0.6) and depend on 2–3 highly correlated instruments.
+4. The holdout drawdown overlap was high (0.77 on the standardised diagnostic), so diversification is weaker than the
+   correlation of 0.27 suggests.
+5. **Classification: every finalist stays class 3.** None passed gate V, so "class 4 with holdout support" is not
+   available. Class 5–6 requires prospective data after 2026-08-27, which does not exist yet.
+
+## 6. Robust negative results (`negative_results.md`)
+- **ETF short-horizon mean reversion** (RSI2, Bollinger, pullback-in-trend, stretch, weekly trend + RSI2) is
+  DISC-strong (0.6–0.9) and collapses in VAL (≤ 0.18, several negative). The edge did not persist after 2017.
+- **Short side:** almost no rule survives costs and the screen in any universe. Crypto shorts on perpetuals fail even
+  after funding income.
+- **Futures:** 20 of 4,236 configurations passed the screen; none reached class 3.
+- **Volume, price-action, failed-breakout, cross-asset and regime families:** 2–9 screen passes each, with no
+  validated survivor.
+- **Exit overlays** (H061 / H072): they do not rescue failing entries. Top overlay candidates validated at
+  0.5–0.9 VAL Sharpe, below their bases.
+- **Hourly multi-timeframe** (H042, H043, H058): positive only on crypto. Futures and FX are negative.
+
+## 7. Process integrity (anti-cheating §24)
+**Pre-registration and freezing**
+- Hypotheses, the acceptance protocol (AP-1), its amendment (AP-1a, written before any metric was opened), the
+  portfolio protocol (PP-1) and every batch were committed before their results. F001, F002 and FINAL were frozen
+  before their evaluation runs. Commit hashes are in STATUS.md and the git log.
+
+**Data separation**
+- Screening runs never loaded validation or holdout data: history was truncated at the DISC end.
+- Holdout data was loaded only by the two portfolio runs.
+
+**Corrections disclosed**
+1. QC rejected encoded statistics (B001 run 1).
+2. Hypothesis labels were shifted by one from H027 on (`registry/ID_MAPPING.md`); computations were unaffected.
+3. Hourly configurations had pre-2010 flat days; fixed before their metrics were opened (B011E).
+4. A draft F002 ignored the max-3-per-hypothesis rule; it was discarded before it was committed or run.
+5. Holdout run 1 was truncated by the QC history-time limit; a re-run was done with identical specifications.
+
+**Reproducibility**
+- B001 re-evaluated under engine SWE-1.1 reproduced SWE-1.0 exactly (0 differences over 572 configurations).
+- Look-ahead perturbation tests found 0 violations: locally on all hypotheses, and inside QC on real data, one per
+  hypothesis × direction × universe.
+
+## 8. Limitations (`limitations.md`, 18 items)
+Key ones:
+- Equity borrow and FX financing costs are assumptions.
+- The single-stock universe was not built.
+- 15-minute bars were not tested.
+- The crypto VAL window is short (3 years; perpetuals 2 years).
+- The partially contaminated holdout for index futures and US equities is moot here: no futures finalist reached the
+  holdout.
+- Perpetual funding is aggregated per day.
+- Hourly daily-close cut-offs are assumptions.
+
+## 9. Continuation package
+- **Resume:** `checkpoints/CHECKPOINT_003.md`.
+- **Most useful next steps:**
+  1. Prospective shadow tracking of the 6 finalists and of H041 / H066 once QC data extends beyond 2026-08-27.
+     Frozen specifications are in `registry/frozen/FINAL.json` and `F00*.json`. This is the only route to class 5.
+  2. A beta-neutral test of H041 and the crypto trend rules, i.e. trading the excess over the universe benchmark, to
+     separate skill from exposure.
+  3. A single-stock universe with point-in-time selection (needed for the cross-sectional reversal and volume
+     families).
+  4. FX carry, if a rates dataset becomes available (H052).
+- **Owner reminder:** no class authorises live trading.

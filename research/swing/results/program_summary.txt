@@ -1,13 +1,13 @@
 SWING PROGRAM SUMMARY (registry IDs)
 
-Experiment registry: 12837 unique experiment ids; latest status: QUEUED 7237, COMPLETED 5600
-Screened configurations with metrics: 2501; gate-S pass 186
+Experiment registry: 12837 unique experiment ids; latest status: COMPLETED 12837
+Screened configurations with metrics: 12837; gate-S pass 693
 
-By family (configs / gate-S pass): A trend 462/60; B mean reversion 432/17; C breakout 216/16; D failed breakout 177/6; E momentum 129/18; F volatility 185/31; G volume 136/2; H price action 245/9; I multi-timeframe 60/13; J session 63/6; K cross-asset 82/2; L regime 56/2; M novel 258/4
-By universe: CRY 336/60; ETF 909/107; FUT 824/9; FX 432/10
-By direction: long 1441/180; short 1060/6
-By timeframe: daily 2441; weekly+daily 60
-Registry hypotheses with executed configurations: 54 of 72 registered
+By family (configs / gate-S pass): A trend 462/60; A-M overlay 9736/472; B mean reversion 432/17; C breakout 216/16; D failed breakout 177/6; E momentum 157/23; F volatility 185/31; G volume 136/2; H price action 245/9; I multi-timeframe 105/22; J session 97/8; K cross-asset 82/2; L regime 56/2; M novel 751/23
+By universe: CRY 1874/398; ETF 4279/213; FUT 4236/20; FX 2386/55; PERP 62/7
+By direction: long 7414/667; short 5423/26
+By timeframe: daily 12651; hourly->daily 105; weekly+daily 81
+Registry hypotheses with executed configurations: 71 of 72 registered
 
 validation_F001.txt:
 VALIDATION F001: 72 frozen candidates; N_eff (program, NEFF run) 935, N_raw 2493; var(SR per period, DISC) 0.000969
@@ -22,4 +22,11 @@ h u params | sV | DSR(N=935,global V) | DSR(N=935,universe V) | DSR(N=72 VAL can
 H004 CRY a=20;H=20 | 1.52 | 0.23 | 0.02 | 0.21
 H024 CRY k=28;H=14 | 1.44 | 0.19 | 0.02 | 0.18
 H006 CRY n=20;c=8;H=5 | 1.31 | 0.14 | 0.01 | 0.12
+
+validation_F002.txt:
+VALIDATION F002: 21 frozen candidates; N_eff (program, NEFF run) 3051, N_raw 12672; var(SR per period, DISC) 0.000987
+runs: F002V_p1: OK | F002V_p1 SWE-1.1 VALIDATE cand 21 grid 159 sha 72718fd827cf expect 72718fd827cf vchunks 10 gchunks 2 | total 33.7s load 14.9 | n_inst 3 K 143 cand 18 | VAL 2021-01-01..2023-12-31 days 1095 ann 365.6 BH_S 0.8 | n_inst 25 K 9 cand 1 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56 | n_inst 2 K 7 cand 2 | VAL 2022-01-01..2023-12-31 days 730 ann 365.8 BH_S 0.07
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 11; class 2: 10
+
 
