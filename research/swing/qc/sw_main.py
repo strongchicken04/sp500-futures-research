@@ -45,7 +45,8 @@ WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"
 WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
 WIN["VALIDATE"]["M15"] = {"DISC": (D("2010-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))}
 WIN["PYA"] = WIN["SCREEN"]
-WIN["YRS"] = WIN["SCREEN"]   # AP-1c audit: per-year tables of explicit configs on DISC
+YRS_VAL = False              # YRS on the VAL window (descriptive, only for configurations whose VAL is already consumed)
+WIN["YRS"] = WIN["SCREEN"] if not YRS_VAL else {u: {"DISC": w["VAL"]} for u, w in WIN["VALIDATE"].items()}
 DETAIL = []                  # YRS: indices into FROZEN that get full per-year output (others: summary only)
 DIAG_YEAR = 0                # YRS diagnostic: for DETAIL configs list every day of this year with nonzero return or exposure   # AP-1c re-evaluation of explicit configs on DISC (same windows / data ends as SCREEN)
 WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
@@ -135,7 +136,7 @@ class SwingBatch(QCAlgorithm):
         return t.dt.normalize().values.astype("datetime64[D]")
 
     def _load(self):
-        ends = ENDS["SCREEN" if MODE in ("NEFF", "PYA", "YRS") else "VALIDATE" if MODE == "SELECT" else MODE]
+        ends = ENDS["VALIDATE" if (MODE == "YRS" and YRS_VAL) else "SCREEN" if MODE in ("NEFF", "PYA", "YRS") else "VALIDATE" if MODE == "SELECT" else MODE]
         # date convention from SPY: choose the variant with no weekend dates
         spy = self._frame(self.syms["ETF"][0][1] if self.syms["ETF"] else self.securities["SPY"].symbol, ends["ETF"])
         wk = {}
