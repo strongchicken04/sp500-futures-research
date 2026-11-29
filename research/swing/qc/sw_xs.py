@@ -312,13 +312,30 @@ def r027(P, p):          # registry H027: currency cross-sectional momentum (ran
 
 
 # ------------------------------------------------------------------ market-neutral / combined long-short (H076-H080)
-def _nq(P, q):
-    return max(1, int(round(q * len(P["names"]))))
+MN_MIN = 6                 # fix 2026-11-29: minimum number of rankable instruments to form a market-neutral portfolio
 
 
-def xs_ls(R, n, valid):
-    """+1 for the n highest and -1 for the n lowest values per row (one market-neutral portfolio)"""
-    return xs_rank_sig(R, n, 1, valid) + xs_rank_sig(R, n, -1, valid)
+def xs_ls(R, q, valid):
+    """+1 for the q-fraction highest and -1 for the q-fraction lowest values per row (one market-neutral portfolio).
+    Fix 2026-11-29: n per side = max(1, round(q x number of rankable instruments THAT DAY)); rows with fewer than MN_MIN
+    rankable instruments stay flat. (Before the fix n was q x all instruments ever in the panel: EQ q=0.2 never traded,
+    EQ q=0.1 held ~42 % of the members per side, FUT/ETF used the full 15/25 count while fewer instruments existed.)"""
+    T, N = R.shape
+    S = np.zeros((T, N))
+    for t in range(T):
+        r = R[t]
+        ok = np.isfinite(r) & valid[t]
+        m = int(ok.sum())
+        if m < MN_MIN:
+            continue
+        n = max(1, int(round(q * m)))
+        if 2 * n > m:
+            continue
+        ii = np.where(ok)[0]
+        order = ii[np.argsort(r[ii], kind="stable")]
+        S[t, order[-n:]] = 1.0
+        S[t, order[:n]] = -1.0
+    return S
 
 
 def ls_specs(P, S):
@@ -329,13 +346,13 @@ def x076(P, p):          # market-neutral cross-sectional momentum (return t-k .
     R = colret(P["C"], p["k"])
     if p["s"]:
         R = (1 + R) / (1 + colret(P["C"], p["s"])) - 1
-    S = xs_ls(R, _nq(P, p["q"]), avail(P))
+    S = xs_ls(R, p["q"], avail(P))
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
 def x077(P, p):          # market-neutral short-term reversal: long losers / short winners, re-ranked every H bars
     R = colret(P["C"], p["k"])
-    S = xs_ls(-R, _nq(P, p["q"]), avail(P))
+    S = xs_ls(-R, p["q"], avail(P))
     reb = np.zeros(len(P["alld"]), dtype=bool); reb[::p["H"]] = True
     return ls_specs(P, hold_last(S, reb))
 
@@ -356,7 +373,7 @@ def x078(P, p):          # market-neutral residual momentum vs the universe-aver
     cs = pd.DataFrame(np.nan_to_num(res)).cumsum().values.copy()
     cs[~np.isfinite(res)] = np.nan
     R = (pd.DataFrame(cs).shift(p["s"]) - pd.DataFrame(cs).shift(p["k"])).values
-    S = xs_ls(R, _nq(P, p["q"]), A)
+    S = xs_ls(R, p["q"], A)
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
@@ -365,7 +382,7 @@ def x079(P, p):          # market-neutral 52-week-high nearness ranking (George-
     for j, t in enumerate(P["names"]):
         x = P["insts"][t]
         near[P["idx"][j], j] = x["c"] / rmax(x["c"], 252)
-    S = xs_ls(near, _nq(P, p["q"]), avail(P))
+    S = xs_ls(near, p["q"], avail(P))
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
@@ -390,7 +407,7 @@ def x082(P, p):          # futures carry (roll yield) from RAW front / second co
     if p["mode"] == "TS":
         S = np.where(np.isfinite(car) & ((car > 0) if p["dir"] > 0 else (car < 0)), float(p["dir"]), 0.0)
         return {t: {"S": to_inst(P, t, S[:, j])} for j, t in enumerate(P["names"]) if ("CARRY:" + t) in P["aux"]}
-    S = xs_ls(car, _nq(P, p["q"]), A & np.isfinite(car))
+    S = xs_ls(car, p["q"], A & np.isfinite(car))
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
@@ -412,7 +429,7 @@ def _risk_rank(P, p):
 
 def x083(P, p):          # market-neutral low-risk: long the least risky q, short the most risky q, weekly
     R, A = _risk_rank(P, p)
-    S = xs_ls(-R, _nq(P, p["q"]), A)
+    S = xs_ls(-R, p["q"], A)
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
@@ -440,7 +457,7 @@ def x084(P, p):          # market-neutral calendar-month seasonality (Heston-Sad
                 score[ti, j] = float(np.mean(vals))
     S = np.zeros(P["C"].shape)
     A = avail(P)
-    Sr = xs_ls(score, _nq(P, p["q"]), A & np.isfinite(score))
+    Sr = xs_ls(score, p["q"], A & np.isfinite(score))
     S[reb] = Sr[reb]
     return ls_specs(P, hold_last(S, reb))
 
@@ -481,7 +498,7 @@ def _value(P, measure, A):
 def x085(P, p):          # market-neutral value (earnings yield / book-to-price / combo), monthly
     A = avail(P)
     V = _value(P, p["measure"], A)
-    S = xs_ls(V, _nq(P, p["q"]), A & np.isfinite(V))
+    S = xs_ls(V, p["q"], A & np.isfinite(V))
     reb = rebal_mask(P["alld"], "M")
     return ls_specs(P, hold_last(S, reb))
 
@@ -489,7 +506,7 @@ def x085(P, p):          # market-neutral value (earnings yield / book-to-price 
 def x086(P, p):          # market-neutral profitability (gross profits / assets or ROE), monthly
     A = avail(P)
     Q = _fund(P, "GPA" if p["measure"] == "gpa" else "ROE")
-    S = xs_ls(Q, _nq(P, p["q"]), A & np.isfinite(Q))
+    S = xs_ls(Q, p["q"], A & np.isfinite(Q))
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "M")))
 
 
@@ -499,7 +516,7 @@ def x087(P, p):          # market-neutral value + 12-1 momentum (mean percentile
     R = (1 + colret(P["C"], 252)) / (1 + colret(P["C"], 21)) - 1
     M = _pct(R, A)
     Z = np.where(np.isfinite(V) & np.isfinite(M), (V + M) / 2, np.nan)
-    S = xs_ls(Z, _nq(P, p["q"]), A & np.isfinite(Z))
+    S = xs_ls(Z, p["q"], A & np.isfinite(Z))
     return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "M")))
 
 

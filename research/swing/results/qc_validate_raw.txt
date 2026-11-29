@@ -205,3 +205,16 @@ W00 = H006PERP+:0.509,3000,0.50,5,15;H025PERP+:0.471,3000,0.60,2,9
 err 
 --- LOG ---
 Algorithm Id:(d2a88e58f732bab62d6306f727b74db6) completed in 2.45 seconds at 13k data points per second. Processing total of 32,143 data points.
+### SWING PYA1 | project 40156751 backtest 3d9f9fd516e699b01146b4dc6eeb0be8 | VALID | collected 2026-11-29 10:52 UTC
+M batch = PYA1 SWE-1.1 PYA cfg 0:0 n 14 sha 6df8fc13568b expect 6df8fc13568b chunks 3 recs 14
+M time = total 24.9s load 22.0 conv end wkend(end)=0 wkend(start)=0 
+M u CRY = n_inst 2 K 2 0.0s | DISC 2015-09-23..2020-12-31 days 1927 ann 365.4 BH_S 1.76 | lookahead tests 2 violations 0 untestable 0
+M u ETF = n_inst 25 K 3 0.3s | DISC 1999-01-04..2017-12-29 days 4780 ann 251.8 BH_S 0.6 | lookahead tests 1 violations 0 untestable 0
+M u FUT = n_inst 15 K 7 1.1s | DISC 1999-01-04..2017-12-29 days 4837 ann 254.8 BH_S 0.0 | lookahead tests 3 violations 0 untestable 0
+M u FX = n_inst 9 K 2 0.2s | DISC 2003-02-24..2017-12-31 days 4645 ann 312.8 BH_S 0.19 | lookahead tests 2 violations 0 untestable 0
+Z00 = 52,30,1859,53,16,56,63,0.533,15;59,56,410,42,19,116,62,0.800,10;55,52,432,47,17,117,57,0.900,10;58,56,513,53,40,124,38,0.714,14;52,50,330,53,41,198,30,0.714,14;51,48,410,53,26,127,34,0.833,12
+Z01 = 113,77,187,50,79,62,68,0.500,6;115,78,187,50,79,66,69,0.500,6;65,52,746,53,20,99,62,0.533,15;53,48,868,47,22,113,53,0.900,10;74,71,451,53,29,84,76,1.000,10;66,63,379,53,27,111,68,1.000,10
+Z02 = 67,63,558,47,27,94,69,0.900,10;50,48,191,42,16,70,51,0.800,10
+err 
+--- LOG ---
+Algorithm Id:(3d9f9fd516e699b01146b4dc6eeb0be8) completed in 24.81 seconds at 11k data points per second. Processing total of 264,836 data points.

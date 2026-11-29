@@ -84,3 +84,9 @@ kept as a record and superseded.
     non-EQ results are unaffected. PARITY2 re-checks parity.
   - EQ is re-evaluated again: B012E2 (screen), F003R2 (F003 candidates on VAL), F004 validation and HOLDEQ3 (EQ
     holdout, contaminated label).
+
+## Correction: market-neutral leg size (2026-11-29, SWE-1.2)
+- H076–H079, H082 (XS), H083 and H084 configurations were evaluated with legs sized on the full panel count, not
+  the per-day rankable count (EXECUTION_SEMANTICS.md §9).
+- Results from B014, B015, B017, B018 and B019 are superseded by their E3 re-evaluations (same hashes).
+- B020 (H085–H087) is run only with the fixed engine.

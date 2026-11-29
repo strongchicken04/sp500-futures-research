@@ -7,7 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from grids import configs, IMPL_NOTES
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ENGINE = "SWE-1.1"
+ENGINE = "SWE-1.2"
 HASH_ENGINE = "SWE-1.0"     # strategy semantics version used in configuration hashes (unchanged across SWE-1.x)
 COST = "C1 (qc/sw_run.py cost_of; costs.md)"
 WINDOWS = {"SCREEN": "DISC: FUT/ETF/FX data start..2017-12-31, CRY 2015-01-01..2020-12-31 (history loaded only to these dates)"}

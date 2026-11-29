@@ -2487,3 +2487,12 @@ Z03 = 21,17,546,26,7,113,21;-18,-22,310,16,-3,169,-18;-18,-22,416,11,-5,229,-18;
 err 
 --- LOG ---
 Algorithm Id:(ab042f4f623ce144f484ab32d5f87fc4) completed in 29.25 seconds at 7k data points per second. Processing total of 212,791 data points.
+### SWING B019_p1 | project 40156751 backtest b307f9713d63981cd31cdf8feb29e9c8 | VALID | collected 2026-11-29 10:51 UTC
+M batch = B019_p1 SWE-1.1 EQSCREEN cfg 13249:13263 n 14 sha 3466bf3bbf63 expect 3466bf3bbf63 chunks 2 recs 14
+M time = total 792.3s collect 294.8s engine 218.8s prefill 2114 completed 1918
+M u EQ = stocks seen 2114 usable 2088 topN 500 | DISC 2005-01-03..2017-12-29 days 3272 ann 252.0 BH_S 0.56
+Z00 = -9,-12,23778,69,-10,384,-7;NA,NA,0,0,0,0,NA;-11,-13,15547,77,-17,458,-7;NA,NA,0,0,0,0,NA;7,0,29593,69,5,212,9;NA,NA,0,0,0,0,NA;-14,-16,17210,62,-18,415,-10;NA,NA,0,0,0,0,NA
+Z01 = -58,-79,35000,15,-16,212,-58;NA,NA,0,0,0,0,NA;-120,-165,27992,0,-12,165,-120;NA,NA,0,0,0,0,NA;-10,-22,1251,0,0,10,-10;NA,NA,0,0,0,0,NA
+err 
+--- LOG ---
+Algorithm Id:(b307f9713d63981cd31cdf8feb29e9c8) completed in 792.25 seconds at 39k data points per second. Processing total of 30,723,040 data points.

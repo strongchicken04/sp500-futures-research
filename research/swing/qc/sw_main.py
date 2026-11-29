@@ -22,7 +22,7 @@ CFG_SHA = "__SHA__"
 MODE = "SCREEN"
 NEFF_U = None                # NEFF mode: restrict to these universes (list) to keep a run short
 FROZEN = []                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
-ENGINE = "SWE-1.1"
+ENGINE = "SWE-1.2"
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB", "GLD", "SLV", "USO", "UNG",
        "TLT", "IEF", "SHY", "HYG", "LQD", "EEM", "EFA", "FXI"]

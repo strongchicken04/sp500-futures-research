@@ -111,3 +111,25 @@ RECEQ1 (first attempt) recorded no comparison because of a code defect, so it is
 - Fixed by loading complete histories. B012 / F003 / HOLDEQ1 are superseded by B012E / F003R / HOLDEQ2.
 - **Lesson:** the order-level LEAN confirmation is not a formality. It caught a data-handling defect that the
   vectorised parity and look-ahead tests could not see, because those tests use the same, gap-affected input.
+
+## 9. Market-neutral portfolio-size defect (found 2026-11-29, engine SWE-1.2)
+**Defect.** `sw_xs._nq` sized each leg as q × (number of instruments ever in the panel), not as q × the instruments
+that can be ranked that day. Affected hypotheses: H076–H079 (B014, B015), H082 XS (B017), H083 / H084 (B018, B019).
+- U-EQ: the panel holds ~2,100 stocks over 2005–2017, but only ~500 are members on any day.
+  - q = 0.2 gave 418 names per side, more than half the members, so these configurations **never traded**:
+    29 configurations had 0 trades.
+  - q = 0.1 gave 209 names per side, i.e. ~42 % of the members per side, not the registered 10 %.
+- U-FUT / U-ETF: q was taken from the full 15 / 25 instruments while fewer existed. Cross-sectional FUT portfolios
+  therefore stayed flat until enough instruments had data (~2008), which interacts with the AP-1c years problem.
+
+**How it was found.** The B019 EQ configurations with q = 0.2 reported 0 trades.
+
+**Fix (fixed before any corrected number was seen).**
+- n per side = max(1, round(q × rankable instruments that day)).
+- Days with fewer than 6 rankable instruments (`MN_MIN`) stay flat.
+- Days where 2n exceeds the rankable count stay flat.
+
+**Re-evaluation.** Same configuration hashes (no new trials). B014E3, B015E3, B017E3, B018E3 and B019E3 supersede
+B014, B015, B017, B018 and B019 in the screen.
+- AP-1c results (PYA1) remain valid for the configurations that do not use `xs_ls`: H023, H028, H029, H061, H072.
+- For H076 / H083 the corrected re-evaluation decides; the PYA1 active-year ratios are superseded.

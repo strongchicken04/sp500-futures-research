@@ -18,7 +18,7 @@ from grids import configs
 BATCH = "B020_p1"
 LO, HI = 13263, 13275
 CFG_SHA = "37a1d07b2e2a"
-ENGINE = "SWE-1.1"
+ENGINE = "SWE-1.2"
 TOPN = 500
 MODE = "SCREEN"
 FROZEN = []
