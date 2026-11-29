@@ -440,7 +440,7 @@ class SwingBatch(QCAlgorithm):
             j = cf.index(c)
             recs.append(f"{i}:" + encode_txt(res["DISC"], j).split(",")[0] + "," + str(int(round(res["DISC"]["py"][j] * 100))) + "|" + year_summary(rows))
             if i in DETAIL:
-                det.append(f"{i}:" + " ".join(f"{y % 100:02d}:{int(round(r * 1e4))}:{e}:{e1}:{e6}" for y, r, e, e1, e6, n in rows))
+                det += [f"{i}:{y % 100:02d}:{int(round(r * 1e4))}:{e}:{e1}:{e6}" for y, r, e, e1, e6, n in rows]   # one item per year (200-char limit)
         ch = pack(recs, 198) + ["#"] + pack(det, 198)
         for i, c in enumerate(ch[:42]):
             S(f"Y{i:02d}", c)

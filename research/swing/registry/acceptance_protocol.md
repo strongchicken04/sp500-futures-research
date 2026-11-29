@@ -106,3 +106,20 @@ calendar years, including years in which a configuration cannot trade because it
 - **Max-3 rule.** It still applies per registry hypothesis, counted over all frozen sets.
   - H023 / H029 / H028 / H061 / H072 / H076 already used frozen slots in F001–F004.
   - A hypothesis whose 3 slots are used gets no new candidates from AP-1c.
+
+## Audit outcome: AP-1c REJECTED, replaced by AP-1d (2026-11-29, post-result amendment, labelled as such)
+- Audit: `results/AP1C_AUDIT.md`. QC evidence: runs PYA1, YRS1b and YRS2a–YRS5.
+- **AP-1c is rejected.** Its exposure-based denominator rewards strategies that are flat by choice: in the
+  stratified sample, corr(uplift, choice-inactive years) = 0.72 versus corr(uplift, data-inactive years) = 0.18.
+  AP-1c confers no status. Its PYA1 results stay in the record.
+- **AP-1d** (signal-independent data eligibility) replaces it.
+  - The gate-S years criterion is evaluated over **eligible years**: calendar years of the DISC window with ≥ 126
+    days on which the configuration has at least `m_required` tradable instruments (`sw_run.m_required`: 6 for
+    market-neutral `xs_ls`, 2 × top for top-n rankings, else 1).
+  - A tradable instrument has a bar and ≥ 252 bars of history.
+  - At least **8 eligible years** are required. The 55 % threshold is unchanged.
+- **Application.** AP-1d is applied uniformly. It can only turn a FAIL into a PASS for configurations that fail on
+  years alone.
+  - The original AP-1 `pass` is never changed. AP-1d lives in the column `pass_ap1d`, and promoted candidates carry
+    the tag `AP-1d` in every record.
+- **Gate V** is unchanged. N_eff and the DSR benchmark are unaffected because no configurations are added.

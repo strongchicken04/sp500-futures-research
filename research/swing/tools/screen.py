@@ -62,6 +62,12 @@ for fn in sorted((ROOT / "results").glob("pya_*.csv")):
     for q in csv.DictReader(open(fn)):
         if q["reproduced"] == "1":
             PYA[q["id"]] = (float(q["pya"]), float(q["s"]), float(q["py"]))   # valid only for the engine state it reproduced
+AP1D = {}                                  # AP-1d: eligibility-based years criterion (results/ap1c_audit_detail.csv, QC YRS runs)
+_ad = ROOT / "results" / "ap1c_audit_detail.csv"
+if _ad.exists():
+    for q in csv.DictReader(open(_ad)):
+        if q["SWE12_S"] not in ("", "None"):
+            AP1D[q["id"]] = (int(q["pass_ELIG"]) == 1 and int(q["nE"]) >= 8, float(q["SWE12_S"]))
 out = []
 for (h, u, dr), rs in groups.items():
     keys = list(grid_of(h, u))
@@ -78,9 +84,12 @@ for (h, u, dr), rs in groups.items():
                 "appraisal>=0.3": r["a"] >= 0.3}
         r["pass"] = int(all(crit.values()))                 # AP-1 (+AP-1a) as registered: never changed by AP-1c
         r["pass_ap1c"] = int(not r["pass"] and r["ap1c"] and all(v for k, v in crit.items() if k != "years>=55%"))
+        ad = AP1D.get(r["id"])                   # only for the engine state the audit evaluated (same S)
+        r["pass_ap1d"] = int(not r["pass"] and ad is not None and ad[0] and abs(ad[1] - r["s"]) < 1e-9
+                             and all(v for k, v in crit.items() if k != "years>=55%"))
         r["n_crit"] = sum(crit.values())
         out.append(r)
-fields = ["id", "hash", "h", "u", "dir"] + sorted(k for k in {k for r in out for k in r} if k.startswith("p_")) + ["s", "s2", "n", "py", "ar", "dd", "a", "plateau", "n_nb", "n_crit", "ap1c", "pass", "pass_ap1c"]
+fields = ["id", "hash", "h", "u", "dir"] + sorted(k for k in {k for r in out for k in r} if k.startswith("p_")) + ["s", "s2", "n", "py", "ar", "dd", "a", "plateau", "n_nb", "n_crit", "ap1c", "pass", "pass_ap1c", "pass_ap1d"]
 with open(ROOT / "results" / "screen_DISC.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(out)
 S = np.array([r["s"] for r in out])

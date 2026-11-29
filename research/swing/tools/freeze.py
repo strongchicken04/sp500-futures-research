@@ -13,7 +13,8 @@ def main():
     F = sys.argv[1]
     out = ROOT / "registry" / "frozen" / f"{F}.json"
     assert not out.exists(), "frozen files are immutable"
-    rows = [r for r in csv.DictReader(open(ROOT / "results" / "screen_DISC.csv")) if r["pass"] == "1"]
+    ap1d = "--ap1d" in sys.argv                                # AP-1d (results/AP1C_AUDIT.md): include eligibility passes, tagged
+    rows = [r for r in csv.DictReader(open(ROOT / "results" / "screen_DISC.csv")) if r["pass"] == "1" or (ap1d and r.get("pass_ap1d") == "1")]
     prev = set(); used = {}
     for f in [x for x in (ROOT / "registry" / "frozen").glob("F0*.json") if "_" not in x.stem]:
         for c in json.loads(f.read_text())["candidates"]:
@@ -31,11 +32,12 @@ def main():
     for h, rs in sorted(byh.items()):
         for r in rs:
             c = hmap[r["hash"]]
-            cands.append({"hash": r["hash"], "id": r["id"], "cfg": c, "disc": {k: r[k] for k in ("s", "s2", "n", "py", "a", "plateau")}})
+            cands.append({"hash": r["hash"], "id": r["id"], "cfg": c, "disc": {k: r[k] for k in ("s", "s2", "n", "py", "a", "plateau")},
+                          "tag": "AP-1d" if r["pass"] != "1" else "AP-1"})
     frozen = [c["cfg"] for c in cands]
     sha = hashlib.sha1(json.dumps(frozen, sort_keys=True).encode()).hexdigest()[:12]
     out.write_text(json.dumps({"frozen": F, "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "engine": ENGINE,
-                               "rule": "AP-1 gate S + AP-1a; max 3 per hypothesis by DISC net Sharpe", "sha": sha,
+                               "rule": "AP-1 gate S + AP-1a" + (" + AP-1d (tagged)" if ap1d else "") + "; max 3 per hypothesis by DISC net Sharpe", "sha": sha,
                                "candidates": cands}, indent=1))
     order = sorted(range(len(frozen)), key=lambda i: (frozen[i]["u"], frozen[i]["h"]))
     parts = [order[i:i + 36] for i in range(0, len(order), 36)]
