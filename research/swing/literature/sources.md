@@ -35,6 +35,9 @@
 | L25 | Frazzini, Pedersen (2014). Betting against beta. *J. Financial Economics* 111(1), 1–25. doi:10.1016/j.jfineco.2013.10.005 | yes | yes |
 | L26 | Ang, Hodrick, Xing, Zhang (2006). The cross-section of volatility and expected returns. *J. Finance* 61(1), 259–299. doi:10.1111/j.1540-6261.2006.00836.x | yes | yes |
 | L27 | Heston, Sadka (2008). Seasonality in the cross-section of stock returns. *J. Financial Economics* 87(2), 418–445. doi:10.1016/j.jfineco.2007.02.003 | yes | yes |
+| L28 | Fama, French (1992). The cross-section of expected stock returns. *J. Finance* 47(2), 427–465. doi:10.1111/j.1540-6261.1992.tb04398.x | yes | yes |
+| L29 | Novy-Marx (2013). The other side of value: the gross profitability premium. *J. Financial Economics* 108(1), 1–28. doi:10.1016/j.jfineco.2013.01.003 | yes | yes |
+| L30 | Asness, Moskowitz, Pedersen (2013). Value and momentum everywhere. *J. Finance* 68(3), 929–985. doi:10.1111/jofi.12021 | yes | yes |
 
 ## Abstract-level content and relevance
 - **L01.** 58 liquid futures (equity, FX, commodity, bonds), 1985–2009.
@@ -106,3 +109,10 @@
   (NYSE/AMEX 1963–2002); not explained by size, industry, earnings announcements or dividends.
   - *Limits:* later work attributes much of it to common factors.
   - *Relevance:* H084.
+- **L28.** Size and book-to-market capture much of the US cross-section of average returns, 1963–1990.
+  - *Relevance:* H085.
+- **L29.** Gross profits-to-assets predicts returns about as well as book-to-market; profitability hedges value.
+  - *Relevance:* H086.
+- **L30.** Value and momentum premia in eight markets / asset classes, negatively correlated, with a common factor
+  structure.
+  - *Relevance:* H087.
