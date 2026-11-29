@@ -49,6 +49,8 @@ class SwingEq(QCAlgorithm):
         self.last_month = None
         self.data = {}          # symbol str -> dict of lists
         self.member = {}        # symbol str -> list of [start, end] dates
+        self.symobj = {}        # symbol str -> Symbol
+        self.gap_fixed = 0
         self.prefill_n = 0
         self.err = []
 
@@ -66,6 +68,7 @@ class SwingEq(QCAlgorithm):
         for sec in changes.added_securities:
             k = sec.symbol.value + "|" + str(sec.symbol.id)
             self.member.setdefault(k, []).append([d, None])
+            self.symobj[k] = sec.symbol
             if k not in self.data:
                 self.data[k] = {"dates": [], "o": [], "h": [], "l": [], "c": [], "v": []}
                 try:
@@ -82,6 +85,43 @@ class SwingEq(QCAlgorithm):
             k = sec.symbol.value + "|" + str(sec.symbol.id)
             if k in self.member and self.member[k] and self.member[k][-1][1] is None:
                 self.member[k][-1][1] = d
+
+    def _complete_history(self):
+        """Replace the bars collected during membership by each stock's COMPLETE daily history (fix 2026-11-29): bars
+        collected only while a stock was a universe member left gaps after removal, and an engine position open at
+        removal then jumped the gap in one bar. Entries stay gated by membership; exits now see continuous prices."""
+        end = self.end_date
+        start = self.start_date - timedelta(days=400)
+        keys = [k for k in self.data if k in self.symobj]
+        self.gap_fixed = 0
+        for i in range(0, len(keys), 50):
+            chunk = keys[i:i + 50]
+            try:
+                df = self.history([self.symobj[k] for k in chunk], start, end, Resolution.DAILY)
+            except Exception as e:
+                self.err.append(f"complete {type(e).__name__}"); continue
+            if df is None or len(df) == 0:
+                continue
+            df = df.reset_index()
+            tcol = "time" if "time" in df.columns else df.columns[-1]
+            for k in chunk:
+                sub = df[df["symbol"].astype(str) == str(self.symobj[k])] if "symbol" in df.columns else None
+                if sub is None or len(sub) < 2:
+                    continue
+                a = {"dates": [], "o": [], "h": [], "l": [], "c": [], "v": []}
+                for ts, o, h, l, c, v in zip(sub[tcol], sub["open"], sub["high"], sub["low"], sub["close"], sub.get("volume", sub["close"] * 0)):
+                    self._app_to(a, pd.Timestamp(ts), o, h, l, c, v)
+                if len(a["dates"]) >= len(self.data[k]["dates"]):
+                    self.data[k] = a
+                    self.gap_fixed += 1
+
+    def _app_to(self, a, ts, o, h, l, c, v):
+        if ts.hour == 0 and ts.minute == 0:
+            ts = ts - pd.Timedelta(seconds=1)
+        dt = np.datetime64(ts.date(), "D")
+        if a["dates"] and a["dates"][-1] >= dt:
+            return
+        a["dates"].append(dt); a["o"].append(float(o)); a["h"].append(float(h)); a["l"].append(float(l)); a["c"].append(float(c)); a["v"].append(float(v))
 
     def _add(self, k, ts, o, h, l, c, v):
         if ts.hour == 0 and ts.minute == 0:
@@ -110,7 +150,7 @@ class SwingEq(QCAlgorithm):
             S(f"H {wn}", f"rec {encode_txt(m, 0)} (s,s2,n,py,ar,dd,a) | {w[0]}..{w[1]} days {w[2]} BH_S {w[5]}")
         sha = hashlib.sha1(json.dumps(FROZEN, sort_keys=True).encode()).hexdigest()[:12]
         S("M batch", f"{BATCH} {ENGINE} HOLDEQ cand {len(FROZEN)} sha {sha} expect {CFG_SHA}")
-        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n} stocks {len(self.data)} usable {len(insts)}")
+        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n} completed {self.gap_fixed} stocks {len(self.data)} usable {len(insts)}")
         if self.err:
             S("ERR", " ; ".join(self.err)[:200])
 
@@ -137,7 +177,7 @@ class SwingEq(QCAlgorithm):
         sha = hashlib.sha1(json.dumps(FROZEN, sort_keys=True).encode()).hexdigest()[:12]
         v = info.get("VAL") or ("-",) * 6
         S("M batch", f"{BATCH} {ENGINE} VALIDATE cand {len(FROZEN)} grid {len(self.cfgs)} sha {sha} expect {CFG_SHA}")
-        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n}")
+        S("M time", f"total {round(time.time() - self.t0, 1)}s prefill {self.prefill_n} completed {self.gap_fixed}")
         S("M u EQ", f"stocks seen {len(self.data)} usable {len(insts)} | VAL {v[0]}..{v[1]} days {v[2]} ann {v[3]} BH_S {v[5]}")
         if self.err:
             S("ERR", " ; ".join(self.err)[:200])
@@ -146,6 +186,7 @@ class SwingEq(QCAlgorithm):
         S = self.set_runtime_statistic
         try:
             t_load = round(time.time() - self.t0, 1)
+            self._complete_history()
             insts = []
             end = np.datetime64("2017-12-31") if MODE == "SCREEN" else np.datetime64("2026-08-31") if MODE == "HOLDEQ" else np.datetime64("2023-12-31")
             for k, a in self.data.items():
@@ -176,7 +217,7 @@ class SwingEq(QCAlgorithm):
             sha = hashlib.sha1(json.dumps(self.cfgs, sort_keys=True).encode()).hexdigest()[:12]
             w = info.get("DISC") or ("-",) * 6
             S("M batch", f"{BATCH} {ENGINE} EQSCREEN cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(ch)} recs {len(recs)}")
-            S("M time", f"total {round(time.time() - self.t0, 1)}s collect {t_load}s engine {info.get('sec')}s prefill {self.prefill_n}")
+            S("M time", f"total {round(time.time() - self.t0, 1)}s collect {t_load}s engine {info.get('sec')}s prefill {self.prefill_n} completed {self.gap_fixed}")
             S("M u EQ", f"stocks seen {len(self.data)} usable {len(insts)} topN {TOPN} | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} BH_S {w[5]}")
         except Exception as e:
             import traceback

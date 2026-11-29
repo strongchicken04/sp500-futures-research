@@ -302,3 +302,35 @@ R seg = Sharpe LEAN NA engine NA | sum LEAN 0.000 engine 0.000 | corr NA | days 
 err 
 --- LOG ---
 Algorithm Id:(2a4f712653365398868a8c7c741e008e) completed in 806.61 seconds at 6k data points per second. Processing total of 4,706,099 data points.
+### SWING RECEQ1b | project 40156751 backtest b7e0cbb74d853f05d6a47acab002f967 | VALID | collected 2026-11-29 07:03 UTC
+Q seg = 502,6.9041673329e+00,2.3748741492e+01,6.9714712930e+00,2.4543363793e+01,2.4132123937e+01
+R label = RECEQ1b EQ {"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10} 2018-01-01..2019-12-31
+R online = online(trailing 600)-vs-offline mismatches 0 of 244043 stock-days | orders 4913 | fees/base 1.689 | stocks 1050
+R seg = Sharpe LEAN 1.01 engine 1.00 | sum LEAN 6.904 engine 6.971 | corr 1.000 | days 502
+err 
+--- LOG ---
+Algorithm Id:(b7e0cbb74d853f05d6a47acab002f967) completed in 832.43 seconds at 6k data points per second. Processing total of 4,706,099 data points.
+### SWING RECEQ2b | project 40156751 backtest c162461558d4cd767e66e9ba2f538101 | VALID | collected 2026-11-29 07:16 UTC
+Q seg = 504,9.6928854960e+00,3.3554983900e+01,9.5660469919e+00,3.4700849543e+01,3.4082537445e+01
+R label = RECEQ2b EQ {"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10} 2020-01-01..2021-12-31
+R online = online(trailing 600)-vs-offline mismatches 0 of 240230 stock-days | orders 5287 | fees/base 1.184 | stocks 1084
+R seg = Sharpe LEAN 1.19 engine 1.15 | sum LEAN 9.693 engine 9.566 | corr 0.999 | days 504
+err 
+--- LOG ---
+Algorithm Id:(c162461558d4cd767e66e9ba2f538101) completed in 787.49 seconds at 7k data points per second. Processing total of 5,201,916 data points.
+### SWING RECEQ3b | project 40156751 backtest a0550b6cd2d1a8cf4fb5ca9307a7e815 | VALID | collected 2026-11-29 07:31 UTC
+Q seg = 500,-7.6327844060e-01,2.6397426785e+01,3.3057791004e-01,2.7604347011e+01,2.6867731480e+01
+R label = RECEQ3b EQ {"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10} 2022-01-01..2023-12-31
+R online = online(trailing 600)-vs-offline mismatches 0 of 245959 stock-days | orders 3952 | fees/base 0.988 | stocks 1018
+R seg = Sharpe LEAN -0.11 engine 0.04 | sum LEAN -0.763 engine 0.331 | corr 0.995 | days 500
+err 
+--- LOG ---
+Algorithm Id:(a0550b6cd2d1a8cf4fb5ca9307a7e815) completed in 873.51 seconds at 6k data points per second. Processing total of 5,587,704 data points.
+### SWING RECEQ4b | project 40156751 backtest 282d69c16d4a926636196bbaf3cdbea8 | VALID | collected 2026-11-29 07:50 UTC
+Q seg = 665,5.3751991382e+00,2.7101225157e+01,5.0805612584e+00,2.6981066620e+01,2.6931228756e+01
+R label = RECEQ4b EQ {"h": "H032", "u": "EQ", "dir": 1, "v": 0.6, "H": 10} 2024-01-01..2026-08-27
+R online = online(trailing 600)-vs-offline mismatches 0 of 326709 stock-days | orders 6025 | fees/base 1.511 | stocks 1133
+R seg = Sharpe LEAN 0.64 engine 0.60 | sum LEAN 5.375 engine 5.081 | corr 0.996 | days 665
+err 
+--- LOG ---
+Algorithm Id:(282d69c16d4a926636196bbaf3cdbea8) completed in 1101.94 seconds at 7k data points per second. Processing total of 7,654,729 data points.

@@ -71,3 +71,23 @@ for c in cases:
     L.append("")
 (ROOT / "results" / "reconciliation_finalists.txt").write_text("\n".join(L) + "\n")
 print("\n".join(L))
+
+# ---- U-EQ candidate (H033 EQ): segments RECEQ1b-3b = VAL 2018-2023, RECEQ4b = HOLD 2024-2026 (PP-1b holdout already run)
+eq = []
+for lab, wn in (("RECEQ1b", "VAL"), ("RECEQ2b", "VAL"), ("RECEQ3b", "VAL"), ("RECEQ4b", "HOLD")):
+    b = blocks.get(lab)
+    if not b:
+        eq.append((lab, wn, None, "missing")); continue
+    st = stats(b)
+    ok = "| VALID |" in b.splitlines()[0] and "exceeded maximum number of orders" not in b and "Q seg" in st
+    eq.append((lab, wn, [float(x) for x in st["Q seg"].split(",")] if ok else None, st.get("R online", "")))
+L2 = ["H033 EQ (code H032, v=0.6, H=10) order-level LEAN vs engine, PIT universe top-500:"]
+for lab, wn, q, on in eq:
+    L2.append(f"   {lab} ({wn}): {on}")
+for wn in ("VAL", "HOLD"):
+    r = comb([q for _, w, q, _ in eq if w == wn and q], 252.0)
+    if r:
+        L2.append(f"   {wn}: Sharpe LEAN {r['SL']:.2f} engine {r['SE']:.2f} | sum LEAN {r['sumL']:.3f} engine {r['sumE']:.3f} | corr {r['corr']:.3f} | days {int(r['n'])}")
+with open(ROOT / "results" / "reconciliation_finalists.txt", "a") as fh:
+    fh.write("\n".join(L2) + "\n")
+print("\n".join(L2))

@@ -52,3 +52,27 @@ starts in 2010 (crypto 2015). The years before the hourly data therefore entered
 **Fix.** Before any B011 metric was opened, the engine was changed: an instrument is active for hourly configurations
 only from its first hourly bar. B011 is re-evaluated as B011E (same configurations and hashes). The B011 results are
 kept as a record and superseded.
+
+## Correction: U-EQ engine price gaps (2026-11-29, found by the order-level LEAN confirmation)
+**Defect**
+- `qc/sw_eq_main.py` (B012 screen, F003 validation, PP-1b holdout HOLDEQ1) collected daily bars only while a stock
+  was a universe member.
+- When a stock left the universe while an engine position was open, its prices stopped and resumed only on
+  re-entry. The engine then carried the position across the gap in a single bar, which produced artificial extreme
+  daily returns (F003 candidate kurtosis 59).
+
+**How it was found**
+- The LEAN order-level runs (RECEQ1b–4b) keep data for held stocks, so they have continuous prices. They gave a VAL
+  Sharpe of 0.74 for the same configuration (LEAN 0.71), against 1.48 in F003.
+
+**Fix**
+- At the end of each EQ run, every stock that was ever seen gets its COMPLETE daily history. Entries remain gated by
+  membership; exits see continuous prices.
+
+**Status of the affected results**
+- B012, F003 and HOLDEQ1 are SUPERSEDED but kept as records.
+- B012 is re-evaluated as B012E (same configurations and hashes). F003's frozen candidates are re-run on VAL (F003R),
+  and the PP-1b candidate on HOLD (HOLDEQ2).
+- **The EQ holdout has now been looked at twice** (HOLDEQ1 under the defect, HOLDEQ2 corrected), so it is labelled
+  contaminated for EQ. Classes cannot rise on it.
+- Any configuration that passes gate S only under B012E becomes a new frozen set (F004) before its validation.
