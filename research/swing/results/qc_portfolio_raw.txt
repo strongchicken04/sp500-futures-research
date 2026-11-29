@@ -1,0 +1,8 @@
+### SWING POOL_SELECT | project 40156751 backtest 2180c2483a3ec00a9d716001d2f7959d | VALID | collected 2026-11-29 01:27 UTC
+K kept = 0,9,14,15,17,24
+M batch = POOL_SELECT SWE-1.1 SELECT pool 25 kept 6 sha 49e7409f3a4f expect 49e7409f3a4f
+M time = total 17.4s load 13.2
+err 
+--- LOG ---
+QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
+Algorithm Id:(2180c2483a3ec00a9d716001d2f7959d) completed in 17.28 seconds at 29k data points per second. Processing total of 499,820 data points.
