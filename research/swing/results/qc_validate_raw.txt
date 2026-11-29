@@ -457,3 +457,14 @@ Y04 = 3:18:202:257:257:257;3:19:-12:258:258:258;3:20:456:259:259:259;3:21:-609:2
 err 
 --- LOG ---
 Algorithm Id:(d438685c92f98fce0832a90f3304022a) completed in 26.87 seconds at 6k data points per second. Processing total of 155,119 data points.
+### SWING F007V_p1 | project 40156751 backtest 23d32bdeb45a273758973b4b03665707 | VALID | collected 2026-11-29 12:43 UTC
+M batch = F007V_p1 SWE-1.2 VALIDATE cand 3 grid 18 sha 113834903f8d expect 113834903f8d vchunks 2 gchunks 1
+M time = total 40.3s load 37.2
+M u ETF = n_inst 25 K 9 cand 1 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56
+M u FUT = n_inst 16 K 9 cand 2 | VAL 2018-01-02..2023-12-29 days 1547 ann 258.4 BH_S 0.44
+V00 = 0:0.22,0.21,0.20,0.19,3/6,184,-0.30,0.57,-2.04,23.5,0.2954,0.57,0.12;1:0.30,0.29,0.29,0.28,4/6,94,-0.00,0.63,-1.25,21.5,0.1954,0.54,0.16
+V01 = 2:0.13,0.11,0.08,0.03,3/6,640,-0.09,0.59,-1.45,15.9,0.3583,0.86,-0.04
+W00 = H089ETF+:0.711,3000,0.30,3,9;H089FUT+:0.534,3000,0.50,3,9
+err 
+--- LOG ---
+Algorithm Id:(23d32bdeb45a273758973b4b03665707) completed in 40.16 seconds at 8k data points per second. Processing total of 302,630 data points.

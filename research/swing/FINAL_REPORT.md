@@ -328,3 +328,23 @@ All runs in QC project 40156751. Detailed files:
 **Totals**
 - 13,275 configurations; 87 registered hypotheses (H052 blocked); 29 mechanisms plus constructions C01 and X01.
 - 107 validated candidates; **0 pass gate V**. Nothing is tradable.
+
+## Addendum A7 (2026-11-29): variance-risk-premium timing (H089); pre-FOMC drift (H088) blocked
+
+**H088 pre-FOMC drift (M30): BLOCKED.**
+- The official FOMC calendar (www.federalreserve.gov) is not reachable from this environment's network allowlist.
+- The dates were deliberately not reconstructed from memory. No configuration was run.
+
+**H089 variance-risk-premium timing (M31; B021, 36 configurations).**
+- Signal: VIX² minus 21-day realised variance of the index, percentile-ranked over 750 days.
+- Gate S (AP-1, no amendment): **4 passes**, all on the long side.
+  - FUT: p 0.5, H 60: S 0.63, appraisal 0.66; p 0.5, H 5: S 0.59.
+  - ETF: p 0.7, H 20: S 0.57; p 0.7, H 5: S 0.53.
+- The short-side control is negative throughout (S −0.23 … −0.75), consistent with the mechanism.
+- **Validation F007** (VAL 2018–2023, N_eff 3,129 + 36 conservatively): **0/3 pass gate V**.
+  - VAL Sharpe 0.30 / 0.22 / 0.13; appraisal −0.00 / −0.30 / −0.09; DSR 0.00.
+  - In VAL the timing adds no alpha over holding the index: what remains is beta.
+
+**Totals**
+- 13,311 configurations; 89 registered hypotheses (H052 and H088 blocked); 31 mechanisms.
+- 110 validated candidates; **0 pass gate V**.

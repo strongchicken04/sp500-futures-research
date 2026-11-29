@@ -1,0 +1,10 @@
+Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
+VALIDATION F007: 3 frozen candidates; N_eff (program, NEFF run) 3165, N_raw 12925; var(SR per period, DISC) 0.001039
+runs: F007V_p1: OK | F007V_p1 SWE-1.2 VALIDATE cand 3 grid 18 sha 113834903f8d expect 113834903f8d vchunks 2 gchunks 1 | total 40.3s load 37.2 | n_inst 25 K 9 cand 1 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56 | n_inst 16 K 9 cand 2 | VAL 2018-01-02..2023-12-29 days 1547 ann 258.4 BH_S 0.44
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 160 valid 157 neff_all 47 neff_all_0.5 29 groups 18 | K 4339 valid 4339 neff_all 352 neff_all_0.5 172 groups 128 | K 4278 valid 4236 neff_all 405 neff_all_0.5 208 groups 116 | K 2406 valid 2364 neff_all 281 neff_all_0.5 135 groups 62
+gate V pass: 0; class 4: 0; class 3: 0; class 2: 3
+
+reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p  PSR0   DSR   PBO  mxsh   exb cls failed
+H089        FUT  +1 p=0.5;H=60                    0.63   0.30   0.29   0.28   4/6    94 -0.00  0.1954  0.77  0.00  0.53  0.54  0.16 2   SV>=0.40;DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H089        ETF  +1 p=0.7;H=20                    0.57   0.22   0.20   0.19   3/6   184 -0.30  0.2954  0.70  0.00  0.71  0.57  0.12 2   SV>=0.40;DSR>=0.95;PBO<=0.30;years>=4/6;maxshare<=0.5
+H089        FUT  +1 p=0.5;H=5                     0.59   0.13   0.08   0.03   3/6   640 -0.09  0.3583  0.62  0.00  0.53  0.86 -0.04 2   SV>=0.40;DSR>=0.95;PBO<=0.30;years>=4/6;maxshare<=0.5;ex-best>0
