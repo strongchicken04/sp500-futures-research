@@ -38,6 +38,8 @@
 | L28 | Fama, French (1992). The cross-section of expected stock returns. *J. Finance* 47(2), 427–465. doi:10.1111/j.1540-6261.1992.tb04398.x | yes | yes |
 | L29 | Novy-Marx (2013). The other side of value: the gross profitability premium. *J. Financial Economics* 108(1), 1–28. doi:10.1016/j.jfineco.2013.01.003 | yes | yes |
 | L30 | Asness, Moskowitz, Pedersen (2013). Value and momentum everywhere. *J. Finance* 68(3), 929–985. doi:10.1111/jofi.12021 | yes | yes |
+| L31 | Lucca, Moench (2015). The pre-FOMC announcement drift. *J. Finance* 70(1), 329–371. doi:10.1111/jofi.12196 | yes | yes |
+| L32 | Bollerslev, Tauchen, Zhou (2009). Expected stock returns and variance risk premia. *Review of Financial Studies* 22(11), 4463–4492. doi:10.1093/rfs/hhp008 | yes | yes |
 
 ## Abstract-level content and relevance
 - **L01.** 58 liquid futures (equity, FX, commodity, bonds), 1985–2009.
@@ -116,3 +118,9 @@
 - **L30.** Value and momentum premia in eight markets / asset classes, negatively correlated, with a common factor
   structure.
   - *Relevance:* H087.
+- **L31.** US stocks earn unusually high returns in the 24 hours before scheduled FOMC announcements; no such effect
+  for other macro announcements or Treasuries.
+  - *Relevance:* H088.
+- **L32.** The variance risk premium (implied minus realised variance) predicts post-1990 aggregate stock returns,
+  strongest at the quarterly horizon; relies on model-free implied variance and intraday realised variance.
+  - *Relevance:* H089.

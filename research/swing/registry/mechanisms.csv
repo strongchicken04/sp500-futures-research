@@ -30,3 +30,5 @@ M26,low-risk anomaly (low volatility / low beta vs high),H083
 M27,cross-sectional return seasonality (same calendar month),H084
 M28,value (earnings yield / book-to-price),H085;H087
 M29,profitability / quality (gross profits to assets / ROE),H086
+M30,macro-announcement premium (pre-FOMC drift),H088
+M31,variance risk premium (implied minus realised variance),H089
