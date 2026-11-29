@@ -54,7 +54,7 @@ for fn in ("qc_audit_data_raw.txt", "qc_batches_raw.txt", "qc_validate_raw.txt",
             runs["empirical_neff"] += valid
         elif lab == "POOL_SELECT":
             runs["empirical_portfolio_select"] += valid
-        elif lab.startswith("FINAL_PORT"):
+        elif lab.startswith(("FINAL_PORT", "HOLDEQ")):
             runs["empirical_holdout"] += valid
         elif lab.startswith("REC"):
             runs["reconciliation"] += valid

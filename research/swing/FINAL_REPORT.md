@@ -176,3 +176,78 @@ Key ones:
      families).
   4. FX carry, if a rates dataset becomes available (H052).
 - **Owner reminder:** no class authorises live trading.
+
+---
+# Addendum (2026-11-29, after the owner's QC-execution clarification)
+
+## A1. Execution architecture safeguards (`EXECUTION_SEMANTICS.md`, `results/counters.txt`)
+**Where the experiments ran**
+- All empirical experiments ran in QuantConnect on QC data: 12,985 configurations, all COMPLETED, all traced to VALID
+  QC runs with matching configuration hashes.
+- Local code was used only for synthetic, unit, look-ahead and infrastructure tests, and nothing local is counted as
+  an experiment.
+
+**Separate counters (QC runs)**
+
+| Category | Runs |
+|---|---|
+| A. Empirical | screen 57, validation 4, effective-trial (NEFF) 5, finalist selection 1, holdout 3 |
+| B. LEAN reconciliation | 23 |
+| C. Infrastructure | 3 |
+| Invalid / no metrics | 4 |
+| D. Local test suites (synthetic only) | 5 |
+
+**Parity.** Identical deterministic synthetic input, locally vs in QC: 150 / 150 configuration records identical,
+and stream checksums equal to 13 significant digits (`results/parity_PARITY1.txt`).
+
+**LEAN order-level reconciliation**
+- 8 single-instrument cases with real LEAN orders: market-on-open, stop entries, protective stops, futures rolls,
+  shorts.
+  - Equity, ETF and crypto agree within 0.03 Sharpe (correlation 0.95–1.00).
+  - **Futures are optimistic in the engine:** 0.95 vs LEAN 0.82.
+- All 6 PP-1 finalists were re-run order-level on their full universes. They agree within about 0.1 Sharpe in every
+  window. Online vs offline targets show 0 mismatches over about 400k instrument-days.
+- **Effect on conclusions:** none (`results/reconciliation*.txt`).
+
+## A2. Scope gaps closed (all in QC)
+**Single-stock universe U-EQ**
+- Built with LEAN universe selection: monthly point-in-time top 500 by dollar volume, price ≥ $5, delisted names
+  included. 2,113 stocks in DISC; 2,968 for 2005–2026.
+- 116 configurations of the registered EQ hypotheses.
+- Gate S: 8 passes, all long.
+- F003 validation, 3 candidates: 0 pass gate V.
+  - **Registry H033 (volume dry-up pullback in uptrend, v = 0.6, H = 10)** fails only DSR (0.18). VAL Sharpe 1.48
+    (3× costs 1.22), 6/6 years positive, appraisal 1.06, PBO 0.21, concentration 9 %, but kurtosis 59.
+  - **PP-1b one-shot holdout** (pre-registered; "historical replication" because of D-2 and the period having been
+    seen for other universes): HOLD Sharpe 1.40 (2× costs 1.25), 3/3 years, but **appraisal 0.02** against EQ
+    buy-and-hold Sharpe 2.12.
+  - The DISC / VAL alpha did not show in the bull-market holdout. Class 3.
+
+**15-minute timeframe**
+- 401,090 regular-session 15-minute bars built in QC from minute data (ES NQ GC CL ZN SPY QQQ IWM, 2010–2017).
+- 3 new pre-registered hypotheses (H073 opening-range swing breakout, H074 VWAP reclaim, H075 late-day momentum held
+  overnight), 32 configurations.
+- **0 gate-S passes:** the best is H074 long, Sharpe 0.58, failing appraisal and plateau.
+
+## A3. Updated totals
+| Item | Value |
+|---|---|
+| Registered hypotheses | 75; 74 executed (H052 FX carry still BLOCKED, no rates data) |
+| Configurations completed | 12,985; effective trials ≈ 3,199 |
+| Gate S | 701 pass |
+| Validated candidates | 96; gate V pass 0; class 3: 46; class 2: 50 |
+| Timeframes covered | 15-minute, hourly / 4h, daily, weekly |
+| Universes | futures, ETFs, spot FX, crypto spot, perpetuals, single stocks |
+
+**Conclusion unchanged.** No strategy passes the pre-registered validation gate. The best out-of-sample performers
+are long-side trend / pullback rules whose holdout results are explained mostly by market exposure in 2024–26.
+Nothing is trading-ready, and no class authorises live trading.
+
+## A4. Open items
+1. **Order-level LEAN confirmation of H033 EQ.** This is required by the promotion rule before any prospective
+   tracking of that rule. It is blocked by the 10,000-order free-tier cap: about 40k orders for 2005–2026, which needs
+   segmented universe runs.
+2. **Effective trials for the 148 EQ / 15-minute configurations** were added at raw count (conservative); NEFF was
+   not re-run for them.
+3. **Prospective tracking** of the frozen finalists needs QC data after 2026-08-27.
+4. **H052 FX carry** needs a rates dataset.

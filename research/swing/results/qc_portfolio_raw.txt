@@ -47,3 +47,12 @@ P w = w1 0.070,0.094,0.121,0.288,0.220,0.208 | w2 0.167,0.206,0.292,0.140,0.092,
 err 
 --- LOG ---
 Algorithm Id:(712226291a45c49bb5f5bbe015eadd48) completed in 7.86 seconds at 24k data points per second. Processing total of 190,861 data points.
+### SWING HOLDEQ1 | project 40156751 backtest 02809c642fccdd956cbbacafa7d332c9 | VALID | collected 2026-11-29 06:32 UTC
+H DISC = rec 148,132,19016,77,18,19,115 (s,s2,n,py,ar,dd,a) | 2005-01-03..2017-12-29 days 3272 BH_S 1.07
+H HOLD = rec 140,125,2655,100,10,5,2 (s,s2,n,py,ar,dd,a) | 2024-01-02..2026-08-27 days 666 BH_S 2.12
+H VAL = rec 147,135,6518,100,16,10,106 (s,s2,n,py,ar,dd,a) | 2018-01-02..2023-12-29 days 1509 BH_S 1.1
+M batch = HOLDEQ1 SWE-1.1 HOLDEQ cand 1 sha d25642439f9a expect d25642439f9a
+M time = total 574.8s prefill 2968 stocks 2968 usable 2668
+err 
+--- LOG ---
+Algorithm Id:(02809c642fccdd956cbbacafa7d332c9) completed in 574.72 seconds at 81k data points per second. Processing total of 46,626,963 data points.
