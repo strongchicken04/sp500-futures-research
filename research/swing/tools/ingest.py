@@ -12,8 +12,11 @@ def main():
     meta = json.loads((ROOT / "registry" / "batches" / f"{B}.json").read_text())
     text = pathlib.Path(raw).read_text()
     blocks = re.split(r"(?m)^### SWING ", text)
-    reeval = len(sys.argv) > 3 and sys.argv[3] == "reeval"
-    runs = json.loads((ROOT / "registry" / "batches" / f"{B}_runs.json").read_text())[-1]["parts"]
+    reeval = "reeval" in sys.argv[3:]
+    norows = "norows" in sys.argv[3:]          # rebuild the results CSV only (no registry rows)
+    allruns = json.loads((ROOT / "registry" / "batches" / f"{B}_runs.json").read_text())
+    want = B + ("E" if reeval else "")
+    runs = [r for r in allruns if r.get("label", B) == want][-1]["parts"]
     lo0 = meta["slice"][0]
     recs = [None] * len(meta["configs"])
     ok = True
@@ -37,17 +40,17 @@ def main():
     keys = ["s", "s2", "n", "py", "ar", "dd", "a"]
     pkeys = sorted({k for c in meta["configs"] for k in c} - {"id", "hash", "h", "u", "dir"})
     nfail = 0
-    with open(out, "w", newline="") as f, open(ROOT / "registry" / "experiments.csv", "a", newline="") as g:
-        w = csv.writer(f); w.writerow(["id", "hash", "h", "u", "dir"] + pkeys + keys)
+    with open(out, "w", newline="") as f, open(ROOT / "registry" / ("experiments.csv" if not norows else "experiments_rebuild_scratch.csv"), "a", newline="") as g:
+        w = csv.writer(f); w.writerow(["id", "hash", "h", "u", "dir"] + ["p_" + k for k in pkeys] + keys)
         e = csv.writer(g)
         for i, c in enumerate(meta["configs"]):
             rec = recs[i]
             m = decode_txt(rec) if rec else None
-            good = m is not None and m["s"] == m["s"]
+            good = m is not None and (m["s"] == m["s"] or m["n"] == 0)     # zero-trade configs are COMPLETED
             nfail += not good
             w.writerow([c["id"], c["hash"], c["h"], c["u"], c["dir"]] + [c.get(k, "") for k in pkeys] +
                        ([m.get(k, "") for k in keys] if m else [""] * len(keys)))
-            if reeval:
+            if reeval or norows:
                 continue
             e.writerow([c["id"], c["h"], "", meta["engine"], c["hash"], f"U-{c['u']}", c["u"], "long" if c["dir"] > 0 else "short",
                         "D", "", "", "", "", "", "DISC", "", "", meta["cost_model"], "", "", "", now,

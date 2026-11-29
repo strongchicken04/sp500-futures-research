@@ -20,6 +20,7 @@ LO, HI = 0, 0                # config slice [LO, HI) of grids.configs(HYPS)
 HYPS = None
 CFG_SHA = "__SHA__"
 MODE = "SCREEN"
+FROZEN = []                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
 ENGINE = "SWE-1.1"
 
 ETF = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLU", "XLB", "GLD", "SLV", "USO", "UNG",
@@ -33,7 +34,11 @@ FX = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EUR
 CRY = ["BTCUSD", "ETHUSD", "SOLUSD"]
 D = np.datetime64
 WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"DISC": (D("1998-01-01"), D("2017-12-31"))},
-                  "FX": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "CRY": {"DISC": (D("2015-01-01"), D("2020-12-31"))}}}
+                  "FX": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "CRY": {"DISC": (D("2015-01-01"), D("2020-12-31"))}},
+       "VALIDATE": {u: {"DISC": (D("1998-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))} for u in ("FUT", "ETF", "FX")}}
+WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
+ENDS = {"SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1)},
+        "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY")}}     # holdout never loaded
 
 
 class SwingBatch(QCAlgorithm):
@@ -43,7 +48,14 @@ class SwingBatch(QCAlgorithm):
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
         self.add_equity("SPY", Resolution.DAILY)
-        self.cfgs = configs(HYPS)[LO:HI]
+        if MODE == "NEFF":
+            self.cfgs = configs()
+        elif MODE == "VALIDATE":
+            keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
+            self.cfgs = [c for c in configs() if (c["h"], c["u"], c["dir"]) in keys]
+            self.cand = [self.cfgs.index(c) for c in FROZEN]
+        else:
+            self.cfgs = configs(HYPS)[LO:HI]
         self.need = sorted(set(c["u"] for c in self.cfgs))
         self.load_set = sorted(set(self.need) | ({"FUT"} if any(c["h"] == "H050" for c in self.cfgs) else set()))
         self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": []}
@@ -90,9 +102,9 @@ class SwingBatch(QCAlgorithm):
         return t.dt.normalize().values.astype("datetime64[D]")
 
     def _load(self):
-        ends = {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1)}
+        ends = ENDS["SCREEN" if MODE == "NEFF" else MODE]
         # date convention from SPY: choose the variant with no weekend dates
-        spy = self._frame(self.syms["ETF"][0][1] if self.syms["ETF"] else self.securities["SPY"].symbol, datetime(2018, 1, 1))
+        spy = self._frame(self.syms["ETF"][0][1] if self.syms["ETF"] else self.securities["SPY"].symbol, ends["ETF"])
         wk = {}
         for conv in ("end", "start"):
             dd = pd.DatetimeIndex(self._dates(spy["time"], conv))
@@ -124,7 +136,7 @@ class SwingBatch(QCAlgorithm):
             for x in insts:
                 self.aux[x["t"]] = (x["dates"], x["c"])
         if self.vix is not None:
-            vf = self._frame(self.vix, datetime(2018, 1, 1))
+            vf = self._frame(self.vix, ends["ETF"])
             if vf is not None:
                 vd = self._dates(vf["time"], self.shift)
                 vc = vf["close"].values.astype(float)
@@ -146,6 +158,10 @@ class SwingBatch(QCAlgorithm):
             self.err.append(f"{type(e).__name__}:{str(e)[:80]}:{traceback.format_exc()[-300:]}")
 
     def _process(self, u):
+        if MODE == "VALIDATE":
+            return self._validate(u)
+        if MODE == "NEFF":
+            return self._neff(u)
         cf = [c for c in self.cfgs if c["u"] == u]
         insts = self.data.get(u, [])
         if not insts:
@@ -158,6 +174,59 @@ class SwingBatch(QCAlgorithm):
         self.meta[f"u {u}"] = (f"n_inst {len(insts)} K {info['K']} {info['sec']}s | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} "
                                f"BH_S {w[5]} | lookahead tests {len(la)} violations {sum(1 for v in la.values() if v)}")
 
+    def _validate(self, u):
+        from sw_run import run_validate
+        ii = [k for k, c in enumerate(self.cfgs) if c["u"] == u]
+        cf = [self.cfgs[k] for k in ii]
+        cand = [ii.index(k) for k in self.cand if self.cfgs[k]["u"] == u]
+        groups = {}
+        for j, c in enumerate(cf):
+            groups.setdefault((c["h"], c["u"], c["dir"]), []).append(j)
+        out, gout, info = run_validate(self.data[u], cf, cand, groups, WIN[MODE][u], aux=self.aux)
+        self.vres = getattr(self, "vres", {})
+        self.gres = getattr(self, "gres", {})
+        for j, rec in out.items():
+            self.vres[ii[j]] = rec
+        self.gres.update(gout)
+        v = info.get("VAL") or ("-",) * 6
+        self.meta[f"u {u}"] = f"n_inst {len(self.data[u])} K {len(cf)} cand {len(cand)} | VAL {v[0]}..{v[1]} days {v[2]} ann {v[3]} BH_S {v[5]}"
+
+    def _neff(self, u):
+        from sw_val import eff_trials
+        cf = [c for c in self.cfgs if c["u"] == u]
+        res, info, (PG, PK, alld, ACT) = run_universe(self.data[u], cf, WIN["SCREEN"][u], aux=self.aux)
+        a, z = WIN["SCREEN"][u]["DISC"]
+        m = (alld >= a) & (alld <= z) & (ACT.max(axis=0) > 0)
+        R = (PG - PK)[:, m]
+        ok = np.isfinite(R).all(axis=1) & (R.std(axis=1) > 0)
+        groups = {}
+        for j, c in enumerate(cf):
+            if ok[j]:
+                groups.setdefault((c["h"], c["dir"]), []).append(j)
+        self.gres = getattr(self, "gres", {})
+        for (h, dr), ii in groups.items():
+            self.gres[(h, u, dr)] = {"neff": eff_trials(R[ii]), "K": len(ii)}
+        self.meta[f"u {u}"] = f"K {len(cf)} valid {int(ok.sum())} neff_all {eff_trials(R[ok])} neff_all_0.5 {eff_trials(R[ok], 0.5)} groups {len(groups)}"
+
+    def _emit_validate(self, S):
+        f = lambda x, n=2: "NA" if (x is None or not np.isfinite(x)) else f"{x:.{n}f}"
+        recs = []
+        for k in self.cand:
+            r = self.vres.get(k)
+            if r is None:
+                recs.append(f"{self.cand.index(k)}:NA")
+                continue
+            recs.append(f"{self.cand.index(k)}:" + ",".join([f(r['s1.0']), f(r['s1.5']), f(r['s2.0']), f(r['s3.0']), f"{r['pyV']}/{r['nyV']}",
+                        str(int(r['nV'])), f(r['aV']), f(r['sD']), f(r['skew']), f(r['kurt'], 1), f(r['p'], 4), f(r['maxshare']), f(r['s_exbest'])]))
+        ch = pack(recs, 198)
+        for i, c in enumerate(ch[:30]):
+            S(f"V{i:02d}", c)
+        grs = [f"{k[0]}{k[1]}{'+' if k[2] > 0 else '-'}:{f(v['pbo'], 3)},{v['nc']},{f(v['med'])},{v['neff']},{v['K']}" for k, v in self.gres.items()]
+        gch = pack(grs, 198)
+        for i, c in enumerate(gch[:12]):
+            S(f"W{i:02d}", c)
+        return len(ch), len(gch)
+
     def on_end_of_algorithm(self):
         S = self.set_runtime_statistic
         try:
@@ -168,7 +237,29 @@ class SwingBatch(QCAlgorithm):
         except Exception as e:
             import traceback
             self.err.append(f"END {type(e).__name__}:{str(e)[:80]}:{traceback.format_exc()[-300:]}")
-        sha = hashlib.sha1(json.dumps(self.cfgs, sort_keys=True).encode()).hexdigest()[:12]
+        sha = hashlib.sha1(json.dumps(self.cfgs if MODE != "VALIDATE" else FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        if MODE == "NEFF":
+            grs = [f"{k[0]}{k[1]}{'+' if k[2] > 0 else '-'}:{v['neff']}/{v['K']}" for k, v in self.gres.items()]
+            ch = pack(grs, 198)
+            for i, c in enumerate(ch[:40]):
+                S(f"N{i:02d}", c)
+            S("M batch", f"{BATCH} {ENGINE} NEFF configs {len(self.cfgs)} groups {len(grs)} chunks {len(ch)}")
+            for k, v in self.meta.items():
+                if k.startswith("u "):
+                    S("M " + k, v[:200])
+            if self.err:
+                S("ERR", " ; ".join(self.err)[:200])
+            return
+        if MODE == "VALIDATE":
+            nv, ng = self._emit_validate(S)
+            S("M batch", f"{BATCH} {ENGINE} {MODE} cand {len(FROZEN)} grid {len(self.cfgs)} sha {sha} expect {CFG_SHA} vchunks {nv} gchunks {ng}")
+            S("M time", f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')}")
+            for k, v in self.meta.items():
+                if k.startswith("u "):
+                    S("M " + k, v[:200])
+            if self.err:
+                S("ERR", " ; ".join(self.err)[:200])
+            return
         recs = []
         for c in self.cfgs:
             cf, res = self.res.get(c["u"], (None, None))

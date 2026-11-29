@@ -168,3 +168,71 @@ def lookahead_suite(insts, cfgs, aux=None):
             base = {k: v for k, v in d.items() if k != "_m"}
             seen[key] = lookahead_test(SIG[cf["h"]], base, p)
     return seen
+
+
+# ---------------------------------------------------------------- validation (frozen candidates only)
+def run_validate(insts, cfgs, cand, groups, windows, aux=None):
+    """cfgs: all configs of the candidates' groups (needed for PBO / effective trials); cand: indices of frozen
+    candidates in cfgs; groups: dict key -> list of indices. Only candidate-level VAL statistics and group-level
+    PBO / effective-trial counts are returned; VAL metrics of non-candidates are never output."""
+    from sw_val import cscv_pbo, block_bootstrap_p_fast, eff_trials, moments
+    res, info, (PG, PK, alld, ACT) = run_universe(insts, cfgs, windows, aux=aux)
+    ann = info["VAL"][3]
+    a0, z0 = windows["VAL"]
+    mV = (alld >= a0) & (alld <= z0)
+    mD = (alld >= windows["DISC"][0]) & (alld <= windows["DISC"][1])
+    yrs = pd.DatetimeIndex(alld).year.values
+    out = {}
+    reset_of, idx_of = {}, {}
+    for d in insts:
+        idx_of[d["t"]] = np.searchsorted(alld, d["dates"])
+        reset = np.zeros(len(d["dates"]), dtype=bool)
+        for (_, bd) in windows.values():
+            j = np.searchsorted(d["dates"], np.datetime64(bd, "D"), side="right") - 1
+            if 0 <= j < len(reset) - 1:
+                reset[j] = True
+        reset_of[d["t"]] = reset
+    P = panel(insts, aux or {}) if any(cfgs[k]["h"] in XS for k in cand) else None
+    for k in cand:
+        cf = cfgs[k]
+        rec = {}
+        for mlt in (1.0, 1.5, 2.0, 3.0):
+            R = (PG[k] - mlt * PK[k])[mV]
+            rec[f"s{mlt}"] = R.mean() / R.std() * np.sqrt(ann) if R.std() > 0 else np.nan
+        R = (PG[k] - PK[k])[mV]
+        rec["pyV"] = int(sum(R[yrs[mV] == y].sum() > 0 for y in np.unique(yrs[mV])))
+        rec["nyV"] = len(np.unique(yrs[mV]))
+        rec["nV"] = res["VAL"]["n"][k]; rec["aV"] = res["VAL"]["a"][k]; rec["sD"] = res["DISC"]["s"][k]
+        rec["skew"], rec["kurt"] = moments(R)
+        rec["p"] = block_bootstrap_p_fast(R)
+        # instrument concentration of VAL net P&L
+        contrib = {}
+        if cf["h"] in SIG:
+            for d in insts:
+                cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
+                g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])
+                v = np.zeros(len(alld)); v[idx_of[d["t"]]] = g - kc
+                contrib[d["t"]] = v
+        else:
+            for t, (g, kc, en, ex) in run_xs(P, cf, reset_of):
+                v = contrib.setdefault(t, np.zeros(len(alld)))
+                v[idx_of[t]] += g - kc
+        tot = {t: v[mV].sum() for t, v in contrib.items()}
+        T_ = sum(tot.values())
+        best = max(tot, key=tot.get) if tot else None
+        rec["maxshare"] = (tot[best] / T_) if (best and T_ > 0) else np.nan
+        if best:
+            act = ACT[k].copy()
+            num = (PG[k] - PK[k]) * np.maximum(act, 1.0) - contrib[best]
+            dact = np.zeros(len(alld)); dact[idx_of[best]] = np.isfinite(next(d for d in insts if d["t"] == best)["w"])
+            Rx = (num / np.maximum(act - dact, 1.0))[mV]
+            rec["s_exbest"] = Rx.mean() / Rx.std() * np.sqrt(ann) if Rx.std() > 0 else np.nan
+        else:
+            rec["s_exbest"] = np.nan
+        out[k] = rec
+    gout = {}
+    for key, ii in groups.items():
+        Rg = (PG[ii] - PK[ii])
+        pbo, nc, med = cscv_pbo(Rg[:, mD | mV])
+        gout[key] = {"pbo": pbo, "nc": nc, "med": med, "neff": eff_trials(Rg[:, mD]), "K": len(ii)}
+    return out, gout, info

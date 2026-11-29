@@ -8,12 +8,16 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from grids import G
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-rows = []
-for f in sorted(glob.glob(str(ROOT / "results" / "batches" / "B*_DISC.csv"))):
-    rows += list(csv.DictReader(open(f)))
+# latest evaluation per configuration hash wins (re-evaluation files B###E add the appraisal ratio)
+byhash = {}
+files = sorted(glob.glob(str(ROOT / "results" / "batches" / "B*_DISC.csv")), key=lambda f: (pathlib.Path(f).stem.replace("E_", "_~"),))
+for f in files:
+    for r in csv.DictReader(open(f)):
+        byhash[r["hash"]] = r
+rows = list(byhash.values())
 for r in rows:
-    for k in ("s", "s2", "n", "py", "ar", "dd", "ex"):
-        r[k] = float(r[k]) if r[k] not in ("", None) else np.nan
+    for k in ("s", "s2", "n", "py", "ar", "dd", "a"):
+        r[k] = float(r[k]) if r.get(k) not in ("", None) else np.nan
 groups = {}
 for r in rows:
     groups.setdefault((r["h"], r["u"], r["dir"]), []).append(r)
@@ -34,17 +38,18 @@ def _f(v):
 out = []
 for (h, u, dr), rs in groups.items():
     keys = list(G[h][0])
-    pos = [tuple(gidx(h, k, r[k]) for k in keys) for r in rs]
+    pos = [tuple(gidx(h, k, r["p_" + k]) for k in keys) for r in rs]
     for r, p in zip(rs, pos):
         nb = [q["s"] for q, pp in zip(rs, pos) if pp != p and all(abs(a - b) <= 1 for a, b in zip(p, pp))]
         r["plateau"] = float(np.nanmedian(nb)) if nb else np.nan
         r["n_nb"] = len(nb)
         crit = {"S>=0.5": r["s"] >= 0.5, "trades>=100": r["n"] >= 100, "years>=55%": r["py"] >= 0.55,
-                "S2x>0": r["s2"] > 0, "plateau>=0.3": (r["plateau"] >= 0.3) if nb else False}
+                "S2x>0": r["s2"] > 0, "plateau>=0.3": (r["plateau"] >= 0.3) if nb else False,
+                "appraisal>=0.3": r["a"] >= 0.3}
         r["pass"] = int(all(crit.values()))
         r["n_crit"] = sum(crit.values())
         out.append(r)
-fields = ["id", "hash", "h", "u", "dir"] + sorted({k for r in out for k in r} - {"id", "hash", "h", "u", "dir", "s", "s2", "n", "py", "ar", "dd", "ex", "plateau", "n_nb", "pass", "n_crit"}) + ["s", "s2", "n", "py", "ar", "dd", "ex", "plateau", "n_nb", "n_crit", "pass"]
+fields = ["id", "hash", "h", "u", "dir"] + sorted(k for k in {k for r in out for k in r} if k.startswith("p_")) + ["s", "s2", "n", "py", "ar", "dd", "a", "plateau", "n_nb", "n_crit", "pass"]
 with open(ROOT / "results" / "screen_DISC.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(out)
 S = np.array([r["s"] for r in out])
