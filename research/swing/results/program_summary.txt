@@ -1,0 +1,25 @@
+SWING PROGRAM SUMMARY (registry IDs)
+
+Experiment registry: 12837 unique experiment ids; latest status: QUEUED 7237, COMPLETED 5600
+Screened configurations with metrics: 2501; gate-S pass 186
+
+By family (configs / gate-S pass): A trend 462/60; B mean reversion 432/17; C breakout 216/16; D failed breakout 177/6; E momentum 129/18; F volatility 185/31; G volume 136/2; H price action 245/9; I multi-timeframe 60/13; J session 63/6; K cross-asset 82/2; L regime 56/2; M novel 258/4
+By universe: CRY 336/60; ETF 909/107; FUT 824/9; FX 432/10
+By direction: long 1441/180; short 1060/6
+By timeframe: daily 2441; weekly+daily 60
+Registry hypotheses with executed configurations: 54 of 72 registered
+
+validation_F001.txt:
+VALIDATION F001: 72 frozen candidates; N_eff (program, NEFF run) 935, N_raw 2493; var(SR per period, DISC) 0.000969
+runs: F001V_p1: OK | F001V_p1 SWE-1.1 VALIDATE cand 36 grid 127 sha d87db210c0d2 expect d87db210c0d2 vchunks 18 gchunks 3 | total 28.4s load 9.4 | n_inst 3 K 122 cand 35 | VAL 2021-01-01..2023-12-31 days 1095 ann 365.6 BH_S 0.8 | n_inst 25 K 5 cand 1 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56 || F001V_p2: OK | F001V_p2 SWE-1.1 VALIDATE cand 36 grid 181 sha 716afbc889f3 expect 716afbc889f3 vchunks 18 gchunks 3 | total 77.4s load 7.4 | n_inst 25 K 181 cand 36 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56
+NEFF: K 336 valid 328 neff_all 103 neff_all_0.5 46 groups 35 | K 909 valid 909 neff_all 249 neff_all_0.5 115 groups 98 | K 824 valid 824 neff_all 299 neff_all_0.5 154 groups 86 | K 432 valid 432 neff_all 168 neff_all_0.5 92 groups 44
+gate V pass: 0; class 4: 0; class 3: 33; class 2: 39
+
+
+validation_F001_sensitivity.txt:
+per-universe V[SR] per period: {'CRY': 0.0018163453144297305, 'ETF': 0.00094588434719631, 'FUT': 0.00024299806234823082, 'FX': 0.00031702366653938135}
+h u params | sV | DSR(N=935,global V) | DSR(N=935,universe V) | DSR(N=72 VAL candidates, universe V)
+H004 CRY a=20;H=20 | 1.52 | 0.23 | 0.02 | 0.21
+H024 CRY k=28;H=14 | 1.44 | 0.19 | 0.02 | 0.18
+H006 CRY n=20;c=8;H=5 | 1.31 | 0.14 | 0.01 | 0.12
+
