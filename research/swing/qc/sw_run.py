@@ -59,9 +59,22 @@ def prep(inst):
     return d
 
 
+def get_spec(d, cfg):
+    p = {k: v for k, v in cfg.items() if k not in ("h", "u", "id", "base", "st")}
+    if cfg["h"] == "H061":            # protective ATR stop overlay on an event hypothesis (H061)
+        spec = dict(SIG[cfg["base"]](d, p))
+        from sw_lib import atr as _atr
+        a = d.setdefault("_m", {}).setdefault(("atr", 14), _atr(d["h"], d["l"], d["c"], 14))
+        lv = d["c"] - cfg["st"] * a if cfg["dir"] > 0 else d["c"] + cfg["st"] * a
+        if spec.get("so") is not None:      # keep the tighter of the base stop and the overlay stop
+            lv = np.fmax(lv, spec["so"]) if cfg["dir"] > 0 else np.fmin(lv, spec["so"])
+        spec["so"] = lv
+        return spec
+    return SIG[cfg["h"]](d, p)
+
+
 def run_spec(d, cfg, cost, roll, reset=None):
-    p = {k: v for k, v in cfg.items() if k not in ("h", "u", "id")}
-    spec = SIG[cfg["h"]](d, p)
+    spec = get_spec(d, cfg)
     kw = dict(S=spec.get("S"), E=spec.get("E"), X=spec.get("X"), H=spec.get("H", 0),
               stop_in=spec.get("si"), limit_in=spec.get("li"), stop_out=spec.get("so"), stop_close=spec.get("sc"),
               reset=reset, direction=cfg["dir"])
@@ -108,7 +121,7 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
             if 0 <= j < len(reset) - 1:
                 reset[j] = True
         reset_of[d["t"]] = reset
-    sig = [k for k, c in enumerate(cfgs) if c["h"] in SIG]
+    sig = [k for k, c in enumerate(cfgs) if c["h"] in SIG or c["h"] == "H061"]
     xs = [k for k, c in enumerate(cfgs) if c["h"] in XS]
     for d in insts:
         idx = idx_of[d["t"]]
@@ -158,7 +171,7 @@ def lookahead_suite(insts, cfgs, aux=None):
     seen = {}
     d = max(insts, key=lambda x: len(x["c"]))
     for cf in cfgs:
-        key = (cf["h"], cf["dir"])
+        key = (cf["h"], cf.get("base"), cf["dir"])
         if key in seen:
             continue
         p = {k: v for k, v in cf.items() if k not in ("h", "u", "id")}
@@ -166,7 +179,7 @@ def lookahead_suite(insts, cfgs, aux=None):
             seen[key] = xs_lookahead_test(XS[cf["h"]], insts, aux or {}, p)
         else:
             base = {k: v for k, v in d.items() if k != "_m"}
-            seen[key] = lookahead_test(SIG[cf["h"]], base, p)
+            seen[key] = lookahead_test(lambda dd, pp, cf=cf: get_spec(dd, cf), base, p)
     return seen
 
 
@@ -207,7 +220,7 @@ def run_validate(insts, cfgs, cand, groups, windows, aux=None):
         rec["p"] = block_bootstrap_p_fast(R)
         # instrument concentration of VAL net P&L
         contrib = {}
-        if cf["h"] in SIG:
+        if cf["h"] in SIG or cf["h"] == "H061":
             for d in insts:
                 cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
                 g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])

@@ -290,5 +290,72 @@ def h059(d, p):
         E = side(p, s <= -p["n"], s >= p["n"])
     return ev(E, np.zeros(len(s)), p["H"])
 
+# ------------------------------------------------------------------ Phase 5 novel (H062-H071, single instrument)
+def h062(d, p):
+    r = M(d, "a5a50", lambda: A(d, 5) / A(d, 50))
+    pr = M(d, "a5a50pr", lambda: lag(pctrank(r, 250)))
+    c = C(d)
+    E = (pr < p["p"] / 100.0) & side(p, c > HH(d, p["n"]), c < LL(d, p["n"]))
+    return ev(E, np.zeros(len(c)), p["H"])
+
+def h063(d, p):
+    o, c = d["o"], C(d)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        on = np.log(o / lag(c)); intra = np.log(c / o)
+    so = pd.Series(on).rolling(p["k"], min_periods=p["k"]).sum().values
+    si = pd.Series(intra).rolling(p["k"], min_periods=p["k"]).sum().values
+    return ev(side(p, (so > 0) & (si < 0), (so < 0) & (si > 0)), np.zeros(len(c)), p["H"])
+
+def h064(d, p):
+    m = pd.Series(CLV(d)).rolling(p["k"], min_periods=p["k"]).mean().values
+    return ev(side(p, m > p["q"], m < 1 - p["q"]), np.zeros(len(m)), p["H"])
+
+def h065(d, p):
+    o, h, l, c = d["o"], d["h"], d["l"], C(d); c1 = lag(c); g = p["g"] * lag(A(d, 20))
+    return ev(side(p, (o > c1 + g) & (l > c1), (o < c1 - g) & (h < c1)), np.zeros(len(c)), p["H"])
+
+def h066(d, p):
+    c = C(d); a, b_, e = p["hs"]
+    rs = [M(d, ("ret", k), lambda k=k: ret(c, k)) for k in (a, b_, e)]
+    up = (rs[0] > 0) & (rs[1] > 0) & (rs[2] > 0); dn = (rs[0] < 0) & (rs[1] < 0) & (rs[2] < 0)
+    return {"S": p["dir"] * b(side(p, up, dn)).astype(float)}
+
+def h067(d, p):
+    c = C(d); r20 = M(d, ("ret", 20), lambda: ret(c, 20)); x = p["dd"] / 100.0
+    if p["dir"] > 0:
+        dd = 1 - c / M(d, "hi252", lambda: rmax(c, 252))
+        E = (dd >= x) & (dd <= 2 * x) & (r20 > 0) & (lag(r20) <= 0)
+        X = c < LL(d, 20)
+    else:
+        ru = c / M(d, "lo252", lambda: rmin(c, 252)) - 1
+        E = (ru >= x) & (ru <= 2 * x) & (r20 < 0) & (lag(r20) >= 0)
+        X = c > HH(d, 20)
+    return ev(E, X, p["H"])
+
+def h069(d, p):
+    c = C(d); v20 = M(d, "vsma20", lambda: sma(d["v"], 20)); s50 = SMA(d, 50)
+    E = (v20 > lag(v20, 20)) & side(p, c > s50, c < s50)
+    return ev(E, side(p, c < s50, c > s50), p["H"])
+
+def h070(d, p):
+    nxt = np.busday_offset(d["dates"].astype("datetime64[D]"), 1, roll="forward")
+    wd = (nxt.astype("datetime64[D]").view("int64") - 4) % 7          # 1970-01-05 was a Monday -> Monday = 0
+    return ev(wd == p["d"], np.zeros(len(wd)), 1)
+
+def weekly_hl_prev(d):
+    """high / low of the last two weeks COMPLETED before the week of bar t"""
+    wk = d["wk"]; T = len(wk)
+    newwk = np.r_[True, wk[1:] != wk[:-1]]
+    gid = np.cumsum(newwk) - 1
+    wh = pd.Series(d["h"]).groupby(gid).max().values; wl = pd.Series(d["l"]).groupby(gid).min().values
+    i1 = gid - 1; i2 = gid - 2
+    f = lambda arr, i: np.where(i >= 0, arr[np.clip(i, 0, None)], np.nan)
+    return f(wh, i1), f(wl, i1), f(wh, i2), f(wl, i2)
+
+def h071(d, p):
+    h1, l1, h2, l2 = M(d, "whl", lambda: weekly_hl_prev(d)); c = C(d)
+    inside = (h1 < h2) & (l1 > l2)
+    return ev(inside & side(p, c > h1, c < l1), np.zeros(len(c)), p["H"])
+
 
 SIG = {k.upper(): v for k, v in globals().items() if len(k) == 4 and k[0] == "h" and k[1:].isdigit()}

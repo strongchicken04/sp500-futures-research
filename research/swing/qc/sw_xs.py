@@ -284,7 +284,18 @@ def x050(P, p):          # commodity -> currency: CL -> USDCAD (inverse), GC -> 
     return out
 
 
-XS = {"H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def x068(P, p):          # dispersion regime: momentum when cross-sectional dispersion is high, reversal when low
+    R = colret(P["C"], 20)
+    disp = np.nanstd(np.where(avail(P), R, np.nan), axis=1)
+    pr = pd.Series(disp).rolling(250, min_periods=250).rank(pct=True).values
+    hi = b(pr > p["p"]); lo = b(pr < 1 - p["p"])
+    Sm = xs_rank_sig(R, p["k"], p["dir"], avail(P))            # momentum leg
+    Sr = xs_rank_sig(-R, p["k"], p["dir"], avail(P))           # reversal leg
+    S = Sm * hi[:, None] + Sr * lo[:, None]
+    return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+XS = {"H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

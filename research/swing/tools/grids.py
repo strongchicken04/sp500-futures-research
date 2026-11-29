@@ -60,11 +60,24 @@ G = {
     "H052": ({"n": [20, 60], "e": [0.3, 0.4]}, "FUT ETF CRY"),
     "H053": ({"k": [60, 120, 250], "p": [70, 80]}, "FUT ETF"),
     "H054": ({"b": [0.5, 0.6, 0.7], "H": [10, 20]}, "ETF"),
+    # Phase 5 (registered fd10fcc)
+    "H062": ({"p": [5, 10], "n": [5, 10], "H": [5, 10, 20]}, "FUT ETF FX CRY"),
+    "H063": ({"k": [5, 10, 20], "H": [1, 5, 10]}, "FUT ETF"),
+    "H064": ({"k": [3, 5, 10], "q": [0.65, 0.75], "H": [3, 5, 10]}, "FUT ETF FX CRY"),
+    "H065": ({"H": [1, 3, 5, 10], "g": [0, 0.5]}, "FUT ETF CRY"),
+    "H066": ({"hs": [[10, 60, 250], [20, 60, 250], [20, 120, 250]]}, "FUT ETF FX CRY"),
+    "H067": ({"dd": [10, 20], "H": [10, 20, 40]}, "FUT ETF FX CRY"),
+    "H068": ({"p": [0.6, 0.7], "k": [3, 5]}, "ETF FUT"),
+    "H069": ({"H": [5, 10, 20]}, "FUT ETF CRY"),
+    "H070": ({"d": [0, 1, 2, 3, 4]}, "ETF FUT"),
+    "H071": ({"H": [3, 5, 10]}, "FUT ETF CRY FX"),
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
+XS_HYP = {"H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
-VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056"}     # need volume -> never FX
+VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
+OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
 
 IMPL_NOTES = """
 H006: n=10 with c=12 is infeasible and skipped. Swing low/high for the exit uses confirmed fractals with k=3.
@@ -125,6 +138,23 @@ def configs(hyps=None):
                     continue
                 for dr in dirs:
                     out.append({"h": h, "u": u, "dir": dr, **p})
+    # H061: ATR stop overlay on every event-type single-instrument hypothesis of the original registry (H003-H059)
+    if not hyps or "H061" in hyps:
+        from itertools import product as _p
+        SIGLIKE = [h for h in G if h <= "H059" and h not in OVERLAY_BASE_EXCLUDE and h not in XS_HYP]
+        for h in SIGLIKE:
+            grid, unis = G[h]; keys = list(grid)
+            for u in unis.split():
+                if u not in U_SINGLE or (u == "FX" and h in VOLUME_HYP):
+                    continue
+                dirs = [1] if (u == "CRY" or h in LONG_ONLY_HYP) else [1, -1]
+                for vals in _p(*[grid[k] for k in keys]):
+                    p = dict(zip(keys, vals))
+                    if (h == "H006" and p["c"] > p["n"]) or (h == "H002" and p["f"] >= p["s"]):
+                        continue
+                    for st in (2, 3):
+                        for dr in dirs:
+                            out.append({"h": "H061", "u": u, "dir": dr, "base": h, **p, "st": st})
     return out
 
 
