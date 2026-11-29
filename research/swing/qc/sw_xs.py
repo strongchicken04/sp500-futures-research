@@ -50,6 +50,9 @@ def colret(Cm, k):
 def rebal_mask(alld, freq):
     if freq == "D":
         return np.ones(len(alld), dtype=bool)
+    if freq == "M":
+        m = alld.astype("datetime64[M]")
+        return np.r_[True, m[1:] != m[:-1]]      # first trading day of each month
     wk = pd.DatetimeIndex(alld).isocalendar()
     w = wk["year"].values * 100 + wk["week"].values
     return np.r_[True, w[1:] != w[:-1]]          # first trading day of each ISO week
@@ -442,7 +445,65 @@ def x084(P, p):          # market-neutral calendar-month seasonality (Heston-Sad
     return ls_specs(P, hold_last(S, reb))
 
 
-XS = {"H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def _fund(P, nm):
+    """fundamental aux series '<nm>:<t>' (monthly selection dates) on the union dates; NaN when not available"""
+    X = np.full(P["C"].shape, np.nan)
+    for j, t in enumerate(P["names"]):
+        a = P["aux"].get(nm + ":" + t) if P["aux"] else None
+        if a is not None:
+            X[:, j] = on_union(P, a[0], a[1])
+    return X
+
+
+def _pct(X, valid):
+    """cross-sectional percentile rank per row (0..1) among valid finite entries"""
+    out = np.full(X.shape, np.nan)
+    for t in range(X.shape[0]):
+        ok = valid[t] & np.isfinite(X[t])
+        n = ok.sum()
+        if n < 2:
+            continue
+        ii = np.where(ok)[0]
+        r = np.argsort(np.argsort(X[t, ii], kind="stable"), kind="stable")
+        out[t, ii] = r / (n - 1)
+    return out
+
+
+def _value(P, measure, A):
+    if measure == "ey":
+        return _fund(P, "EY")
+    if measure == "bp":
+        return _fund(P, "BP")
+    e, b = _pct(_fund(P, "EY"), A), _pct(_fund(P, "BP"), A)
+    return np.where(np.isfinite(e) & np.isfinite(b), (e + b) / 2, np.where(np.isfinite(e), e, b))
+
+
+def x085(P, p):          # market-neutral value (earnings yield / book-to-price / combo), monthly
+    A = avail(P)
+    V = _value(P, p["measure"], A)
+    S = xs_ls(V, _nq(P, p["q"]), A & np.isfinite(V))
+    reb = rebal_mask(P["alld"], "M")
+    return ls_specs(P, hold_last(S, reb))
+
+
+def x086(P, p):          # market-neutral profitability (gross profits / assets or ROE), monthly
+    A = avail(P)
+    Q = _fund(P, "GPA" if p["measure"] == "gpa" else "ROE")
+    S = xs_ls(Q, _nq(P, p["q"]), A & np.isfinite(Q))
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "M")))
+
+
+def x087(P, p):          # market-neutral value + 12-1 momentum (mean percentile rank), monthly
+    A = avail(P)
+    V = _pct(_value(P, "combo", A), A)
+    R = (1 + colret(P["C"], 252)) / (1 + colret(P["C"], 21)) - 1
+    M = _pct(R, A)
+    Z = np.where(np.isfinite(V) & np.isfinite(M), (V + M) / 2, np.nan)
+    S = xs_ls(Z, _nq(P, p["q"]), A & np.isfinite(Z))
+    return ls_specs(P, hold_last(S, rebal_mask(P["alld"], "M")))
+
+
+XS = {"H085": x085, "H086": x086, "H087": x087, "H084": x084, "H083": x083, "H082": x082, "H076": x076, "H077": x077, "H078": x078, "H079": x079, "H080": x080, "R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

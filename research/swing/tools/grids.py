@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"H083", "H084", "H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"H085", "H086", "H087", "H083", "H084", "H082", "H076", "H077", "H078", "H079", "H080", "R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -275,6 +275,16 @@ def configs(hyps=None):
             for Y in (3, 5, 10):
                 for q in qs:
                     out.append({"h": "H084", "u": u, "dir": 1, "Y": Y, "q": q})
+    # H085 value / H086 profitability / H087 value+momentum: U-EQ only (QC fundamentals), market-neutral, monthly
+    for h, grid in (("H085", {"measure": ["ey", "bp", "combo"]}), ("H086", {"measure": ["gpa", "roe"]}), ("H087", {})):
+        if hyps and h not in hyps:
+            continue
+        for me in grid.get("measure", [None]):
+            for q in (0.1, 0.2):
+                c = {"h": h, "u": "EQ", "dir": 1, "q": q}
+                if me:
+                    c["measure"] = me
+                out.append(c)
     return out
 
 

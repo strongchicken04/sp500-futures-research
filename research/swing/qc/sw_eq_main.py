@@ -53,6 +53,8 @@ class SwingEq(QCAlgorithm):
         self.gap_fixed = 0
         self.prefill_n = 0
         self.err = []
+        self.fund = {}          # symbol str -> list of (date, ey, bp, gpa, roe) at monthly selection (H085-H087)
+        self.need_fund = any(c["h"] in ("H085", "H086", "H087") for c in (self.cfgs if MODE != "VALIDATE" else FROZEN))
 
     def select(self, fundamental):
         m = (self.time.year, self.time.month)
@@ -61,7 +63,44 @@ class SwingEq(QCAlgorithm):
         self.last_month = m
         f = [x for x in fundamental if x.has_fundamental_data and x.price >= 5 and x.dollar_volume > 0]
         f.sort(key=lambda x: x.dollar_volume, reverse=True)
+        if self.need_fund:
+            d = np.datetime64(self.time.date(), "D")
+            for x in f[:TOPN]:
+                self.fund.setdefault(x.symbol.value + "|" + str(x.symbol.id), []).append((d,) + self._fvals(x))
         return [x.symbol for x in f[:TOPN]]
+
+    def _fvals(self, x):
+        def g(fn):
+            try:
+                v = float(fn())
+                return v if np.isfinite(v) and v != 0.0 else np.nan
+            except Exception:
+                return np.nan
+        ey = g(lambda: x.valuation_ratios.earning_yield)
+        bp = g(lambda: x.valuation_ratios.book_value_yield)
+        gp = g(lambda: x.financial_statements.income_statement.gross_profit.twelve_months)
+        ta = g(lambda: x.financial_statements.balance_sheet.total_assets.twelve_months)
+        roe = g(lambda: x.operation_ratios.roe.value)
+        return ey, bp, (gp / ta if np.isfinite(gp) and np.isfinite(ta) and ta > 0 else np.nan), roe
+
+    def _fcov(self):
+        """share of finite values per fundamental field over all recorded stock-months (diagnostic)"""
+        rows = [r for v in self.fund.values() for r in v]
+        if not rows:
+            return "fcov NA"
+        return "fcov " + "/".join(f"{np.mean([np.isfinite(r[j]) for r in rows]):.2f}" for j in range(1, 5))
+
+    def _aux(self):
+        aux = {}
+        for k, rows in self.fund.items():
+            if k not in self.data:
+                continue
+            dd = np.array([r[0] for r in rows], dtype="datetime64[D]")
+            for j, nm in enumerate(("EY", "BP", "GPA", "ROE")):
+                v = np.array([r[j + 1] for r in rows], dtype=float)
+                if np.isfinite(v).any():
+                    aux[nm + ":" + k] = (dd, v)
+        return aux
 
     def on_securities_changed(self, changes):
         d = self.time.date()
@@ -141,7 +180,7 @@ class SwingEq(QCAlgorithm):
     def _holdeq(self, S, insts):
         win = {"DISC": (np.datetime64("2005-01-01"), np.datetime64("2017-12-31")), "VAL": (np.datetime64("2018-01-01"), np.datetime64("2023-12-31")),
                "HOLD": (np.datetime64("2024-01-01"), np.datetime64("2026-08-31"))}
-        res, info, _ = run_universe(insts, self.cfgs, win)
+        res, info, _ = run_universe(insts, self.cfgs, win, aux=self._aux())
         for wn in ("DISC", "VAL", "HOLD"):
             m = res.get(wn)
             if m is None:
@@ -160,7 +199,7 @@ class SwingEq(QCAlgorithm):
         for j, c in enumerate(self.cfgs):
             groups.setdefault((c["h"], c["u"], c["dir"]), []).append(j)
         win = {"DISC": (np.datetime64("2005-01-01"), np.datetime64("2017-12-31")), "VAL": (np.datetime64("2018-01-01"), np.datetime64("2023-12-31"))}
-        out, gout, info = run_validate(insts, self.cfgs, self.cand, groups, win)
+        out, gout, info = run_validate(insts, self.cfgs, self.cand, groups, win, aux=self._aux())
         f = lambda x, n=2: "NA" if (x is None or not np.isfinite(x)) else f"{x:.{n}f}"
         recs = []
         for i, k in enumerate(self.cand):
@@ -207,7 +246,7 @@ class SwingEq(QCAlgorithm):
                 return self._validate(S, insts)
             if MODE == "HOLDEQ":
                 return self._holdeq(S, insts)
-            res, info, _ = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)})
+            res, info, _ = run_universe(insts, self.cfgs, {"DISC": (np.datetime64("2005-01-01"), end)}, aux=self._aux())
             recs = []
             for i in range(len(self.cfgs)):
                 recs.append(encode_txt(res["DISC"], i) if res.get("DISC") else "NA,NA,NA,NA,NA,NA,NA")
@@ -218,7 +257,7 @@ class SwingEq(QCAlgorithm):
             w = info.get("DISC") or ("-",) * 6
             S("M batch", f"{BATCH} {ENGINE} EQSCREEN cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(ch)} recs {len(recs)}")
             S("M time", f"total {round(time.time() - self.t0, 1)}s collect {t_load}s engine {info.get('sec')}s prefill {self.prefill_n} completed {self.gap_fixed}")
-            S("M u EQ", f"stocks seen {len(self.data)} usable {len(insts)} topN {TOPN} | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} BH_S {w[5]}")
+            S("M u EQ", f"stocks seen {len(self.data)} usable {len(insts)} topN {TOPN} fund {len(self.fund)} {self._fcov()} | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} BH_S {w[5]}")
         except Exception as e:
             import traceback
             self.err.append(f"END {type(e).__name__}:{str(e)[:60]}:{traceback.format_exc()[-150:]}")
