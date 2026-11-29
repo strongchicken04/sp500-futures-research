@@ -29,9 +29,10 @@
 | H021 | turtle-soup (20-day low break failure) | 42 | 0.94 | 0 |  | screen | 1 |
 | H022 | reclaim of prior-day range after gap outside | 16 | 0.27 | 0 |  | screen | 1 |
 | H023 | cross-sectional momentum across futures / ETFs | 64 | 0.64 | 2 | 0.48 | validation | 3 |
-| H024 | short-term crypto momentum (1-4 weeks) | 8 | 2.42 | 8 | 1.44 | validation | 3 |
+| H024 | short-term crypto momentum (1-4 weeks) | 24 | 2.53 | 13 | 1.44 | validation | 3 |
 | H025 | momentum acceleration (change in k-day return) | 45 | 2.41 | 8 | 0.96 | validation | 3 |
 | H026 | relative strength of sector ETFs vs SPY | 12 | 0.61 | 0 |  | screen | 1 |
+| H027 | currency cross-sectional momentum | 12 | 0.18 | 0 |  | screen | 1 |
 | H028 | volatility-managed trend exposure (inverse realized variance | 80 | 0.84 | 18 | 0.48 | validation | 3 |
 | H029 | range-expansion day continuation | 84 | 1.55 | 13 | 0.85 | validation | 3 |
 | H030 | high-VIX regime equity reversion | 12 | 0.58 | 0 |  | screen | 1 |
@@ -46,8 +47,10 @@
 | H039 | 3-bar imbalance (FVG-like) retracement entry | 42 | 1.59 | 6 | 0.79 | validation | 2 |
 | H040 | rejection candle (long wick) at n-day extreme | 84 | 0.24 | 0 |  | screen | 1 |
 | H041 | weekly trend + daily pullback entry | 60 | 0.90 | 13 | 0.12 | validation | 3 |
+| H042 | daily trend + 4h breakout | 30 | 2.31 | 6 | 1.42 | validation | 3 |
+| H043 | 4h structure + 1h confirmation | 15 | 2.22 | 3 | 0.67 | validation | 3 |
 | H044 | multi-day gap continuation (gap > k*ATR) | 32 | 0.46 | 0 |  | screen | 1 |
-| H045 | day-of-week / weekend effects (crypto) | 7 | 0.78 | 0 |  | screen | 1 |
+| H045 | day-of-week / weekend effects (crypto) | 21 | 1.30 | 2 | 0.35 | validation | 2 |
 | H046 | turn-of-month effect | 18 | 0.59 | 6 | 0.41 | validation | 3 |
 | H047 | overnight-only holding (close-to-open) for momentum names | 6 | -0.33 | 0 |  | screen | 1 |
 | H048 | pair spread mean reversion (related ETFs) | 16 | 0.03 | 0 |  | screen | 1 |
@@ -59,6 +62,110 @@
 | H055 | breadth regime (% of universe above SMA200) conditioning | 12 | 0.52 | 0 |  | screen | 1 |
 | H056 | conditional reversal by displacement x volume (big move on l | 60 | 0.92 | 0 |  | screen | 1 |
 | H057 | range-expansion sequence exhaustion (3+ expanding ranges ->  | 30 | 1.26 | 0 |  | screen | 1 |
+| H058 | cross-timeframe volatility transition (hourly RV spike vs da | 60 | 1.12 | 0 |  | screen | 1 |
 | H059 | asymmetric streak persistence (up-streak vs down-streak cont | 168 | 2.28 | 4 | 1.20 | validation | 3 |
+| H060 | perpetual funding-rate extremes contrarian | 32 | 1.94 | 0 |  | screen | 1 |
+| H061[H003] | ATR stop on price above rising MA (slope filter) | 112 | 2.00 | 8 |  | screen passed, not yet validated | - |
+| H061[H004] | ATR stop on ADX-confirmed directional trend | 126 | 2.12 | 11 |  | screen passed, not yet validated | - |
+| H061[H005] | ATR stop on pullback within established trend | 252 | 0.82 | 28 |  | screen passed, not yet validated | - |
+| H061[H006] | ATR stop on trend persistence via higher-highs/higher-low | 210 | 2.07 | 16 |  | screen passed, not yet validated | - |
+| H061[H007] | ATR stop on short-horizon overreaction reversal: RSI(2) e | 180 | 0.53 | 0 |  | screen | 1 |
+| H061[H008] | ATR stop on Bollinger z-score reversion | 168 | 0.44 | 0 |  | screen | 1 |
+| H061[H010] | ATR stop on stretch from moving average with trend filter | 180 | 1.03 | 15 |  | screen passed, not yet validated | - |
+| H061[H011] | ATR stop on consecutive down (up) closes exhaustion | 60 | 0.47 | 0 |  | screen | 1 |
+| H061[H012] | ATR stop on internal bar strength (IBS) reversion | 72 | 0.45 | 0 |  | screen | 1 |
+| H061[H013] | ATR stop on volatility-adjusted shock reversal | 168 | 0.73 | 0 |  | screen | 1 |
+| H061[H014] | ATR stop on Donchian channel breakout | 84 | 1.90 | 0 |  | screen | 1 |
+| H061[H015] | ATR stop on volatility compression then expansion | 112 | 1.38 | 0 |  | screen | 1 |
+| H061[H016] | ATR stop on narrow-range (NR7/inside) day breakout | 80 | 1.85 | 16 |  | screen passed, not yet validated | - |
+| H061[H017] | ATR stop on 52-week-high proximity / new-high continuatio | 72 | 0.43 | 0 |  | screen | 1 |
+| H061[H018] | ATR stop on Keltner (ATR) channel breakout | 84 | 1.98 | 0 |  | screen | 1 |
+| H061[H019] | ATR stop on failed n-day high: new high then close back i | 126 | 0.54 | 0 |  | screen | 1 |
+| H061[H020] | ATR stop on liquidity-sweep proxy below prior low and rec | 112 | 2.30 | 11 |  | screen passed, not yet validated | - |
+| H061[H021] | ATR stop on turtle-soup (20-day low break failure) | 84 | 0.77 | 0 |  | screen | 1 |
+| H061[H022] | ATR stop on reclaim of prior-day range after gap outside | 32 | 0.16 | 0 |  | screen | 1 |
+| H061[H024] | ATR stop on short-term crypto momentum (1-4 weeks) | 16 | 2.33 | 16 |  | screen passed, not yet validated | - |
+| H061[H025] | ATR stop on momentum acceleration (change in k-day return | 90 | 2.36 | 18 | 0.53 | validation | 3 |
+| H061[H029] | ATR stop on range-expansion day continuation | 168 | 1.50 | 20 |  | screen passed, not yet validated | - |
+| H061[H032] | ATR stop on abnormal volume with directional close -> con | 80 | 0.71 | 0 |  | screen | 1 |
+| H061[H033] | ATR stop on volume dry-up pullback in uptrend | 40 | 0.62 | 0 |  | screen | 1 |
+| H061[H034] | ATR stop on price-volume divergence (new high on falling  | 32 | 0.44 | 0 |  | screen | 1 |
+| H061[H035] | ATR stop on volume-confirmed breakout vs unconfirmed | 120 | 2.15 | 0 |  | screen | 1 |
+| H061[H036] | ATR stop on bullish/bearish engulfing at n-day extreme | 112 | 0.77 | 0 |  | screen | 1 |
+| H061[H037] | ATR stop on inside/outside bar sequence breakout | 42 | 0.74 | 0 |  | screen | 1 |
+| H061[H038] | ATR stop on break of structure on swing points | 84 | 2.40 | 6 | 0.64 | validation | 3 |
+| H061[H039] | ATR stop on 3-bar imbalance (FVG-like) retracement entry | 84 | 1.25 | 9 |  | screen passed, not yet validated | - |
+| H061[H040] | ATR stop on rejection candle (long wick) at n-day extreme | 168 | 0.27 | 0 |  | screen | 1 |
+| H061[H041] | ATR stop on weekly trend + daily pullback entry | 120 | 0.76 | 12 |  | screen passed, not yet validated | - |
+| H061[H044] | ATR stop on multi-day gap continuation (gap > k*ATR) | 64 | 0.27 | 0 |  | screen | 1 |
+| H061[H045] | ATR stop on day-of-week / weekend effects (crypto) | 14 | 0.67 | 0 |  | screen | 1 |
+| H061[H046] | ATR stop on turn-of-month effect | 36 | 0.44 | 0 |  | screen | 1 |
+| H061[H056] | ATR stop on conditional reversal by displacement x volume | 120 | 0.79 | 0 |  | screen | 1 |
+| H061[H057] | ATR stop on range-expansion sequence exhaustion (3+ expan | 60 | 1.26 | 0 |  | screen | 1 |
+| H061[H059] | ATR stop on asymmetric streak persistence (up-streak vs d | 336 | 1.97 | 11 |  | screen passed, not yet validated | - |
+| H061[H062] | ATR stop on volatility-of-volatility squeeze: ATR(5)/ATR( | 168 | 0.91 | 0 |  | screen | 1 |
+| H061[H063] | ATR stop on overnight vs intraday decomposition: trade in | 72 | 0.48 | 0 |  | screen | 1 |
+| H061[H064] | ATR stop on close-location persistence: mean close locati | 252 | 2.07 | 28 |  | screen passed, not yet validated | - |
+| H061[H065] | ATR stop on unfilled gap continuation: gap beyond the pri | 80 | 0.72 | 0 |  | screen | 1 |
+| H061[H067] | ATR stop on drawdown re-entry: long after a d% drawdown f | 84 | 1.72 | 0 |  | screen | 1 |
+| H061[H069] | ATR stop on volume-trend confirmation: 20-day average vol | 30 | 1.88 | 5 |  | screen passed, not yet validated | - |
+| H061[H070] | ATR stop on day-of-week effects in ETFs and futures (one- | 40 | 0.20 | 0 |  | screen | 1 |
+| H061[H071] | ATR stop on inside-week compression: weekly range inside  | 42 | 1.76 | 0 |  | screen | 1 |
+| H062 | volatility-of-volatility squeeze: ATR(5)/ATR(50) at a 250-da | 84 | 0.51 | 0 |  | screen | 1 |
+| H063 | overnight vs intraday decomposition: trade in the direction  | 36 | 0.70 | 1 | 0.34 | validation | 3 |
+| H064 | close-location persistence: mean close location value over k | 126 | 2.01 | 15 | 1.12 | validation | 3 |
+| H065 | unfilled gap continuation: gap beyond the prior close that i | 40 | 0.71 | 0 |  | screen | 1 |
+| H066 | multi-horizon trend agreement: position only when 20/60/250- | 21 | 1.90 | 1 | 1.67 | validation | 3 |
+| H067 | drawdown re-entry: long after a d% drawdown from the 252-day | 42 | 1.69 | 0 |  | screen | 1 |
+| H068 | cross-sectional dispersion regime: momentum when 20d cross-s | 16 | 0.45 | 0 |  | screen | 1 |
+| H069 | volume-trend confirmation: 20-day average volume rising and  | 15 | 2.02 | 2 | 1.04 | validation | 3 |
+| H070 | day-of-week effects in ETFs and futures (one-day holds) | 20 | 0.19 | 0 |  | screen | 1 |
+| H071 | inside-week compression: weekly range inside the prior week  | 21 | 1.70 | 0 |  | screen | 1 |
+| H072[H003] | trailing ATR (chandelier) stop overlay on every event hypoth | 112 | 1.90 | 13 |  | screen passed, not yet validated | - |
+| H072[H004] | trailing ATR (chandelier) stop overlay on every event hypoth | 126 | 1.89 | 15 |  | screen passed, not yet validated | - |
+| H072[H005] | trailing ATR (chandelier) stop overlay on every event hypoth | 252 | 0.89 | 31 |  | screen passed, not yet validated | - |
+| H072[H006] | trailing ATR (chandelier) stop overlay on every event hypoth | 210 | 1.81 | 14 |  | screen passed, not yet validated | - |
+| H072[H007] | trailing ATR (chandelier) stop overlay on every event hypoth | 180 | 0.55 | 0 |  | screen | 1 |
+| H072[H008] | trailing ATR (chandelier) stop overlay on every event hypoth | 168 | 0.44 | 0 |  | screen | 1 |
+| H072[H010] | trailing ATR (chandelier) stop overlay on every event hypoth | 180 | 1.03 | 11 |  | screen passed, not yet validated | - |
+| H072[H011] | trailing ATR (chandelier) stop overlay on every event hypoth | 60 | 0.47 | 0 |  | screen | 1 |
+| H072[H012] | trailing ATR (chandelier) stop overlay on every event hypoth | 72 | 0.40 | 0 |  | screen | 1 |
+| H072[H013] | trailing ATR (chandelier) stop overlay on every event hypoth | 168 | 0.83 | 0 |  | screen | 1 |
+| H072[H014] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 1.89 | 0 |  | screen | 1 |
+| H072[H015] | trailing ATR (chandelier) stop overlay on every event hypoth | 112 | 1.32 | 0 |  | screen | 1 |
+| H072[H016] | trailing ATR (chandelier) stop overlay on every event hypoth | 80 | 1.80 | 15 |  | screen passed, not yet validated | - |
+| H072[H017] | trailing ATR (chandelier) stop overlay on every event hypoth | 72 | 0.32 | 0 |  | screen | 1 |
+| H072[H018] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 1.91 | 2 |  | screen passed, not yet validated | - |
+| H072[H019] | trailing ATR (chandelier) stop overlay on every event hypoth | 126 | 0.54 | 0 |  | screen | 1 |
+| H072[H020] | trailing ATR (chandelier) stop overlay on every event hypoth | 112 | 2.23 | 11 | 0.05 | validation | 2 |
+| H072[H021] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 0.80 | 0 |  | screen | 1 |
+| H072[H022] | trailing ATR (chandelier) stop overlay on every event hypoth | 32 | 0.15 | 0 |  | screen | 1 |
+| H072[H024] | trailing ATR (chandelier) stop overlay on every event hypoth | 16 | 2.17 | 16 | 0.81 | validation | 2 |
+| H072[H025] | trailing ATR (chandelier) stop overlay on every event hypoth | 90 | 2.09 | 18 |  | screen passed, not yet validated | - |
+| H072[H029] | trailing ATR (chandelier) stop overlay on every event hypoth | 168 | 1.59 | 17 |  | screen passed, not yet validated | - |
+| H072[H032] | trailing ATR (chandelier) stop overlay on every event hypoth | 80 | 0.65 | 0 |  | screen | 1 |
+| H072[H033] | trailing ATR (chandelier) stop overlay on every event hypoth | 40 | 0.74 | 0 |  | screen | 1 |
+| H072[H034] | trailing ATR (chandelier) stop overlay on every event hypoth | 32 | 0.40 | 0 |  | screen | 1 |
+| H072[H035] | trailing ATR (chandelier) stop overlay on every event hypoth | 120 | 1.82 | 1 |  | screen passed, not yet validated | - |
+| H072[H036] | trailing ATR (chandelier) stop overlay on every event hypoth | 112 | 0.80 | 0 |  | screen | 1 |
+| H072[H037] | trailing ATR (chandelier) stop overlay on every event hypoth | 42 | 0.74 | 0 |  | screen | 1 |
+| H072[H038] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 2.08 | 7 |  | screen passed, not yet validated | - |
+| H072[H039] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 1.40 | 12 |  | screen passed, not yet validated | - |
+| H072[H040] | trailing ATR (chandelier) stop overlay on every event hypoth | 168 | 0.23 | 0 |  | screen | 1 |
+| H072[H041] | trailing ATR (chandelier) stop overlay on every event hypoth | 120 | 0.77 | 15 |  | screen passed, not yet validated | - |
+| H072[H044] | trailing ATR (chandelier) stop overlay on every event hypoth | 64 | 0.29 | 0 |  | screen | 1 |
+| H072[H045] | trailing ATR (chandelier) stop overlay on every event hypoth | 14 | 0.78 | 0 |  | screen | 1 |
+| H072[H046] | trailing ATR (chandelier) stop overlay on every event hypoth | 36 | 0.45 | 0 |  | screen | 1 |
+| H072[H056] | trailing ATR (chandelier) stop overlay on every event hypoth | 120 | 0.74 | 0 |  | screen | 1 |
+| H072[H057] | trailing ATR (chandelier) stop overlay on every event hypoth | 60 | 1.26 | 0 |  | screen | 1 |
+| H072[H059] | trailing ATR (chandelier) stop overlay on every event hypoth | 336 | 2.15 | 8 | 0.91 | validation | 3 |
+| H072[H062] | trailing ATR (chandelier) stop overlay on every event hypoth | 168 | 0.91 | 0 |  | screen | 1 |
+| H072[H063] | trailing ATR (chandelier) stop overlay on every event hypoth | 72 | 0.48 | 0 |  | screen | 1 |
+| H072[H064] | trailing ATR (chandelier) stop overlay on every event hypoth | 252 | 1.88 | 30 |  | screen passed, not yet validated | - |
+| H072[H065] | trailing ATR (chandelier) stop overlay on every event hypoth | 80 | 0.71 | 0 |  | screen | 1 |
+| H072[H067] | trailing ATR (chandelier) stop overlay on every event hypoth | 84 | 1.56 | 0 |  | screen | 1 |
+| H072[H069] | trailing ATR (chandelier) stop overlay on every event hypoth | 30 | 1.98 | 6 |  | screen passed, not yet validated | - |
+| H072[H070] | trailing ATR (chandelier) stop overlay on every event hypoth | 40 | 0.19 | 0 |  | screen | 1 |
+| H072[H071] | trailing ATR (chandelier) stop overlay on every event hypoth | 42 | 1.62 | 0 |  | screen | 1 |
 
-Not implemented: H027 currency cross-sectional momentum (skipped by the label shift; to implement); H042 daily trend + 4h breakout (hourly data); H043 4h structure + 1h confirmation (hourly data); H052 FX carry: BLOCKED (no rate data); H058 cross-timeframe volatility transition (hourly data)
+Not implemented: H042 daily trend + 4h breakout (hourly data); H043 4h structure + 1h confirmation (hourly data); H052 FX carry: BLOCKED (no rate data); H058 cross-timeframe volatility transition (hourly data)

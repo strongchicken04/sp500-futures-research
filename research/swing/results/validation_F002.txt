@@ -1,0 +1,28 @@
+Hypothesis IDs are registry IDs (tools/id_map.py; configurations keep code labels, see registry/ID_MAPPING.md)
+VALIDATION F002: 21 frozen candidates; N_eff (program, NEFF run) 3051, N_raw 12672; var(SR per period, DISC) 0.000987
+runs: F002V_p1: OK | F002V_p1 SWE-1.1 VALIDATE cand 21 grid 159 sha 72718fd827cf expect 72718fd827cf vchunks 10 gchunks 2 | total 33.7s load 14.9 | n_inst 3 K 143 cand 18 | VAL 2021-01-01..2023-12-31 days 1095 ann 365.6 BH_S 0.8 | n_inst 25 K 9 cand 1 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.56 | n_inst 2 K 7 cand 2 | VAL 2022-01-01..2023-12-31 days 730 ann 365.8 BH_S 0.07
+NEFF: K 1874 valid 1793 neff_all 165 neff_all_0.5 68 groups 44 | K 62 valid 62 neff_all 28 neff_all_0.5 22 groups 6 | K 4279 valid 4279 neff_all 332 neff_all_0.5 161 groups 122 | K 4236 valid 4194 neff_all 390 neff_all_0.5 198 groups 110 | K 2386 valid 2344 neff_all 278 neff_all_0.5 134 groups 60
+gate V pass: 0; class 4: 0; class 3: 11; class 2: 10
+
+reg         u     d params                          sD     sV    sV2    sV3   yrs    nV    aV       p   DSR   PBO  mxsh   exb cls failed
+H066        CRY  +1 hs=[10, 60, 250]              1.85   1.67   1.56   1.45   3/3    84  1.48  0.0015  0.20  0.83  0.45  1.37 3   DSR>=0.95;PBO<=0.30
+H042        CRY  +1 n=10;H=10                     2.24   1.42   1.10   0.79   2/3   229  1.18  0.0205  0.08  0.38  0.51  1.08 2   DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H042        CRY  +1 n=10;H=5                      2.28   1.39   1.06   0.73   2/3   243  1.16  0.0160  0.07  0.38  0.52  1.05 2   DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H064        CRY  +1 k=3;q=0.65;H=5                1.86   1.12   0.89   0.67   2/3   217  0.79  0.0380  0.03  0.43  0.48  0.80 3   DSR>=0.95;PBO<=0.30
+H042        CRY  +1 n=10;H=2                      2.31   1.06   0.57   0.08   2/3   299  0.80  0.0240  0.02  0.38  0.43  0.72 3   DSR>=0.95;PBO<=0.30
+H069        CRY  +1 H=10                          1.80   1.04   0.92   0.79   2/3   108  0.71  0.0580  0.03  0.59  0.50  0.80 3   DSR>=0.95;PBO<=0.30
+H072[H059]  CRY  +1 base=H059;n=3;H=5;mode=cont;  2.15   0.91   0.74   0.57   2/3   149  0.58  0.1239  0.01  0.05  0.50  0.52 3   DSR>=0.95
+H069        CRY  +1 H=5                           1.75   0.87   0.65   0.44   2/3   159  0.50  0.0755  0.01  0.59  0.51  0.52 2   DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H072[H024]  CRY  +1 base=H024;k=7;H=7;st=2        2.17   0.81   0.47   0.14   2/3   350  0.38  0.0545  0.01  0.72  0.57  0.39 2   DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H064        CRY  +1 k=3;q=0.75;H=5                1.96   0.76   0.60   0.43   3/3   120  0.42  0.0745  0.01  0.43  0.45  0.57 3   DSR>=0.95;PBO<=0.30
+H043        CRY  +1 H=3                           2.18   0.67   0.23  -0.20   2/3   458  0.15  0.1304  0.01  0.67  0.43  0.39 3   DSR>=0.95;PBO<=0.30
+H061[H038]  CRY  +1 base=H037;k=3;H=10;st=2       2.40   0.64   0.53   0.41   2/3    89  0.29  0.1774  0.00  0.60  0.40  0.52 3   DSR>=0.95;PBO<=0.30
+H061[H038]  CRY  +1 base=H037;k=3;H=10;st=3       2.37   0.64   0.53   0.42   2/3    88  0.26  0.1774  0.00  0.60  0.45  0.47 3   DSR>=0.95;PBO<=0.30
+H061[H025]  CRY  +1 base=H025;k=10;H=20;st=2      2.36   0.53   0.43   0.33   2/3   130 -0.11  0.1604  0.00  0.33  0.42  0.39 3   DSR>=0.95;PBO<=0.30
+H045        PERP +1 d=6                           1.05   0.35  -0.04  -0.44   1/2   210  0.34  0.3308  0.02  0.87  0.74  0.18 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30;years>=2/2;maxshare<=0.5
+H043        CRY  +1 H=5                           2.22   0.35   0.09  -0.17   2/3   325 -0.37  0.2439  0.00  0.67  0.84  0.07 2   SV>=0.40;DSR>=0.95;PBO<=0.30;maxshare<=0.5
+H063        ETF  +1 k=5;H=5                       0.70   0.34   0.08  -0.17   4/6  3119 -0.02  0.1664  0.00  0.14  0.21  0.28 3   SV>=0.40;DSR>=0.95
+H064        CRY  +1 k=3;q=0.65;H=10               2.01   0.33   0.20   0.07   2/3   162 -0.37  0.2664  0.00  0.43  0.55 -0.06 2   SV>=0.40;DSR>=0.95;PBO<=0.30;maxshare<=0.5;ex-best>0
+H072[H020]  CRY  +1 base=H020;H=10;tf=1;st=3      2.23   0.05  -0.10  -0.24   1/3    96 -0.41  0.3363  0.00  0.06  1.73 -0.69 2   SV>=0.40;SV2x>0;DSR>=0.95;years>=2/3;maxshare<=0.5;ex-best>0
+H045        PERP +1 d=5                           1.30  -0.56  -1.11  -1.66   0/2   208 -0.58  0.8306  0.00  0.87   nan -0.51 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30;years>=2/2;maxshare<=0.5;ex-best>0
+H043        CRY  +1 H=1                           1.76  -0.72  -1.80  -2.89   1/3   881 -1.48  0.8386  0.00  0.67   nan -1.07 2   SV>=0.40;SV2x>0;DSR>=0.95;PBO<=0.30;years>=2/3;maxshare<=0.5;ex-best>0
