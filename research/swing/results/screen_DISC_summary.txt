@@ -1,4 +1,4 @@
-configs 13071  valid 13011  median S -0.060  share S>=0.5 0.111  gate-S pass 713
+configs 13213  valid 13128  median S -0.060  share S>=0.5 0.114  gate-S pass 716
 by hypothesis/universe/dir: n, best S, median S, pass
   H001 CRY +1: n   5 best  1.96 med  1.90 pass 1
   H001 ETF -1: n   5 best -0.21 med -0.41 pass 0
@@ -7,6 +7,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H001 FUT +1: n   5 best  0.26 med  0.22 pass 0
   H001 FX  -1: n   5 best  0.18 med -0.09 pass 0
   H001 FX  +1: n   5 best  0.50 med  0.09 pass 0
+  H001 PERP -1: n   5 best -0.13 med -0.53 pass 0
+  H001 PERP +1: n   5 best  2.20 med  1.98 pass 0
   H002 CRY +1: n  11 best  2.00 med  1.81 pass 0
   H002 ETF -1: n  11 best -0.21 med -0.33 pass 0
   H002 ETF +1: n  11 best  0.80 med  0.76 pass 11
@@ -21,6 +23,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H003 FUT +1: n   8 best  0.16 med  0.05 pass 0
   H003 FX  -1: n   8 best  0.08 med -0.07 pass 0
   H003 FX  +1: n   8 best  0.39 med  0.18 pass 0
+  H003 PERP -1: n   8 best  0.00 med -0.77 pass 0
+  H003 PERP +1: n   8 best  2.06 med  1.79 pass 0
   H004 CRY +1: n   9 best  2.17 med  1.66 pass 4
   H004 ETF -1: n   9 best -0.51 med -0.59 pass 0
   H004 ETF +1: n   9 best  0.47 med  0.39 pass 0
@@ -28,6 +32,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H004 FUT +1: n   9 best  0.08 med  0.01 pass 0
   H004 FX  -1: n   9 best  0.01 med -0.15 pass 0
   H004 FX  +1: n   9 best  0.29 med  0.13 pass 0
+  H004 PERP -1: n   9 best -0.02 med -0.49 pass 0
+  H004 PERP +1: n   9 best  2.33 med  2.08 pass 0
   H005 CRY +1: n  18 best  0.90 med  0.62 pass 0
   H005 ETF -1: n  18 best  0.19 med -0.01 pass 0
   H005 ETF +1: n  18 best  0.80 med  0.70 pass 18
@@ -42,6 +48,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H006 FUT +1: n  15 best  0.12 med -0.04 pass 0
   H006 FX  -1: n  15 best  0.36 med -0.15 pass 0
   H006 FX  +1: n  15 best -0.21 med -0.42 pass 0
+  H006 PERP -1: n  15 best -1.22 med -1.46 pass 0
+  H006 PERP +1: n  15 best  2.52 med  1.29 pass 2
   H007 CRY +1: n  18 best  0.22 med -0.17 pass 0
   H007 ETF -1: n  18 best -0.05 med -0.32 pass 0
   H007 ETF +1: n  18 best  0.70 med  0.40 pass 4
@@ -148,6 +156,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H025 ETF +1: n   9 best  0.67 med  0.48 pass 2
   H025 FUT -1: n   9 best  0.00 med -0.11 pass 0
   H025 FUT +1: n   9 best  0.30 med  0.01 pass 0
+  H025 PERP -1: n   9 best -0.65 med -1.25 pass 0
+  H025 PERP +1: n   9 best  2.41 med  1.94 pass 1
   H026 ETF -1: n   6 best -0.57 med -0.67 pass 0
   H026 ETF +1: n   6 best  0.61 med  0.54 pass 0
   H027 ETF -1: n  20 best -0.21 med -0.45 pass 0
@@ -571,6 +581,8 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H066 FUT +1: n   3 best  0.19 med  0.12 pass 0
   H066 FX  -1: n   3 best  0.06 med -0.14 pass 0
   H066 FX  +1: n   3 best  0.12 med  0.11 pass 0
+  H066 PERP -1: n   3 best -0.52 med -0.84 pass 0
+  H066 PERP +1: n   3 best  2.26 med  2.10 pass 0
   H067 CRY +1: n   6 best  1.69 med  0.99 pass 0
   H067 ETF -1: n   6 best -0.40 med -0.55 pass 0
   H067 ETF +1: n   6 best  0.21 med  0.17 pass 0
@@ -862,11 +874,15 @@ by hypothesis/universe/dir: n, best S, median S, pass
   H074 M15 +1: n   6 best  0.58 med  0.18 pass 0
   H075 M15 -1: n   4 best -0.71 med -0.94 pass 0
   H075 M15 +1: n   4 best  0.26 med -0.15 pass 0
+  H076 EQ  +1: n  16 best  0.15 med -0.16 pass 0
   H076 ETF +1: n  16 best  0.45 med  0.20 pass 0
   H076 FUT +1: n  16 best  0.53 med  0.29 pass 0
   H076 FX  +1: n  16 best  0.54 med  0.10 pass 0
+  H077 EQ  +1: n  18 best  0.41 med  0.22 pass 0
   H077 ETF +1: n  18 best  0.33 med -0.14 pass 0
+  H078 EQ  +1: n   8 best  0.07 med -0.23 pass 0
   H078 ETF +1: n   8 best  0.43 med  0.28 pass 0
+  H079 EQ  +1: n   2 best -0.09 med -0.09 pass 0
   H080 ETF +1: n   4 best  0.44 med  0.19 pass 0
   H080 FUT +1: n   4 best  0.21 med  0.19 pass 0
   H080 FX  +1: n   4 best  0.39 med  0.07 pass 0

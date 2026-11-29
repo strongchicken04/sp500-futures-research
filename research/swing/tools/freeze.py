@@ -17,12 +17,14 @@ def main():
     prev = set(); used = {}
     for f in [x for x in (ROOT / "registry" / "frozen").glob("F0*.json") if "_" not in x.stem]:
         for c in json.loads(f.read_text())["candidates"]:
-            prev.add(c["hash"]); used[c["cfg"]["h"]] = used.get(c["cfg"]["h"], 0) + 1
+            hk = c["cfg"].get("ver") or c["cfg"]["h"]          # registry-level hypothesis (versions count separately)
+            prev.add(c["hash"]); used[hk] = used.get(hk, 0) + 1
     rows = [r for r in rows if r["hash"] not in prev]
     byh = {}
     for r in sorted(rows, key=lambda r: -float(r["s"])):      # AP-1: at most 3 per hypothesis over ALL frozen sets
-        if len(byh.setdefault(r["h"], [])) + used.get(r["h"], 0) < 3:
-            byh[r["h"]].append(r)
+        hk = r.get("p_ver") or r["h"]
+        if len(byh.setdefault(hk, [])) + used.get(hk, 0) < 3:
+            byh[hk].append(r)
     byh = {h: v for h, v in byh.items() if v}
     hmap = {cfg_hash(c, "SCREEN"): c for c in configs()}
     cands = []
