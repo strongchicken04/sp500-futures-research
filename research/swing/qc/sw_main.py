@@ -46,7 +46,8 @@ WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D(
 WIN["VALIDATE"]["M15"] = {"DISC": (D("2010-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))}
 WIN["PYA"] = WIN["SCREEN"]
 WIN["YRS"] = WIN["SCREEN"]   # AP-1c audit: per-year tables of explicit configs on DISC
-DETAIL = []                  # YRS: indices into FROZEN that get full per-year output (others: summary only)   # AP-1c re-evaluation of explicit configs on DISC (same windows / data ends as SCREEN)
+DETAIL = []                  # YRS: indices into FROZEN that get full per-year output (others: summary only)
+DIAG_YEAR = 0                # YRS diagnostic: for DETAIL configs list every day of this year with nonzero return or exposure   # AP-1c re-evaluation of explicit configs on DISC (same windows / data ends as SCREEN)
 WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
 HOLD_END = D("2026-08-31")
 ENDS_P = {u: datetime(2026, 9, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}   # PORTFOLIO only: first holdout load
@@ -325,6 +326,19 @@ class SwingBatch(QCAlgorithm):
             self.ytab = getattr(self, "ytab", {})
             for c, rows in zip(cf, year_table(mats[0], mats[1], LAST_EX["EX"], mats[3], mats[2], a, z, [m_required(x) for x in cf])):
                 self.ytab[json.dumps(c, sort_keys=True)] = rows
+            if DIAG_YEAR:
+                PG, PK, alld, ACT = mats
+                EXm = LAST_EX["EX"]
+                mv = np.zeros(len(alld))                    # max |close-to-close| move over the universe's instruments per date
+                for x in insts:
+                    r = np.r_[0.0, x["c"][1:] / x["c"][:-1] - 1.0]
+                    ix = np.searchsorted(alld, x["dates"])
+                    mv[ix] = np.maximum(mv[ix], np.abs(r))
+                yy = pd.DatetimeIndex(alld).year.values
+                self.diag = getattr(self, "diag", {})
+                for j, c in enumerate(cf):
+                    sel = np.where((yy == DIAG_YEAR) & ((np.abs(PG[j] - PK[j]) > 0) | (EXm[j] > 0)))[0]
+                    self.diag[json.dumps(c, sort_keys=True)] = [f"{str(alld[t])[5:10].replace('-', '')}:{(PG[j, t] - PK[j, t]) * 1e4:.0f}:{EXm[j, t]:.2f}:{ACT[j, t]:.0f}:{mv[t] * 1e4:.0f}" for t in sel[:40]]
         la = lookahead_suite(insts, cf, self.aux)
         w = info.get("DISC") or ("-",) * 6
         self.meta[f"u {u}"] = (f"n_inst {len(insts)} K {info['K']} {info['sec']}s | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} "
@@ -440,7 +454,11 @@ class SwingBatch(QCAlgorithm):
             recs.append(f"{i}:" + encode_txt(res["DISC"], j).split(",")[0] + "," + str(int(round(res["DISC"]["py"][j] * 100))) + "|" + year_summary(rows))
             if i in DETAIL:
                 det += [f"{i}:{y % 100:02d}:{int(round(r * 1e4))}:{e}:{e1}:{e6}" for y, r, e, e1, e6, n in rows]   # one item per year (200-char limit)
-        ch = pack(recs, 198) + ["#"] + pack(det, 198)
+        dg = []
+        for i, c in enumerate(self.cfgs):
+            if i in DETAIL and getattr(self, "diag", None):
+                dg += [f"{i}:{d}" for d in self.diag.get(json.dumps(c, sort_keys=True), [])]
+        ch = pack(recs, 198) + ["#"] + pack(det, 198) + (["#D"] + pack(dg, 198) if dg else [])
         for i, c in enumerate(ch[:42]):
             S(f"Y{i:02d}", c)
         S("M batch", f"{BATCH} {ENGINE} YRS n {len(self.cfgs)} detail {len(DETAIL)} sha {sha} expect {CFG_SHA} chunks {len(ch)}")
