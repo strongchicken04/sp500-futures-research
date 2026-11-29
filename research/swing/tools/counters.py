@@ -23,6 +23,8 @@ def blocks(fn):
         h = b.splitlines()[0]
         if "exceeded maximum number of orders" in b and "| VALID |" in h:
             h = h.replace("| VALID |", "| PARTIAL (order cap) |")
+        if "| stocks 0" in b and "| VALID |" in h:          # RECEQ1: comparison never recorded (code defect)
+            h = h.replace("| VALID |", "| INVALID (no comparison) |")
         out.append(h)
     return out
 

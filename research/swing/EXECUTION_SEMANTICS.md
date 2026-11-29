@@ -92,3 +92,22 @@ Sharpe in every window. The PP-1 conclusions (class 3; holdout mostly beta) do n
   collector had marked the run VALID, so it now flags order-cap stops. The case was re-run in 3 segments.
 - **Interpretation of `history()`:** it returns nothing after the algorithm's current time (see the holdout re-run
   note in `registry/portfolio_protocol.md`).
+
+## 8. U-EQ order-level confirmation and the EQ price-gap defect
+**Order-level LEAN runs for H033 EQ (RECEQ1b–4b)**
+- Setup: 2-year segments under the order cap, point-in-time top-500 universe, about 1,000–1,130 stocks per segment.
+- Online vs offline targets: 0 mismatches over 1,056,941 stock-days.
+
+| Window | Sharpe LEAN | Sharpe engine | Correlation |
+|---|---|---|---|
+| VAL 2018–23 | 0.71 | 0.74 | 0.998 |
+| HOLD 2024–26 | 0.64 | 0.60 | 0.996 |
+
+RECEQ1 (first attempt) recorded no comparison because of a code defect, so it is INVALID.
+
+**Defect found by these runs**
+- The screen / validation EQ engine had reported VAL 1.48 for the same configuration. Cause: price gaps after
+  universe removal (`registry/ID_MAPPING.md`, "Correction: U-EQ engine price gaps").
+- Fixed by loading complete histories. B012 / F003 / HOLDEQ1 are superseded by B012E / F003R / HOLDEQ2.
+- **Lesson:** the order-level LEAN confirmation is not a formality. It caught a data-handling defect that the
+  vectorised parity and look-ahead tests could not see, because those tests use the same, gap-affected input.
