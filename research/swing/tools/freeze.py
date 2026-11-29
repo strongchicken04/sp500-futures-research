@@ -33,13 +33,24 @@ def main():
     out.write_text(json.dumps({"frozen": F, "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "engine": ENGINE,
                                "rule": "AP-1 gate S + AP-1a; max 3 per hypothesis by DISC net Sharpe", "sha": sha,
                                "candidates": cands}, indent=1))
-    src = (ROOT / "qc" / "sw_main.py").read_text()
-    src = src.replace('BATCH = "__BATCH__"', f'BATCH = "{F}V"').replace('CFG_SHA = "__SHA__"', f'CFG_SHA = "{sha}"')
-    src = src.replace('MODE = "SCREEN"', 'MODE = "VALIDATE"').replace("FROZEN = []", "FROZEN = " + json.dumps(frozen))
-    (ROOT / "qc" / "build" / f"main_{F}V.py").write_text(src)
+    order = sorted(range(len(frozen)), key=lambda i: (frozen[i]["u"], frozen[i]["h"]))
+    parts = [order[i:i + 36] for i in range(0, len(order), 36)]
+    src0 = (ROOT / "qc" / "sw_main.py").read_text()
+    runs = []
+    for j, ii in enumerate(parts, 1):
+        fr = [frozen[i] for i in ii]
+        psha = hashlib.sha1(json.dumps(fr, sort_keys=True).encode()).hexdigest()[:12]
+        src = src0.replace('BATCH = "__BATCH__"', f'BATCH = "{F}V_p{j}"').replace('CFG_SHA = "__SHA__"', f'CFG_SHA = "{psha}"')
+        src = src.replace('MODE = "SCREEN"', 'MODE = "VALIDATE"').replace("FROZEN = []", "FROZEN = " + json.dumps(fr))
+        (ROOT / "qc" / "build" / f"main_{F}V_p{j}.py").write_text(src)
+        runs.append({"label": f"{F}V_p{j}", "cand_index": ii, "sha": psha, "universes": sorted(set(x["u"] for x in fr))})
+    (ROOT / "registry" / "frozen" / f"{F}_runs.json").write_text(json.dumps(runs, indent=1))
     print(F, len(cands), "candidates from", len(byh), "hypotheses; sha", sha)
-    for c in cands:
-        print("  ", c["cfg"], c["disc"])
+    for c in cands[:200]:
+        try:
+            print("  ", c["cfg"], c["disc"])
+        except BrokenPipeError:
+            break
 
 if __name__ == "__main__":
     main()

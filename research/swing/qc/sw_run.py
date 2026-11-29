@@ -249,6 +249,14 @@ def run_validate(insts, cfgs, cand, groups, windows, aux=None):
                 g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])
                 v = np.zeros(len(alld)); v[idx_of[d["t"]]] = g - kc
                 contrib[d["t"]] = v
+        elif cf["h"] in HR:
+            for d in insts:
+                if "hb" not in d:
+                    continue
+                cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
+                g, kc, en, ex = run_hr(d, d["hb"], cf, cost, roll)
+                v = np.zeros(len(alld)); v[idx_of[d["t"]]] = g - kc
+                contrib[d["t"]] = v
         else:
             for t, (g, kc, en, ex) in run_xs(P, cf, reset_of):
                 v = contrib.setdefault(t, np.zeros(len(alld)))

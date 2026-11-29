@@ -20,6 +20,7 @@ LO, HI = 0, 0                # config slice [LO, HI) of grids.configs(HYPS)
 HYPS = None
 CFG_SHA = "__SHA__"
 MODE = "SCREEN"
+NEFF_U = None                # NEFF mode: restrict to these universes (list) to keep a run short
 FROZEN = []                  # VALIDATE mode: frozen candidate configs (registry/frozen/<F>.json), injected
 ENGINE = "SWE-1.1"
 
@@ -61,10 +62,10 @@ class SwingBatch(QCAlgorithm):
         if MODE in ("SELECT", "PORTFOLIO"):
             self.cfgs = list(FROZEN)
         elif MODE == "NEFF":
-            self.cfgs = configs()
+            self.cfgs = [c for c in configs() if NEFF_U is None or c["u"] in NEFF_U]
         elif MODE == "VALIDATE":
-            keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
-            self.cfgs = [c for c in configs() if (c["h"], c["u"], c["dir"]) in keys]
+            keys = set((c["h"], c.get("base"), c["u"], c["dir"]) for c in FROZEN)
+            self.cfgs = [c for c in configs() if (c["h"], c.get("base"), c["u"], c["dir"]) in keys]
             self.cand = [self.cfgs.index(c) for c in FROZEN]
         else:
             self.cfgs = configs(HYPS)[LO:HI]
@@ -245,7 +246,7 @@ class SwingBatch(QCAlgorithm):
         cand = [ii.index(k) for k in self.cand if self.cfgs[k]["u"] == u]
         groups = {}
         for j, c in enumerate(cf):
-            groups.setdefault((c["h"], c["u"], c["dir"]), []).append(j)
+            groups.setdefault((c["h"] + ("/" + c["base"] if c.get("base") else ""), c["u"], c["dir"]), []).append(j)
         out, gout, info = run_validate(self.data[u], cf, cand, groups, WIN[MODE][u], aux=self.aux)
         self.vres = getattr(self, "vres", {})
         self.gres = getattr(self, "gres", {})

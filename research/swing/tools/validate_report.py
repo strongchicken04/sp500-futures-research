@@ -51,7 +51,7 @@ def bh(pvals, q=0.10):
 def stats_of(raw, label):
     blocks = re.split(r"(?m)^### SWING ", pathlib.Path(raw).read_text())
     blk = [b for b in blocks if b.startswith(label + " ")][-1]
-    return blk.splitlines()[0], dict(re.findall(r"(?m)^([A-Z]\d\d|M [a-z0-9 ]+|ERR) = (.*)$", blk))
+    return blk.splitlines()[0], dict(re.findall(r"(?m)^([A-Z]\d\d|M [A-Za-z0-9 ]+|ERR) = (.*)$", blk))
 
 
 def main():
@@ -77,11 +77,15 @@ def main():
                 key, vals = rec.split(":")
                 grec[key] = vals.split(",")
     # effective trials (program-wide) from the NEFF run
-    head, st = stats_of(raw, NL)
-    neff = {}
-    for k in sorted(k for k in st if k[0] == "N"):
-        for rec in st[k].split(";"):
-            key, v = rec.split(":"); a, b_ = v.split("/"); neff[key] = (int(a), int(b_))
+    blocks = re.split(r"(?m)^### SWING ", raw.read_text())
+    labs = sorted({b.split(" ")[0] for b in blocks if b.startswith(NL + " ") or b.startswith(NL + "_")})
+    neff, st = {}, {}
+    for lab in labs:
+        head, st1 = stats_of(raw, lab)
+        st.update({f"{k} {lab}" if k.startswith("M u") else k: v for k, v in st1.items() if k.startswith("M u")})
+        for k in sorted(k for k in st1 if k[0] == "N"):
+            for rec in st1[k].split(";"):
+                key, v = rec.rsplit(":", 1); a, b_ = v.split("/"); neff[key] = (int(a), int(b_))
     N_eff = sum(v[0] for v in neff.values()); N_raw = sum(v[1] for v in neff.values())
     uni_all = " | ".join(v for k, v in st.items() if k.startswith("M u"))
     # variance of per-period DISC Sharpe across all screened configurations
@@ -92,7 +96,7 @@ def main():
     rows = []
     for i, c in enumerate(cands):
         cf = c["cfg"]; v = vrec.get(i)
-        key = f"{cf['h']}{cf['u']}{'+' if cf['dir'] > 0 else '-'}"
+        key = f"{cf['h']}{'/' + cf['base'] if cf.get('base') else ''}{cf['u']}{'+' if cf['dir'] > 0 else '-'}"
         g = grec.get(key, ["nan"] * 5)
         row = {"i": i, "hash": c["hash"], "reg": reg(cf["h"], cf.get("base")), "h": cf["h"], "u": cf["u"], "dir": cf["dir"],
                "params": ";".join(f"{k}={x}" for k, x in cf.items() if k not in ("h", "u", "dir")),
