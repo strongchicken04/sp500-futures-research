@@ -199,6 +199,8 @@ class SwingReconMulti(QCAlgorithm):
                 sh = lambda r: r.mean() / r.std() * np.sqrt(ann) if r.std() > 0 else np.nan
                 c = np.corrcoef(L, E)[0, 1] if L.std() > 0 and E.std() > 0 else np.nan
                 S(f"R {wn}", f"Sharpe LEAN {f(sh(L))} engine {f(sh(E))} | sum LEAN {f(L.sum(), 3)} engine {f(E.sum(), 3)} | corr {f(c, 3)} | days {len(ds)}")
+                # sufficient statistics so that segmented runs can be combined exactly
+                S(f"Q {wn}", f"{len(ds)},{L.sum():.10e},{(L * L).sum():.10e},{E.sum():.10e},{(E * E).sum():.10e},{(L * E).sum():.10e}")
         except Exception as e:
             import traceback
             self.err.append(f"END {type(e).__name__}:{str(e)[:60]}:{traceback.format_exc()[-160:]}")

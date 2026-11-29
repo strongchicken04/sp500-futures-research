@@ -155,3 +155,36 @@ R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 8927 inst
 err 
 --- LOG ---
 Algorithm Id:(6555a57671ed4168c7254b0e57f362c5) completed in 41.88 seconds at 1k data points per second. Processing total of 57,959 data points.
+### SWING RECF2 | project 40156751 backtest ef57261cd37bfe6701d6f2ff92f39bb7 | VALID | collected 2026-11-29 02:07 UTC
+R DISC = Sharpe LEAN 1.29 engine 1.32 | sum LEAN 0.878 engine 0.905 | corr 0.973 | days 1826
+R HOLD = Sharpe LEAN -0.08 engine -0.07 | sum LEAN -0.042 engine -0.036 | corr 0.997 | days 971
+R VAL = Sharpe LEAN 0.74 engine 0.72 | sum LEAN 0.384 engine 0.370 | corr 0.992 | days 1095
+R label = RECF2 CRY n 3 {"h": "H028", "u": "CRY", "dir": 1, "k": 1.5, "H": 3}
+R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 8927 instrument-days | orders 812 | fees/base 0.379
+err 
+--- LOG ---
+Algorithm Id:(ef57261cd37bfe6701d6f2ff92f39bb7) completed in 46.13 seconds at 1k data points per second. Processing total of 57,959 data points.
+### SWING RECF5 | project 40156751 backtest 8afafd52b4bb62dc9119d7131431c0e1 | VALID | collected 2026-11-29 02:13 UTC
+R DISC = Sharpe LEAN 0.45 engine 0.47 | sum LEAN 8.393 engine 9.001 | corr 0.997 | days 3775
+R VAL = Sharpe LEAN 0.72 engine 0.69 | sum LEAN 3.730 engine 3.653 | corr 1.000 | days 842
+R label = RECF5 ETF n 25 {"h": "H045", "u": "ETF", "dir": 1, "k1": 2, "k2": 4}
+R online = online(trailing 900 bars)-vs-offline target mismatches 0 of 107801 instrument-days | orders 10022 | fees/base 3.356
+err 
+--- LOG ---
+Algorithm Initialization: Warning: when performing history requests, the start date will be adjusted if there are numerical precision errors in the factor files.
+Algorithm Initialization: Warning: when performing history requests, the start date will be adjusted if it is before the first known date for the symbol.
+You have exceeded maximum number of orders (10000), for unlimited orders upgrade your account.
+Algorithm Stopped
+Algorithm Id:(8afafd52b4bb62dc9119d7131431c0e1) completed in 313.07 seconds at 1k data points per second. Processing total of 282,864 data points.
+Due to numerical precision issues in the factor file, data for the following symbols was adjust to a later starting date: [EEM, 4/10/2003], [SLV, 4/27/2006], [GLD, 11/17/2004], [FXI, 10/7/2004], [HYG, 4/10/2007], [USO, 4/9/2006], [UNG, 4/17/2007]
+The starting dates for the following symbols have been adjusted to match their map files first date: [EEM, 2003-04-11], [SLV, 2006-04-28], [GLD, 2004-11-18], [FXI, 2004-10-08], [HYG, 2007-04-11], [USO, 2006-04-10], [UNG, 2007-04-18]
+### SWING RECF4 | project 40156751 backtest a2c46e90760a1c59e8fa4d84ce52a923 | INVALID: backtest error; no custom statistics (died or template) | collected 2026-11-29 02:15 UTC
+err Algorithm.Initialize() Error: During the algorithm initialization, the following exception has occurred: Loader.TryCreatePythonAlgorithm(): Unable to import python module ./cache/algorithm/project/main.pyc. AlgorithmPythonWrapper(): No module named &#039;sw_m15&#039;. If it is a Python package, ensure it is installed in the environment.
+  at 
+    from sw_m15 import M15, run_m15, m15_lookahead_test
+ in sw_run.py: line 10
+  at 
+    from sw_run import prep, get_spec, cost_of
+ in main.py: line 14
+ N
+--- LOG ---

@@ -34,18 +34,22 @@ FUT = [("ES", Futures.Indices.SP_500_E_MINI), ("NQ", Futures.Indices.NASDAQ_100_
 FX = ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "EURJPY", "EURGBP"]
 CRY = ["BTCUSD", "ETHUSD", "SOLUSD"]
 PERP = ["BTCUSDT", "ETHUSDT"]
+M15_FUT = [("ES", Futures.Indices.SP_500_E_MINI), ("NQ", Futures.Indices.NASDAQ_100_E_MINI), ("GC", Futures.Metals.GOLD),
+           ("CL", Futures.Energies.CRUDE_OIL_WTI), ("ZN", Futures.Financials.Y_10_TREASURY_NOTE)]
+M15_ETF = ["SPY", "QQQ", "IWM"]
 D = np.datetime64
 WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"DISC": (D("1998-01-01"), D("2017-12-31"))},
                   "FX": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "CRY": {"DISC": (D("2015-01-01"), D("2020-12-31"))},
-                  "PERP": {"DISC": (D("2019-10-01"), D("2021-12-31"))}},
+                  "PERP": {"DISC": (D("2019-10-01"), D("2021-12-31"))}, "M15": {"DISC": (D("2010-01-01"), D("2017-12-31"))}},
        "VALIDATE": {u: {"DISC": (D("1998-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))} for u in ("FUT", "ETF", "FX")}}
 WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
+WIN["VALIDATE"]["M15"] = {"DISC": (D("2010-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))}
 WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
 HOLD_END = D("2026-08-31")
 ENDS_P = {u: datetime(2026, 9, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}   # PORTFOLIO only: first holdout load
 ENDS = {"PORTFOLIO": ENDS_P, "SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1),
-                   "PERP": datetime(2022, 1, 1)},
-        "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}}     # holdout never loaded
+                   "PERP": datetime(2022, 1, 1), "M15": datetime(2018, 1, 1)},
+        "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP", "M15")}}     # holdout never loaded
 
 
 class SwingBatch(QCAlgorithm):
@@ -74,7 +78,7 @@ class SwingBatch(QCAlgorithm):
             self.cfgs = configs(HYPS)[LO:HI]
         self.need = sorted(set(c["u"] for c in self.cfgs))
         self.load_set = sorted(set(self.need) | ({"FUT"} if any(c["h"] == "H050" for c in self.cfgs) else set()))
-        self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": [], "PERP": []}
+        self.syms = {"FUT": [], "ETF": [], "FX": [], "CRY": [], "PERP": [], "M15": []}
         if "FUT" in self.load_set:
             for t, f in FUT:
                 self.syms["FUT"].append((t, self.add_future(f, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.BACKWARDS_RATIO,
@@ -88,6 +92,12 @@ class SwingBatch(QCAlgorithm):
         if "CRY" in self.need:
             for t in CRY:
                 self.syms["CRY"].append((t, self.add_crypto(t, Resolution.DAILY, Market.COINBASE).symbol))
+        if "M15" in self.load_set:
+            for t, fu in M15_FUT:
+                self.syms["M15"].append((t, self.add_future(fu, Resolution.DAILY, data_normalization_mode=DataNormalizationMode.BACKWARDS_RATIO,
+                                                            data_mapping_mode=DataMappingMode.OPEN_INTEREST, contract_depth_offset=0).symbol))
+            for t in M15_ETF:
+                self.syms["M15"].append((t, self.add_equity(t, Resolution.DAILY).symbol))
         if "PERP" in self.load_set:
             for t in PERP:
                 self.syms["PERP"].append((t, self.add_crypto_future(t, Resolution.DAILY, Market.BINANCE).symbol))
@@ -148,9 +158,14 @@ class SwingBatch(QCAlgorithm):
                 o, h, l, c, v, dates = o[ok], h[ok], l[ok], c[ok], np.nan_to_num(v[ok]), dates[ok]
                 h = np.maximum.reduce([h, o, c]); l = np.minimum.reduce([l, o, c])
                 keep = np.r_[True, dates[1:] != dates[:-1]]
-                inst = {"cls": u, "t": t, "dates": dates[keep], "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep], "v": v[keep]}
+                icls = ("FUT" if t in dict(M15_FUT) else "ETF") if u == "M15" else u
+                inst = {"cls": icls, "t": t, "dates": dates[keep], "o": o[keep], "h": h[keep], "l": l[keep], "c": c[keep], "v": v[keep]}
                 if u == "PERP":
                     inst["fund"] = self._funding(s, inst["dates"], ends[u])
+                if u == "M15":
+                    mb = self._m15(s, datetime(2010, 1, 1), ends[u])
+                    if mb is not None:
+                        inst["mb"] = mb
                 if self.hourly and u in ("FUT", "FX", "CRY"):
                     hb = self._hourly(s, ends[u], datetime(2015, 1, 1) if u == "CRY" else datetime(2010, 1, 1))
                     if hb is not None:
@@ -170,6 +185,40 @@ class SwingBatch(QCAlgorithm):
                 self.aux["VIX"] = (vd[ok], vc[ok])
         self.meta["load_s"] = round(time.time() - self.t0, 1)
         self.loaded = True
+
+    def _m15(self, s, start, end):
+        """15-minute regular-session bars from QC minute history, loaded quarter by quarter (aggregates only leave QC)"""
+        from sw_m15 import minute_to_m15
+        parts = []
+        a = start
+        try:
+            while a < end:
+                b_ = min(datetime(a.year + (a.month + 2) // 12, (a.month + 2) % 12 + 1, 1), end)
+                df = self.history(s, a, b_, Resolution.MINUTE)
+                a = b_
+                if df is None or len(df) == 0:
+                    continue
+                df = df.reset_index()
+                tcol = "time" if "time" in df.columns else df.columns[1]
+                df = df.drop_duplicates(tcol, keep="last").sort_values(tcol)
+                ts = pd.to_datetime(df[tcol]).values.astype("datetime64[m]") - np.timedelta64(1, "m")
+                o, h, l, c = (df[k].values.astype(float) for k in ("open", "high", "low", "close"))
+                v = df["volume"].values.astype(float) if "volume" in df.columns else np.zeros(len(df))
+                ok = np.isfinite(c) & (c > 0) & (o > 0)
+                mb = minute_to_m15(ts[ok], o[ok], h[ok], l[ok], c[ok], v[ok])
+                if mb is not None:
+                    parts.append(mb)
+            if not parts:
+                return None
+            out = {k: np.concatenate([p_[k] for p_ in parts]) for k in parts[0]}
+            o_ = np.argsort(out["t"], kind="stable"); out = {k: v[o_] for k, v in out.items()}
+            keep = np.r_[True, out["t"][1:] != out["t"][:-1]]
+            out = {k: v[keep] for k, v in out.items()}
+            self.meta["m15_n"] = self.meta.get("m15_n", 0) + len(out["t"])
+            return out
+        except Exception as e:
+            self.err.append(f"m15 {type(e).__name__}:{str(e)[:50]}")
+            return None
 
     def _hourly(self, s, end, start):
         """hourly bars with START times (UTC); aggregates only ever leave QC"""
@@ -389,7 +438,7 @@ class SwingBatch(QCAlgorithm):
             S(f"Z{i:02d}", ch)
         S("M batch", f"{BATCH} {ENGINE} {MODE} cfg {LO}:{HI} n {len(self.cfgs)} sha {sha} expect {CFG_SHA} chunks {len(chunks)} recs {len(recs)}")
         S("M time", (f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')} conv {self.meta.get('conv')} " +
-                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("fund", "hb_n"))))[:200])
+                     " ".join(f"{k}: {v}" for k, v in self.meta.items() if k.startswith(("fund", "hb_n", "m15_n"))))[:200])
         for k, v in self.meta.items():
             if k.startswith("u "):
                 S("M " + k, v[:200])

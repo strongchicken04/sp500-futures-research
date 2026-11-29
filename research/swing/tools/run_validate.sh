@@ -3,9 +3,9 @@
 cd "$(dirname "$0")/../../.."
 F=$1; NL=$2; RAW=research/swing/results/qc_validate_raw.txt
 SNAP=/tmp/swing_snap_$F; rm -rf $SNAP; mkdir -p $SNAP
-cp research/swing/qc/sw_lib.py research/swing/qc/sw_sig.py research/swing/qc/sw_run.py research/swing/qc/sw_xs.py research/swing/qc/sw_hr.py research/swing/qc/sw_val.py research/swing/qc/sw_port.py research/swing/tools/grids.py $SNAP/
+cp $(ls research/swing/qc/sw_*.py | grep -v _main.py) research/swing/tools/grids.py $SNAP/
 sha1sum $SNAP/*.py | sed "s|$SNAP/||" > research/swing/registry/frozen/${F}V_engine_sha1.txt
-X=$SNAP/sw_lib.py,$SNAP/sw_sig.py,$SNAP/sw_run.py,$SNAP/grids.py,$SNAP/sw_xs.py,$SNAP/sw_hr.py,$SNAP/sw_val.py,$SNAP/sw_port.py
+X=$(ls $SNAP/*.py | tr "\n" "," | sed "s/,$//")
 for M in $(python3 -c "import json;print(' '.join(r['label'] for r in json.load(open('research/swing/registry/frozen/${F}_runs.json'))))"); do
   bash research/swing/tools/run_qc.sh research/swing/qc/build/main_$M.py $M $RAW $X
 done

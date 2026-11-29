@@ -1,0 +1,637 @@
+[
+ {
+  "label": "RECF5s1",
+  "cfg": {
+   "h": "H045",
+   "u": "ETF",
+   "dir": 1,
+   "k1": 2,
+   "k2": 4
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2003-01-01",
+  "end": "2012-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H046",
+  "segment_of": "RECF5"
+ },
+ {
+  "label": "RECF5s2",
+  "cfg": {
+   "h": "H045",
+   "u": "ETF",
+   "dir": 1,
+   "k1": 2,
+   "k2": 4
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2013-01-01",
+  "end": "2020-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H046",
+  "segment_of": "RECF5"
+ },
+ {
+  "label": "RECF5s3",
+  "cfg": {
+   "h": "H045",
+   "u": "ETF",
+   "dir": 1,
+   "k1": 2,
+   "k2": 4
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2021-01-01",
+  "end": "2026-08-27",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H046",
+  "segment_of": "RECF5"
+ },
+ {
+  "label": "RECF4s1",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2003-01-01",
+  "end": "2005-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s2",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2006-01-01",
+  "end": "2008-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s3",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2009-01-01",
+  "end": "2011-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s4",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2012-01-01",
+  "end": "2014-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s5",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2015-01-01",
+  "end": "2017-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s6",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2018-01-01",
+  "end": "2020-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s7",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2021-01-01",
+  "end": "2023-12-31",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ },
+ {
+  "label": "RECF4s8",
+  "cfg": {
+   "h": "H027",
+   "u": "ETF",
+   "dir": 1,
+   "k": 250,
+   "tv": 10,
+   "lb": 20
+  },
+  "kind": "equity",
+  "tickers": [
+   "SPY",
+   "QQQ",
+   "IWM",
+   "DIA",
+   "XLK",
+   "XLF",
+   "XLE",
+   "XLV",
+   "XLY",
+   "XLP",
+   "XLI",
+   "XLU",
+   "XLB",
+   "GLD",
+   "SLV",
+   "USO",
+   "UNG",
+   "TLT",
+   "IEF",
+   "SHY",
+   "HYG",
+   "LQD",
+   "EEM",
+   "EFA",
+   "FXI"
+  ],
+  "cls": "ETF",
+  "start": "2024-01-01",
+  "end": "2026-08-27",
+  "windows": {
+   "DISC": [
+    "2003-01-01",
+    "2017-12-31"
+   ],
+   "VAL": [
+    "2018-01-01",
+    "2023-12-31"
+   ],
+   "HOLD": [
+    "2024-01-01",
+    "2026-08-28"
+   ]
+  },
+  "reg": "H028",
+  "segment_of": "RECF4"
+ }
+]

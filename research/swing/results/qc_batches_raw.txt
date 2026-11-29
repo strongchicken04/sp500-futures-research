@@ -2321,3 +2321,12 @@ err
 --- LOG ---
 QCAlgorithm.PostInitialize(): Warning: Using a security benchmark of a different timezone (America/New_York) than the algorithm TimeZone (UTC) may lead to skewed and incorrect statistics. Use a higher resolution than daily to minimize.
 Algorithm Id:(3ac56654de984402a2d4800a713c026d) completed in 83.04 seconds at 15k data points per second. Processing total of 1,226,762 data points.
+### SWING B012_p1 | project 40156751 backtest 1a5d4b25505d85a807fdac3b64f7dd89 | INVALID: backtest error; no custom statistics (died or template) | collected 2026-11-29 02:19 UTC
+err Algorithm.Initialize() Error: During the algorithm initialization, the following exception has occurred: Loader.TryCreatePythonAlgorithm(): Unable to import python module ./cache/algorithm/project/main.pyc. AlgorithmPythonWrapper(): No module named &#039;sw_m15&#039;. If it is a Python package, ensure it is installed in the environment.
+  at 
+    from sw_m15 import M15, run_m15, m15_lookahead_test
+ in sw_run.py: line 10
+  at 
+    from sw_run import prep, run_universe
+ in main.py: line 15
+ No mod

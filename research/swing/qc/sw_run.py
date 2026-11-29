@@ -7,6 +7,7 @@ from sw_lib import simulate, vol_weight, window_metrics, lookahead_test, overnig
 from sw_sig import SIG
 from sw_xs import XS, panel, xs_lookahead_test
 from sw_hr import HR, run_hr, hr_lookahead_test
+from sw_m15 import M15, run_m15, m15_lookahead_test
 
 WARMUP = 252
 LAST_BENCH = {}            # universe class -> (dates, equal-risk buy-and-hold net stream) of the last run_universe call
@@ -154,6 +155,16 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
             g, kc, en, ex = run_hr(d, d["hb"], cfgs[k], cost, roll)
             hact = act_of[d["t"]] * (d["dates"] >= d["hb"]["t"][0].astype("datetime64[D]"))   # active only with hourly data
             PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += hact
+    m15 = [k for k, c in enumerate(cfgs) if c["h"] in M15]
+    for d in insts:
+        if "mb" not in d:
+            continue
+        idx = idx_of[d["t"]]
+        mact = act_of[d["t"]] * (d["dates"] >= d["mb"]["t"][0].astype("datetime64[D]"))
+        for k in m15:
+            cost, roll = cost_of(d["cls"], d["t"], cfgs[k]["dir"])
+            g, kc, en, ex = run_m15(d, d["mb"], cfgs[k], cost, roll)
+            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += mact
     if xs:
         P = panel(insts, aux or {})
         for k in xs:
@@ -200,7 +211,10 @@ def lookahead_suite(insts, cfgs, aux=None):
         if key in seen:
             continue
         p = {k: v for k, v in cf.items() if k not in ("h", "u", "id")}
-        if cf["h"] in HR:
+        if cf["h"] in M15:
+            dm = max([x for x in insts if "mb" in x], key=lambda x: len(x["mb"]["t"]), default=None)
+            seen[key] = m15_lookahead_test(cf, dm, dm["mb"]) if dm is not None else -1
+        elif cf["h"] in HR:
             dh = max([x for x in insts if "hb" in x], key=lambda x: len(x["hb"]["t"]), default=None)
             seen[key] = hr_lookahead_test(cf, dh, dh["hb"]) if dh is not None else -1
         elif cf["h"] in XS:

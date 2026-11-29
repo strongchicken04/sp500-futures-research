@@ -213,6 +213,15 @@ def configs(hyps=None):
             for vals in itertools.product(*[grid[k] for k in keys]):
                 for dr in dirs:
                     out.append({"h": h, "u": "EQ", "dir": dr, **dict(zip(keys, vals))})
+    # 15-minute timeframe (registry H073-H075; universe M15 = ES NQ GC CL ZN + SPY QQQ IWM regular session)
+    M15G = [("H073", {"m": [30, 60], "H": [1, 3, 5]}), ("H074", {"m": [2, 4], "H": [1, 3, 5]}), ("H075", {"thr": [0, 0.5], "H": [1, 2]})]
+    for h, grid in M15G:
+        if hyps and h not in hyps:
+            continue
+        keys = list(grid)
+        for vals in itertools.product(*[grid[k] for k in keys]):
+            for dr in (1, -1):
+                out.append({"h": h, "u": "M15", "dir": dr, **dict(zip(keys, vals))})
     return out
 
 

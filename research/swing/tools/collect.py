@@ -19,6 +19,8 @@ if err not in ("", "None"):
     why.append("backtest error")
 if any(k.startswith("ERR") for k in rs):
     why.append("ERR statistic")
+if "exceeded maximum number of orders" in json.dumps(bt):
+    why.append("stopped at the order cap (partial run)")
 if not any(not k.split(" ")[0] in ("Equity", "Fees", "Holdings", "Net", "Probabilistic", "Return", "Unrealized", "Volume") for k in rs):
     why.append("no custom statistics (died or template)")
 print(f"### SWING {label} | project {pid} backtest {bid} | {'VALID' if not why else 'INVALID: ' + '; '.join(why)} | collected {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}")
