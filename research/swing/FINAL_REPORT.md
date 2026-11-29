@@ -278,5 +278,5 @@ Nothing is trading-ready, and no class authorises live trading.
 - 3 long gate-S passes (F005), all failing validation in 2022–23 (VAL Sharpe −0.09 … 0.53, 1/2 years).
 
 **Totals**
-- 13,213 configurations; 76 registered hypotheses with executed configurations (H052 blocked).
+- 13,213 configurations; 80 of 81 registered hypotheses have executed configurations (H052 blocked).
 - 103 validated candidates; **0 pass gate V**.

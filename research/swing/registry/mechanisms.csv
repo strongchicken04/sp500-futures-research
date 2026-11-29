@@ -23,6 +23,6 @@ M21,regime switching / conditioning,H053;H055
 M22,cross-sectional dispersion regime,H068
 M23,intraday volatility transition,H058
 M24,perpetual funding-rate contrarian,H060
-M25,carry (BLOCKED - no rates data),H052
+M25,carry (futures term-structure roll yield H082; FX carry H052 BLOCKED - no rates data),H052;H082
 X01,exit overlays (fixed ATR stop / trailing ATR stop) - not entry mechanisms,H061;H072
 C01,market-neutral / combined long-short constructions of existing mechanisms (M01 / M04 / M07 / M08) - not new mechanisms,H076;H077;H078;H079;H080
