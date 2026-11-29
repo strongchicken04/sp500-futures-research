@@ -12,10 +12,11 @@ def main():
     meta = json.loads((ROOT / "registry" / "batches" / f"{B}.json").read_text())
     text = pathlib.Path(raw).read_text()
     blocks = re.split(r"(?m)^### SWING ", text)
-    reeval = "reeval" in sys.argv[3:]
+    rev = next((a for a in sys.argv[3:] if a.startswith("reeval")), None)     # reeval -> E, reeval2 -> E2
+    reeval = rev is not None
     norows = "norows" in sys.argv[3:]          # rebuild the results CSV only (no registry rows)
     allruns = json.loads((ROOT / "registry" / "batches" / f"{B}_runs.json").read_text())
-    want = B + ("E" if reeval else "")
+    want = B + ("E" + rev[6:] if reeval else "")
     runs = [r for r in allruns if r.get("label", B) == want][-1]["parts"]
     lo0 = meta["slice"][0]
     recs = [None] * len(meta["configs"])
@@ -36,7 +37,7 @@ def main():
         ok &= good
     n = len(meta["configs"])
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    out = ROOT / "results" / "batches" / f"{B}{'E' if reeval else ''}_DISC.csv"
+    out = ROOT / "results" / "batches" / f"{want}_DISC.csv"
     keys = ["s", "s2", "n", "py", "ar", "dd", "a"]
     pkeys = sorted({k for c in meta["configs"] for k in c} - {"id", "hash", "h", "u", "dir"})
     nfail = 0

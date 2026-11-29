@@ -165,3 +165,13 @@ W00 = H032EQ+:0.210,3000,0.80,1,4;H033EQ+:0.614,3000,0.40,2,4
 err 
 --- LOG ---
 Algorithm Id:(dddaae292d04761b6d02fecf26b36f9a) completed in 456.02 seconds at 86k data points per second. Processing total of 39,390,139 data points.
+### SWING F003RV_p1 | project 40156751 backtest 10e0fb0f7c7e3c2210f2c448ab055dac | VALID | collected 2026-11-29 08:26 UTC
+M batch = F003RV_p1 SWE-1.1 VALIDATE cand 3 grid 8 sha 5f6871027231 expect 5f6871027231
+M time = total 950.3s prefill 2734 completed 2569
+M u EQ = stocks seen 2734 usable 2718 | VAL 2018-01-02..2023-12-29 days 1509 ann 252.0 BH_S 0.59
+V00 = 0:0.70,0.61,0.52,0.35,5/6,7686,0.45,0.77,-0.32,13.6,0.0335,0.04,0.67;1:-0.07,-0.11,-0.15,-0.23,4/6,7932,-0.60,0.41,-7.85,212.4,0.6042,NA,-0.08
+V01 = 2:0.17,0.14,0.12,0.06,4/6,6853,-0.40,0.43,-3.96,95.7,0.3103,0.04,0.16
+W00 = H032EQ+:0.379,3000,0.60,1,4;H033EQ+:0.200,3000,0.80,1,4
+err 
+--- LOG ---
+Algorithm Id:(10e0fb0f7c7e3c2210f2c448ab055dac) completed in 950.25 seconds at 51k data points per second. Processing total of 48,404,052 data points.

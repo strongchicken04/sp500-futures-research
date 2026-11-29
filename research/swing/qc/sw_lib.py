@@ -105,7 +105,7 @@ def b(x):
 # Timing: a decision at the close of bar t takes effect at the OPEN of bar t+1 (or intraday on t+1 for stop entries).
 # Daily accounting on bar t: overnight gap with yesterday's holding, cost of the change at the open, intraday return.
 def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=None, stop_out=None, reset=None, direction=1,
-             limit_in=None, stop_close=None, wdaily=None, carry=None, trail=None, path=None):
+             limit_in=None, stop_close=None, wdaily=None, carry=None, trail=None, path=None, dates=None):
     """Returns (gross[T], costs[T], entries[T], expo[T]).
     w[t]: notional weight set at decision time t (vol scaling), held fixed for the trade.
     Mode 'pos': S[t] in {-1,0,1} target decided at close t.
@@ -116,6 +116,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                    at min(open, level) for longs / max(open, level) for shorts.
       stop_out[t] (optional) protective stop level fixed at entry decision; intraday exit at min(open, level) (long).
       stop_close[t] (optional) level fixed at entry decision; exit at the next open once a close is beyond it.
+    dates (optional): bar dates; a gap of more than 10 calendar days between consecutive bars is treated like a missing
+                 bar (the position is closed at cost and no return is accrued across the gap).
     path (optional list): receives (tgt, pend) after each close decision - the target notional for the next open and
                  any pending stop/limit entry level - so that an external executor (LEAN) can follow the engine.
     trail[t] (optional): trailing-stop distance; at each close while holding, the protective stop ratchets to
@@ -134,6 +136,10 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     wd = wdaily.tolist() if wdaily is not None else None
     cy = carry.tolist() if carry is not None else None
     tr_ = trail.tolist() if trail is not None else None
+    gap_ = None
+    if dates is not None and len(dates) > 1:
+        gg = np.r_[False, (np.diff(np.asarray(dates).astype("datetime64[D]").astype("int64")) > 10)]
+        gap_ = gg.tolist() if gg.any() else None
     if S is not None:
         S_ = S.tolist()
     else:
@@ -156,6 +162,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
             ct1 = ot = ct = c_[0]
         else:
             ct1 = c_[t - 1]; ot = o_[t]; ct = c_[t]
+            if gap_ is not None and gap_[t]:
+                ct1 = -1.0                     # data gap > 10 days: handled as a missing bar
         if not (ct1 > 0 and ot > 0 and ct > 0):
             tgt = 0.0; pend = None; sl = None; scl = None; held = 0
             if hold != 0.0:

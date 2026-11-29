@@ -48,8 +48,8 @@ def parts(B, size=280, label=None):
 def main():
     if sys.argv[1] == "parts":
         parts(sys.argv[2]); return
-    if sys.argv[1] == "reeval":          # same configurations, new engine statistics (no new registry rows)
-        parts(sys.argv[2], label=sys.argv[2] + "E"); return
+    if sys.argv[1].startswith("reeval"):  # same configurations, corrected / extended engine (no new registry rows)
+        parts(sys.argv[2], label=sys.argv[2] + "E" + sys.argv[1][6:]); return
     B, lo, hi = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     mode = sys.argv[4] if len(sys.argv) > 4 else "SCREEN"
     allc = configs()

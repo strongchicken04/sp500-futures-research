@@ -10,7 +10,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 # latest evaluation per configuration hash wins (re-evaluation files B###E add the appraisal ratio)
 byhash = {}
-files = sorted(glob.glob(str(ROOT / "results" / "batches" / "B*_DISC.csv")), key=lambda f: (pathlib.Path(f).stem.replace("E_", "_~"),))
+def _rev(f):
+    st = pathlib.Path(f).stem.split("_")[0]          # B012, B012E, B012E2 -> (12, 0), (12, 1), (12, 2)
+    num = int(st[1:4]); tail = st[4:]
+    return (num, 0 if tail == "" else 1 if tail == "E" else int(tail[1:] or 1))
+files = sorted(glob.glob(str(ROOT / "results" / "batches" / "B*_DISC.csv")), key=_rev)
 for f in files:
     for r in csv.DictReader(open(f)):
         byhash[r["hash"]] = r

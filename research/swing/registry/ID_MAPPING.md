@@ -76,3 +76,11 @@ kept as a record and superseded.
 - **The EQ holdout has now been looked at twice** (HOLDEQ1 under the defect, HOLDEQ2 corrected), so it is labelled
   contaminated for EQ. Classes cannot rise on it.
 - Any configuration that passes gate S only under B012E becomes a new frozen set (F004) before its validation.
+- **Second step (gap guard).** After the complete-history fix, 165 of 2,734 stocks still could not be completed, and
+  two F003 candidates still showed extreme kurtosis (212). `sw_lib.simulate` therefore received a general gap guard:
+  a gap of more than 10 calendar days between bars is treated as a missing bar, so the position is closed at cost
+  and no return is accrued across the gap.
+  - The data audit shows no such gaps in any futures / ETF / FX / crypto instrument (g10 = 0 for all 67), so earlier
+    non-EQ results are unaffected. PARITY2 re-checks parity.
+  - EQ is re-evaluated again: B012E2 (screen), F003R2 (F003 candidates on VAL), F004 validation and HOLDEQ3 (EQ
+    holdout, contaminated label).

@@ -92,7 +92,7 @@ def run_spec(d, cfg, cost, roll, reset=None):
     spec = get_spec(d, cfg)
     kw = dict(S=spec.get("S"), E=spec.get("E"), X=spec.get("X"), H=spec.get("H", 0),
               stop_in=spec.get("si"), limit_in=spec.get("li"), stop_out=spec.get("so"), stop_close=spec.get("sc"),
-              reset=reset, direction=cfg["dir"], carry=d.get("fund"), trail=spec.get("tr"))
+              reset=reset, direction=cfg["dir"], carry=d.get("fund"), trail=spec.get("tr"), dates=d.get("dates"))
     return simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, **kw)
 
 
@@ -115,7 +115,7 @@ def run_xs(P, cf, reset_of):
         if S is not None and sp.get("sign", 1) < 0:
             S = -S
         yield t, simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, S=S, E=sp.get("E"), X=sp.get("X"),
-                          H=sp.get("H", 0), reset=reset_of[t], direction=dr)
+                          H=sp.get("H", 0), reset=reset_of[t], direction=dr, dates=d.get("dates"))
 
 
 def run_universe(insts, cfgs, windows, ann=None, aux=None):
