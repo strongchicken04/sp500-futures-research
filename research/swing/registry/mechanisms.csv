@@ -1,0 +1,27 @@
+mechanism_id,mechanism,registry_hypotheses
+M01,absolute trend (price vs own past price / moving average / ADX / swing structure),H001;H002;H003;H004;H006;H024;H025;H038;H066
+M02,volatility-scaled trend exposure,H028
+M03,range / channel / compression breakout,H014;H015;H016;H018;H037;H062;H071
+M04,anchoring to the 52-week high,H017
+M05,pullback within an established trend,H005;H033;H041;H067
+M06,short-horizon oscillator reversal (RSI / Bollinger / IBS / streak / stretch / shock),H007;H008;H010;H011;H012;H013
+M07,cross-sectional short-term reversal,H009
+M08,cross-sectional momentum / relative strength,H023;H026;H027;H054
+M09,failed breakout / liquidity sweep reversal,H019;H020;H021;H022
+M10,single-bar continuation (range expansion / close location / streak),H029;H059;H064
+M11,exhaustion reversal after expanding sequences,H057
+M12,volatility-regime equity reversion (VIX),H030;H031
+M13,volume-conditioned price signals,H032;H034;H035;H056;H069
+M14,candlestick / bar-pattern signals,H036;H039;H040
+M15,multi-timeframe intraday entries (4h/1h/15m),H042;H043;H073;H074
+M16,gap behaviour,H044;H065
+M17,calendar effects,H045;H046;H070
+M18,overnight vs intraday return decomposition,H047;H063;H075
+M19,pairs / relative-value spread reversion,H048
+M20,cross-asset lead-lag,H049;H050;H051
+M21,regime switching / conditioning,H053;H055
+M22,cross-sectional dispersion regime,H068
+M23,intraday volatility transition,H058
+M24,perpetual funding-rate contrarian,H060
+M25,carry (BLOCKED - no rates data),H052
+X01,exit overlays (fixed ATR stop / trailing ATR stop) - not entry mechanisms,H061;H072
