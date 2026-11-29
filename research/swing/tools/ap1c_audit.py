@@ -60,7 +60,7 @@ def build():
     S["HR"] = sample(lambda r: r["h"] in HR, 30)
     S["M15"] = sample(lambda r: r["h"] in M15, 20)
     S["EQ"] = sample(lambda r: r["u"] == "EQ", 30)
-    runs = {"YRS1": (det_ne, list(range(len(det_ne))), False),
+    runs = {"YRS1b": (det_ne, list(range(len(det_ne))), False),
             "YRS2a": (S["FUT"] + S["ETF"], [], False), "YRS2b": (S["FX"] + S["CRY"] + S["PERP"], [], False),
             "YRS3": (S["HR"], [], False), "YRS4": (S["M15"], [], False),
             "YRS5": (det_eq + S["EQ"], list(range(len(det_eq))), True)}
@@ -96,7 +96,9 @@ def parse(raw):
             if ":" not in d:
                 continue
             i, body = d.split(":", 1)
-            detd[int(i)] = [tuple(int(v) for v in t.split(":")) for t in body.split()]
+            if " " in body:                        # first YRS1 format (one item per config; truncated by QC at 200 chars)
+                continue
+            detd.setdefault(int(i), []).append(tuple(int(v) for v in body.split(":")))
         for rec in recs:
             if ":" not in rec:
                 continue
