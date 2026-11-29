@@ -74,7 +74,7 @@ G = {
 }
 # direction rules: crypto spot cannot be shorted (shorts belong to the perpetual universe) -> long only;
 # H045 is registered long-only.
-XS_HYP = {"H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
+XS_HYP = {"R027", "H009", "H023", "H026", "H027", "H029", "H030", "H046", "H047", "H048", "H049", "H050", "H052", "H053", "H054", "H068"}
 LONG_ONLY_HYP = {"H045", "H029", "H030", "H046"}
 VOLUME_HYP = {"H031", "H032", "H033", "H034", "H056", "H069"}
 OVERLAY_BASE_EXCLUDE = {"H001", "H002", "H066"}          # signal-driven (no entry/exit events) -> no stop overlay     # need volume -> never FX
@@ -165,6 +165,30 @@ def configs(hyps=None):
             for vals in itertools.product(*[grid[k] for k in keys]):
                 for dr in (1, -1):
                     out.append({"h": h, "u": "PERP", "dir": dr, **dict(zip(keys, vals))})
+    # Phase 5b (registered fec7fbf): H072 trailing stop on all event bases; H061 extended to the Phase-5 bases; R027
+    EVENT_BASES = [h for h in G if h not in OVERLAY_BASE_EXCLUDE and h not in XS_HYP]
+    NEW_BASES = [h for h in EVENT_BASES if h >= "H062"]
+    for oh, bases in (("H072", EVENT_BASES), ("H061", NEW_BASES)):
+        if hyps and oh not in hyps:
+            continue
+        for h in bases:
+            grid, unis = G[h]; keys = list(grid)
+            for u in unis.split():
+                if u not in U_SINGLE or (u == "FX" and h in VOLUME_HYP):
+                    continue
+                dirs = [1] if (u == "CRY" or h in LONG_ONLY_HYP) else [1, -1]
+                for vals in itertools.product(*[grid[k] for k in keys]):
+                    p = dict(zip(keys, vals))
+                    if (h == "H006" and p["c"] > p["n"]) or (h == "H002" and p["f"] >= p["s"]):
+                        continue
+                    for st in (2, 3):
+                        for dr in dirs:
+                            out.append({"h": oh, "u": u, "dir": dr, "base": h, **p, "st": st})
+    if not hyps or "R027" in hyps:
+        for k in (20, 60, 120):
+            for top in (2, 3):
+                for dr in (1, -1):
+                    out.append({"h": "R027", "u": "FX", "dir": dr, "k": k, "top": top})
     return out
 
 

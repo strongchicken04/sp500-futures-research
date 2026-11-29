@@ -295,7 +295,20 @@ def x068(P, p):          # dispersion regime: momentum when cross-sectional disp
     return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")))
 
 
-XS = {"H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
+def r027(P, p):          # registry H027: currency cross-sectional momentum (rank of k-day return vs USD), weekly
+    R = colret(P["C"], p["k"])
+    # quote convention: for USDxxx pairs a rising price is a falling foreign currency -> invert to "currency vs USD"
+    for j, t in enumerate(P["names"]):
+        if t.startswith("USD"):
+            R[:, j] = 1.0 / (1.0 + R[:, j]) - 1.0
+    S = xs_rank_sig(R, p["top"], p["dir"], avail(P))
+    for j, t in enumerate(P["names"]):     # trade the pair: long foreign currency = short USDxxx
+        if t.startswith("USD"):
+            S[:, j] = -S[:, j]
+    return specs_from_S(P, hold_last(S, rebal_mask(P["alld"], "W")))
+
+
+XS = {"R027": r027, "H068": x068, "H009": x009, "H023": x023, "H026": x026, "H027": x027, "H029": x029, "H030": x030, "H046": x046, "H047": x047,
       "H048": x048, "H049": x049, "H050": x050, "H052": x052, "H053": x053, "H054": x054}
 
 

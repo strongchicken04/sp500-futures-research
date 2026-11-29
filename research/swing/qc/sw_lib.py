@@ -105,7 +105,7 @@ def b(x):
 # Timing: a decision at the close of bar t takes effect at the OPEN of bar t+1 (or intraday on t+1 for stop entries).
 # Daily accounting on bar t: overnight gap with yesterday's holding, cost of the change at the open, intraday return.
 def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=None, stop_out=None, reset=None, direction=1,
-             limit_in=None, stop_close=None, wdaily=None, carry=None):
+             limit_in=None, stop_close=None, wdaily=None, carry=None, trail=None):
     """Returns (gross[T], costs[T], entries[T], expo[T]).
     w[t]: notional weight set at decision time t (vol scaling), held fixed for the trade.
     Mode 'pos': S[t] in {-1,0,1} target decided at close t.
@@ -116,6 +116,8 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                    at min(open, level) for longs / max(open, level) for shorts.
       stop_out[t] (optional) protective stop level fixed at entry decision; intraday exit at min(open, level) (long).
       stop_close[t] (optional) level fixed at entry decision; exit at the next open once a close is beyond it.
+    trail[t] (optional): trailing-stop distance; at each close while holding, the protective stop ratchets to
+                 max(stop, close - trail[t]) for longs (min(stop, close + trail[t]) for shorts).
     carry[t] (optional): holding cost per unit of LONG notional on bar t (e.g. perpetual funding; shorts receive it).
     wdaily[t] (optional, mode 'pos'): target = S[t] * wdaily[t], rebalanced every day (cost on each change).
     reset[t]: force flat at the close of t (window boundary).
@@ -129,6 +131,7 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
     rs = reset.tolist() if reset is not None else [False] * T
     wd = wdaily.tolist() if wdaily is not None else None
     cy = carry.tolist() if carry is not None else None
+    tr_ = trail.tolist() if trail is not None else None
     if S is not None:
         S_ = S.tolist()
     else:
@@ -197,6 +200,9 @@ def simulate(o, h, l, c, w, cost, roll, S=None, E=None, X=None, H=0, stop_in=Non
                 k[t] += abs(hold) * roll
                 if cy is not None and cy[t] == cy[t]:
                     k[t] += hold * cy[t]
+                if tr_ is not None and tr_[t] == tr_[t]:
+                    lvl = ct - tr_[t] if hold > 0 else ct + tr_[t]
+                    sl = lvl if sl is None else (max(sl, lvl) if hold > 0 else min(sl, lvl))
                 ex[t] = 1.0
                 held += 1
         # close: decide next target

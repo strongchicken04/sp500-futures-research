@@ -63,6 +63,14 @@ def prep(inst):
 
 def get_spec(d, cfg):
     p = {k: v for k, v in cfg.items() if k not in ("h", "u", "id", "base", "st")}
+    if cfg["h"] in ("H061", "H072"):
+        p["dir"] = cfg["dir"]
+    if cfg["h"] == "H072":            # trailing ATR (chandelier) stop overlay (H072)
+        spec = dict(SIG[cfg["base"]](d, p))
+        from sw_lib import atr as _atr
+        a = d.setdefault("_m", {}).setdefault(("atr", 14), _atr(d["h"], d["l"], d["c"], 14))
+        spec["tr"] = cfg["st"] * a
+        return spec
     if cfg["h"] == "H061":            # protective ATR stop overlay on an event hypothesis (H061)
         spec = dict(SIG[cfg["base"]](d, p))
         from sw_lib import atr as _atr
@@ -79,7 +87,7 @@ def run_spec(d, cfg, cost, roll, reset=None):
     spec = get_spec(d, cfg)
     kw = dict(S=spec.get("S"), E=spec.get("E"), X=spec.get("X"), H=spec.get("H", 0),
               stop_in=spec.get("si"), limit_in=spec.get("li"), stop_out=spec.get("so"), stop_close=spec.get("sc"),
-              reset=reset, direction=cfg["dir"], carry=d.get("fund"))
+              reset=reset, direction=cfg["dir"], carry=d.get("fund"), trail=spec.get("tr"))
     return simulate(d["o"], d["h"], d["l"], d["c"], d["w"], cost, roll, **kw)
 
 
@@ -123,7 +131,7 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
             if 0 <= j < len(reset) - 1:
                 reset[j] = True
         reset_of[d["t"]] = reset
-    sig = [k for k, c in enumerate(cfgs) if c["h"] in SIG or c["h"] == "H061"]
+    sig = [k for k, c in enumerate(cfgs) if c["h"] in SIG or c["h"] in ("H061", "H072")]
     xs = [k for k, c in enumerate(cfgs) if c["h"] in XS]
     for d in insts:
         idx = idx_of[d["t"]]
@@ -222,7 +230,7 @@ def run_validate(insts, cfgs, cand, groups, windows, aux=None):
         rec["p"] = block_bootstrap_p_fast(R)
         # instrument concentration of VAL net P&L
         contrib = {}
-        if cf["h"] in SIG or cf["h"] == "H061":
+        if cf["h"] in SIG or cf["h"] in ("H061", "H072"):
             for d in insts:
                 cost, roll = cost_of(d["cls"], d["t"], cf["dir"])
                 g, kc, en, ex = run_spec(d, cf, cost, roll, reset_of[d["t"]])
