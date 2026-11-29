@@ -40,7 +40,9 @@ WIN = {"SCREEN": {"FUT": {"DISC": (D("1998-01-01"), D("2017-12-31"))}, "ETF": {"
        "VALIDATE": {u: {"DISC": (D("1998-01-01"), D("2017-12-31")), "VAL": (D("2018-01-01"), D("2023-12-31"))} for u in ("FUT", "ETF", "FX")}}
 WIN["VALIDATE"]["CRY"] = {"DISC": (D("2015-01-01"), D("2020-12-31")), "VAL": (D("2021-01-01"), D("2023-12-31"))}
 WIN["VALIDATE"]["PERP"] = {"DISC": (D("2019-10-01"), D("2021-12-31")), "VAL": (D("2022-01-01"), D("2023-12-31"))}
-ENDS = {"SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1),
+HOLD_END = D("2026-08-31")
+ENDS_P = {u: datetime(2026, 9, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}   # PORTFOLIO only: first holdout load
+ENDS = {"PORTFOLIO": ENDS_P, "SCREEN": {"FUT": datetime(2018, 1, 1), "ETF": datetime(2018, 1, 1), "FX": datetime(2018, 1, 1), "CRY": datetime(2021, 1, 1),
                    "PERP": datetime(2022, 1, 1)},
         "VALIDATE": {u: datetime(2024, 1, 1) for u in ("FUT", "ETF", "FX", "CRY", "PERP")}}     # holdout never loaded
 
@@ -51,11 +53,14 @@ class SwingBatch(QCAlgorithm):
         self.set_start_date(2026, 7, 1)
         self.set_end_date(2026, 8, 27)
         self.set_cash(100000)
-        self.hourly = MODE != "VALIDATE" and any(c["h"] in ("R042", "R043", "R058") for c in configs(HYPS)[LO:HI])
+        _pool = FROZEN if MODE in ("VALIDATE", "SELECT", "PORTFOLIO") else configs(HYPS)[LO:HI]
+        self.hourly = any(c["h"] in ("R042", "R043", "R058") for c in _pool)
         if self.hourly:
             self.set_time_zone(TimeZones.UTC)          # hourly runs: all timestamps in UTC (sw_hr cut-offs)
         self.add_equity("SPY", Resolution.DAILY)
-        if MODE == "NEFF":
+        if MODE in ("SELECT", "PORTFOLIO"):
+            self.cfgs = list(FROZEN)
+        elif MODE == "NEFF":
             self.cfgs = configs()
         elif MODE == "VALIDATE":
             keys = set((c["h"], c["u"], c["dir"]) for c in FROZEN)
@@ -85,7 +90,7 @@ class SwingBatch(QCAlgorithm):
         self.vix = self.add_index("VIX", Resolution.DAILY).symbol if "ETF" in self.need else None
         self.data = {}
         self.aux = {}
-        self.queue = list(self.need)
+        self.queue = list(self.need) if MODE not in ("SELECT", "PORTFOLIO") else []
         self.res = {}
         self.meta = {}
         self.err = []
@@ -112,7 +117,7 @@ class SwingBatch(QCAlgorithm):
         return t.dt.normalize().values.astype("datetime64[D]")
 
     def _load(self):
-        ends = ENDS["SCREEN" if MODE == "NEFF" else MODE]
+        ends = ENDS["SCREEN" if MODE == "NEFF" else "VALIDATE" if MODE == "SELECT" else MODE]
         # date convention from SPY: choose the variant with no weekend dates
         spy = self._frame(self.syms["ETF"][0][1] if self.syms["ETF"] else self.securities["SPY"].symbol, ends["ETF"])
         wk = {}
@@ -231,7 +236,7 @@ class SwingBatch(QCAlgorithm):
         la = lookahead_suite(insts, cf, self.aux)
         w = info.get("DISC") or ("-",) * 6
         self.meta[f"u {u}"] = (f"n_inst {len(insts)} K {info['K']} {info['sec']}s | DISC {w[0]}..{w[1]} days {w[2]} ann {w[3]} "
-                               f"BH_S {w[5]} | lookahead tests {len(la)} violations {sum(1 for v in la.values() if v)}")
+                               f"BH_S {w[5]} | lookahead tests {len(la)} violations {sum(1 for v in la.values() if v > 0)} untestable {sum(1 for v in la.values() if v < 0)}")
 
     def _validate(self, u):
         from sw_run import run_validate
@@ -267,6 +272,45 @@ class SwingBatch(QCAlgorithm):
             self.gres[(h, u, dr)] = {"neff": eff_trials(R[ii]), "K": len(ii)}
         self.meta[f"u {u}"] = f"K {len(cf)} valid {int(ok.sum())} neff_all {eff_trials(R[ok])} neff_all_0.5 {eff_trials(R[ok], 0.5)} groups {len(groups)}"
 
+    def _emit_port(self, S, sha):
+        from sw_port import streams, prune, portfolio_report
+        try:
+            def wof(u):
+                w = dict(WIN["VALIDATE"][u])
+                if MODE == "PORTFOLIO":
+                    w["HOLD"] = (D("2024-01-01"), HOLD_END)
+                return w
+            alld, NET, COST, LIVE = streams(self.cfgs, self.data, self.aux, wof)
+            f = lambda x, n=2: "NA" if (x is None or not np.isfinite(x)) else f"{x:.{n}f}"
+            if MODE == "SELECT":
+                m = alld <= D("2023-12-31")
+                kept = prune(list(range(len(self.cfgs))), NET, LIVE, m, 0.6, 12)
+                S("K kept", ",".join(str(i) for i in kept))
+                S("M batch", f"{BATCH} {ENGINE} SELECT pool {len(self.cfgs)} kept {len(kept)} sha {sha} expect {CFG_SHA}")
+            else:
+                wins = {"DISC": alld <= D("2017-12-31"), "VAL": (alld >= D("2018-01-01")) & (alld <= D("2023-12-31")),
+                        "HOLD": (alld >= D("2024-01-01")) & (alld <= HOLD_END)}
+                rep = portfolio_report(alld, NET, COST, LIVE, wins)
+                S("P w", "w1 " + ",".join(f(x, 3) for x in rep["w1"]) + " | w2 " + ",".join(f(x, 3) for x in rep["w2"]))
+                for wn in ("DISC", "VAL", "HOLD"):
+                    r = rep.get(wn)
+                    if not r:
+                        continue
+                    for tag in ("P1", "P2"):
+                        a, b_ = r[f"{tag}x1"], r[f"{tag}x2"]
+                        S(f"P {wn} {tag}", f"S {f(a['s'])} S2x {f(b_['s'])} cagr {f(a['cagr'], 3)} vol {f(a['vol'], 3)} maxdd {f(a['dd'], 3)} "
+                                           f"worstM {f(r[tag + '_worstm'], 3)} | abl " + ",".join(f(x) for x in r[tag + "_abl"]))
+                    S(f"P {wn} div", f"corr avg {f(r['corr_avg'])} max {f(r['corr_max'])} ddoverlap {f(r['dd_overlap'])} divratio {f(r['div_ratio'])}")
+                    S(f"P {wn} each", "S " + ",".join(f(x) for x in r["each"]) + " | 2x " + ",".join(f(x) for x in r["each2"]))
+                S("M batch", f"{BATCH} {ENGINE} PORTFOLIO finalists {len(self.cfgs)} sha {sha} expect {CFG_SHA} days {len(alld)} last {str(alld[-1])}")
+        except Exception as e:
+            import traceback
+            self.err.append(f"PORT {type(e).__name__}:{str(e)[:60]}:{traceback.format_exc()[-200:]}")
+            S("M batch", f"{BATCH} {ENGINE} {MODE} FAILED sha {sha} expect {CFG_SHA}")
+        S("M time", f"total {round(time.time() - self.t0, 1)}s load {self.meta.get('load_s')}")
+        if self.err:
+            S("ERR", " ; ".join(self.err)[:200])
+
     def _emit_validate(self, S):
         f = lambda x, n=2: "NA" if (x is None or not np.isfinite(x)) else f"{x:.{n}f}"
         recs = []
@@ -296,7 +340,9 @@ class SwingBatch(QCAlgorithm):
         except Exception as e:
             import traceback
             self.err.append(f"END {type(e).__name__}:{str(e)[:80]}:{traceback.format_exc()[-300:]}")
-        sha = hashlib.sha1(json.dumps(self.cfgs if MODE != "VALIDATE" else FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        sha = hashlib.sha1(json.dumps(self.cfgs if MODE not in ("VALIDATE", "SELECT", "PORTFOLIO") else FROZEN, sort_keys=True).encode()).hexdigest()[:12]
+        if MODE in ("SELECT", "PORTFOLIO"):
+            return self._emit_port(S, sha)
         if MODE == "NEFF":
             grs = [f"{k[0]}{k[1]}{'+' if k[2] > 0 else '-'}:{v['neff']}/{v['K']}" for k, v in self.gres.items()]
             ch = pack(grs, 198)

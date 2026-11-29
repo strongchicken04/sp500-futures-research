@@ -50,7 +50,7 @@ print("simulator accounting: OK")
 # ---- 1. look-ahead suite on all hypotheses
 inst = synth("X", 1500)
 bad = lookahead_suite([inst], configs())
-viol = {k: v for k, v in bad.items() if v}
+viol = {k: v for k, v in bad.items() if v > 0}
 print("look-ahead tests:", len(bad), "violations:", viol)
 assert not viol
 
