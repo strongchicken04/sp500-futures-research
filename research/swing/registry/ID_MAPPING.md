@@ -44,3 +44,11 @@ H labels:
 | R042 | H042 daily trend + 4h breakout |
 | R043 | H043 4h structure + 1h confirmation |
 | R058 | H058 cross-timeframe volatility transition |
+
+## Correction: hourly-configuration windows (2026-11-29)
+**Defect.** B011 (R042, R043, R058) counted instruments as active from their daily warm-up, although hourly data
+starts in 2010 (crypto 2015). The years before the hourly data therefore entered the DISC stream as flat days.
+
+**Fix.** Before any B011 metric was opened, the engine was changed: an instrument is active for hourly configurations
+only from its first hourly bar. B011 is re-evaluated as B011E (same configurations and hashes). The B011 results are
+kept as a record and superseded.

@@ -20,10 +20,21 @@ for r in rows:
         r[k] = float(r[k]) if r.get(k) not in ("", None) else np.nan
 groups = {}
 for r in rows:
-    groups.setdefault((r["h"], r["u"], r["dir"]), []).append(r)
+    groups.setdefault((r["h"] + ("/" + r["p_base"] if r.get("p_base") else ""), r["u"], r["dir"]), []).append(r)
+
+EXTRA_G = {"H060": {"p": [90, 95], "d": [1, 3], "H": [1, 3, 5, 10]}, "R027": {"k": [20, 60, 120], "top": [2, 3]},
+           "R042": {"n": [10, 20], "H": [2, 5, 10]}, "R043": {"H": [1, 3, 5]},
+           "R058": {"r": [1.5, 2], "H": [1, 3, 5], "mode": ["cont", "fade"]}}
+
+def grid_of(gkey):
+    h, _, base = gkey.partition("/")
+    if base:
+        g = dict(G[base][0]); g["st"] = [2, 3]
+        return g
+    return G[h][0] if h in G else EXTRA_G[h]
 
 def gidx(h, k, v):
-    vals = G[h][0][k]
+    vals = grid_of(h)[k]
     for i, x in enumerate(vals):
         if str(x) == str(v) or (isinstance(x, (int, float)) and not isinstance(x, bool) and _f(v) == float(x)):
             return i
@@ -37,7 +48,7 @@ def _f(v):
 
 out = []
 for (h, u, dr), rs in groups.items():
-    keys = list(G[h][0])
+    keys = list(grid_of(h))
     pos = [tuple(gidx(h, k, r["p_" + k]) for k in keys) for r in rs]
     for r, p in zip(rs, pos):
         nb = [q["s"] for q, pp in zip(rs, pos) if pp != p and all(abs(a - b) <= 1 for a, b in zip(p, pp))]

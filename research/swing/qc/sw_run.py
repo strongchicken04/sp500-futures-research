@@ -149,7 +149,8 @@ def run_universe(insts, cfgs, windows, ann=None, aux=None):
         for k in hr:
             cost, roll = cost_of(d["cls"], d["t"], cfgs[k]["dir"])
             g, kc, en, ex = run_hr(d, d["hb"], cfgs[k], cost, roll)
-            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += act_of[d["t"]]
+            hact = act_of[d["t"]] * (d["dates"] >= d["hb"]["t"][0].astype("datetime64[D]"))   # active only with hourly data
+            PG[k, idx] += g; PK[k, idx] += kc; EN[k, idx] += en; EX[k, idx] += ex; ACT[k, idx] += hact
     if xs:
         P = panel(insts, aux or {})
         for k in xs:
