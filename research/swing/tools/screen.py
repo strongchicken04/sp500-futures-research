@@ -57,6 +57,11 @@ def _f(v):
     except ValueError:
         return None
 
+PYA = {}                                   # AP-1c: active-year ratio from QC re-evaluation (only exactly reproduced runs)
+for fn in sorted((ROOT / "results").glob("pya_*.csv")):
+    for q in csv.DictReader(open(fn)):
+        if q["reproduced"] == "1":
+            PYA[q["id"]] = float(q["pya"])
 out = []
 for (h, u, dr), rs in groups.items():
     keys = list(grid_of(h, u))
@@ -65,13 +70,14 @@ for (h, u, dr), rs in groups.items():
         nb = [q["s"] for q, pp in zip(rs, pos) if pp != p and all(abs(a - b) <= 1 for a, b in zip(p, pp))]
         r["plateau"] = float(np.nanmedian(nb)) if nb else np.nan
         r["n_nb"] = len(nb)
-        crit = {"S>=0.5": r["s"] >= 0.5, "trades>=100": r["n"] >= 100, "years>=55%": r["py"] >= 0.55,
+        r["ap1c"] = int(not r["py"] >= 0.55 and PYA.get(r["id"], 0) >= 0.55)
+        crit = {"S>=0.5": r["s"] >= 0.5, "trades>=100": r["n"] >= 100, "years>=55%": r["py"] >= 0.55 or bool(r["ap1c"]),
                 "S2x>0": r["s2"] > 0, "plateau>=0.3": (r["plateau"] >= 0.3) if nb else False,
                 "appraisal>=0.3": r["a"] >= 0.3}
         r["pass"] = int(all(crit.values()))
         r["n_crit"] = sum(crit.values())
         out.append(r)
-fields = ["id", "hash", "h", "u", "dir"] + sorted(k for k in {k for r in out for k in r} if k.startswith("p_")) + ["s", "s2", "n", "py", "ar", "dd", "a", "plateau", "n_nb", "n_crit", "pass"]
+fields = ["id", "hash", "h", "u", "dir"] + sorted(k for k in {k for r in out for k in r} if k.startswith("p_")) + ["s", "s2", "n", "py", "ar", "dd", "a", "plateau", "n_nb", "n_crit", "ap1c", "pass"]
 with open(ROOT / "results" / "screen_DISC.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore"); w.writeheader(); w.writerows(out)
 S = np.array([r["s"] for r in out])
