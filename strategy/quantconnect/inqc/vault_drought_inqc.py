@@ -61,7 +61,7 @@ class VaultDrought(QCAlgorithm):
             atr = sum(self.ranges) / 15.0 if len(self.ranges) == 15 else None
             self.rec = {"date": t.date(), "mid": o, "hi": h, "lo": l, "pv": 0.0, "vv": 0.0, "atr": atr,
                         "gopen": self.globex_open, "p0830": None, "p1000": None, "sig": False, "lvl_hit": False,
-                        "maxc": None, "first_sig_m": None}
+                        "maxc": None, "first_sig_m": None, "p1400": None}
             self.c30 = None
         r = self.rec
         if r is None or self.day != t.date() or not (60 < m <= 18 * 60):
@@ -74,6 +74,8 @@ class VaultDrought(QCAlgorithm):
             r["p0830"] = c
         if m == 11 * 60:
             r["p1000"] = c
+        if m == 15 * 60:
+            r["p1400"] = c
         a = self.c30
         self.c30 = [o, h, l, c] if a is None else [a[0], max(a[1], h), min(a[2], l), c]
         if m % 30 != 0:
@@ -165,6 +167,30 @@ class VaultDrought(QCAlgorithm):
             share = nb / n
             rec = [s for s, d in both if d["date"].year >= 2025]
             S("K Asia+London up", f"days {nb} ({share:.0%} of all) signal rate {sb / nb:.0%} | since 2025: {len(rec)} days, signal {sum(rec) / max(len(rec), 1):.0%}")
+        # owner's pattern v2: LONDON up (> +0.2 ATR) and NY 08:30-14:00 CT down or flat (< +0.1 ATR)
+        def ny(d):
+            return (d["p1400"] - d["p0830"]) / d["atr"] if d.get("p1400") is not None else None
+        pat = [1 if (lond(d) > 0.2 and ny(d) is not None and ny(d) < 0.1) else 0 for d in D]
+        pd_ = [s for d, s, q in zip(D, sig, pat) if q]
+        S("N LondonUp+NYflat/down", f"days {sum(pat)} ({sum(pat) / n:.0%} of all) signal rate {sum(pd_) / max(len(pd_), 1):.0%} | LondonUp+NYup signal {sum(s for d, s in zip(D, sig) if lond(d) > 0.2 and ny(d) is not None and ny(d) >= 0.1) / max(1, sum(1 for d in D if lond(d) > 0.2 and ny(d) is not None and ny(d) >= 0.1)):.0%}")
+        rl, cur = [], 0
+        for q in pat:
+            if q:
+                cur += 1
+            else:
+                if cur:
+                    rl.append(cur)
+                cur = 0
+        if cur:
+            rl.append(cur)
+        rs_ = sorted(rl, reverse=True)
+        # share of pattern days within rolling 15-day windows: max
+        mx = max(sum(pat[i:i + 15]) for i in range(0, max(1, n - 15)))
+        S("O pattern streaks", f"consecutive pattern-day runs: longest {rs_[:6]} | >=3 d {sum(1 for z in rl if z >= 3)} >=5 d {sum(1 for z in rl if z >= 5)} | max pattern days in any 15-day window {mx}")
+        ys2 = {}
+        for d, q in zip(D, pat):
+            ys2.setdefault(d["date"].year, [0, 0]); ys2[d["date"].year][0] += 1; ys2[d["date"].year][1] += q
+        S("P pattern by year", " ".join(f"{y % 100:02d}:{b / a:.0%}" for y, (a, b) in sorted(ys2.items()))[:200])
         # ATR15 regime (% of price) terciles
         ap = sorted(d["atr"] / d["mid"] for d in D)
         t1, t2 = ap[len(ap) // 3], ap[2 * len(ap) // 3]
