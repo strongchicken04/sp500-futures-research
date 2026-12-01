@@ -1,0 +1,23 @@
+### vault drought v1 2026-12-01
+A days = 4231 trading days 2010-01-25..2026-09-02 | signal days 1741 = 41.1%
+B years = 10:41% 11:41% 12:39% 13:43% 14:44% 15:39% 16:40% 17:39% 18:41% 19:41% 20:46% 21:40% 22:39% 23:44% 24:42% 25:39% 26:43%
+C months 25-26 = 2501:9/21 2502:6/20 2503:7/21 2504:7/21 2505:9/22 2506:14/21 2507:6/23 2508:7/21 2509:10/22 2510:12/23 2511:5/20 2512:8/22 2601:10/21 2602:8/20 2603:8/22 2604:11/21 2605:12/21 2606:10/22 2607:8/23 260
+D droughts = runs 1069 | >=5 d 107 >=10 d 3 >=15 d 0 >=20 d 0 | longest [12, 12, 10, 9, 9, 9, 9, 9]
+E longest by year = 10:12 11:7 12:8 13:9 14:6 15:9 16:8 17:6 18:9 19:12 20:6 21:10 22:7 23:7 24:7 25:8 26:9
+Equity = $1,000,000.00
+F no-signal days = 2490 | NY never closed above level 2466 (99%) | above level but below VWAP 24
+Fees = -$0.00
+G miss distance = (level - best NY close)/ATR15 on never-hit days: median 0.34 p25 0.16 p75 0.59 p90 0.97
+H by ASIA move = [-9.0,-0.5):59% n70 [-0.5,-0.2):46% n444 [-0.2,+0.2):39% n3045 [+0.2,+0.5):44% n592 [+0.5,+9.0):56% n80
+Holdings = $0.00
+I by LONDON move = [-9.0,-0.5):11% n215 [-0.5,-0.2):17% n655 [-0.2,+0.2):38% n2275 [+0.2,+0.5):64% n880 [+0.5,+9.0):83% n206
+J by NY 08:30-10:00 move = [-9.0,-0.5):4% n401 [-0.5,-0.2):15% n726 [-0.2,+0.2):36% n1887 [+0.2,+0.5):72% n913 [+0.5,+9.0):90% n304
+K Asia+London up = days 179 (4% of all) signal rate 72% | since 2025: 25 days, signal 76%
+L by ATR15 tercile = cuts 1.23%/1.74% of price | low:41% mid:41% high:41%
+M 2026 = days 173 signal 43% | mean ASIA +0.01 LONDON +0.02 ATR | ATR15 1.74% of price
+Net Profit = $0.00
+Probabilistic Sharpe Ratio = 0%
+Return = 0.00 %
+Unrealized = $0.00
+Volume = $0.00
+err None
